@@ -1,0 +1,47 @@
+/*
+ * Motion rules (Prompt 00 section 4):
+ * - Content is visible in HTML by default. JS may hide an element before
+ *   animating it only when it is below the fold (RevealOnScroll does this).
+ * - Only transform / opacity / clip-path / SVG stroke are animated.
+ * - Reduced motion OR low-end device => final state immediately.
+ *   <html data-motion="reduced"> is set by an inline script in layout.tsx.
+ */
+
+/* RevealOnScroll: JS adds data-reveal="pending" only to below-the-fold items. */
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+[data-reveal="done"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion="reduced"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}

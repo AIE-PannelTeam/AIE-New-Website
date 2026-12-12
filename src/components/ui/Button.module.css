@@ -1,0 +1,77 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--btn-sm);
+  padding-inline: var(--sp-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--r-pill);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sm { min-height: var(--btn-sm); }
+.md { min-height: var(--btn-md); padding-inline: var(--sp-6); font-size: 1rem; }
+.lg { min-height: var(--btn-lg); padding-inline: var(--sp-7); font-size: 1.0625rem; }
+
+.accent { background: var(--c-accent); color: var(--c-brand-deep); }
+.accent:hover { background: color-mix(in srgb, var(--c-accent) 88%, var(--c-white)); }
+
+.brand { background: var(--c-brand); color: var(--c-white); }
+.brand:hover { background: var(--c-brand-deep); }
+
+.outline { background: var(--c-white); color: var(--c-brand); border-color: var(--c-brand); }
+.outline:hover { background: var(--c-paper); }
+
+.outline-dark { background: transparent; color: var(--c-on-dark-1); border-color: var(--c-dark-line); }
+.outline-dark:hover { border-color: var(--c-on-dark-3); }
+
+.ghost { background: transparent; color: inherit; }
+.ghost:hover { background: color-mix(in srgb, var(--c-brand) 6%, transparent); }
+
+.whatsapp { background: var(--c-wa); color: var(--c-wa-text); }
+.whatsapp:hover { background: color-mix(in srgb, var(--c-wa) 88%, var(--c-white)); }
+
+.label { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

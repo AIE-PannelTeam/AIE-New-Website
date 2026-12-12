@@ -1,0 +1,327 @@
+/* ---------- S1 Hero ---------- */
+.hero {
+  background: var(--c-brand-deep);
+  color: var(--c-on-dark-1);
+  padding-top: calc(var(--sp-3) + var(--header-h) + var(--sp-6));
+  padding-bottom: var(--sp-6);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: calc(var(--header-top) + var(--header-h) + var(--sp-7));
+    padding-bottom: var(--sp-6);
+  }
+}
+
+.h1 {
+  color: var(--c-white);
+  font-size: var(--fs-h1);
+}
+
+.line1,
+.line2 {
+  display: block;
+}
+
+.line2 {
+  color: var(--c-accent);
+}
+
+/* Animation 1: mask reveal, CSS only, full-motion only (text is in the HTML) */
+:global(html[data-motion="full"]) .line1,
+:global(html[data-motion="full"]) .line2 {
+  animation: line-reveal 700ms var(--ease-out) both;
+}
+
+:global(html[data-motion="full"]) .line2 {
+  animation-delay: 120ms;
+}
+
+@keyframes line-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(24px);
+  }
+  to {
+    clip-path: inset(0 0 -0.2em 0);
+    transform: none;
+  }
+}
+
+.sub {
+  margin-top: var(--sp-5);
+  max-width: 80ch;
+  color: var(--c-on-dark-2);
+  font-size: var(--fs-body);
+}
+
+/* ---------- Chips ---------- */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}
+
+.chip {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--c-dark-line);
+  background: var(--c-brand);
+  color: var(--c-on-dark-1);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip:hover {
+  border-color: var(--c-on-dark-3);
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip:focus-visible {
+  border-radius: var(--r-pill);
+}
+
+.chip[aria-checked="true"] {
+  border-color: var(--c-accent);
+  color: var(--c-brand-deep);
+  font-weight: 700;
+}
+
+/* the sliding accent fill */
+.chipInd {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: var(--r-pill);
+  background: var(--c-accent);
+}
+
+.chipText {
+  position: relative;
+}
+
+/* last chip spans both columns on mobile so the grid stays even */
+.chip:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding-inline: var(--sp-5);
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- S2 Line Map card ---------- */
+.mapCard {
+  position: relative;
+  margin-top: var(--sp-6);
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  border-radius: 28px;
+  border: 1px solid var(--c-dark-card-line);
+  background: var(--c-brand);
+}
+
+.mapHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  color: var(--c-accent);
+}
+
+/* Pause / play the auto tour (WCAG 2.2.2) */
+.tourBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 32px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-dark-line);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-on-dark-2);
+  font: 600 0.8125rem/1 var(--font-body);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.tourBtn:hover {
+  border-color: var(--c-accent);
+  color: var(--c-on-dark-1);
+}
+
+.tourBtn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.mapDesktop {
+  display: none;
+}
+
+.mapMobile {
+  margin-top: var(--sp-5);
+}
+
+@media (min-width: 768px) {
+  .mapCard {
+    padding: 0;
+  }
+  .mapHead {
+    padding: var(--sp-5) var(--sp-5) 0;
+  }
+  .mapDesktop {
+    display: block;
+  }
+  .mapMobile {
+    display: none;
+  }
+}
+
+/* ---------- Route card ---------- */
+.routeCard {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  border-radius: 18px;
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-raised);
+}
+
+@media (min-width: 768px) {
+  .routeCard {
+    margin: 0 var(--sp-5) var(--sp-5);
+  }
+}
+
+@media (min-width: 1200px) {
+  /* both children are placed against the map card itself */
+  .mapHead {
+    padding: 0;
+  }
+  .mapHead > p {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    z-index: 1;
+  }
+  /* the top-left corner is busy with "Intermediate": tour control goes bottom-right */
+  .tourBtn {
+    position: absolute;
+    right: 28px;
+    bottom: 24px;
+    z-index: 1;
+  }
+  .routeCard {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    width: 368px;
+    margin: 0;
+  }
+}
+
+.routeText {
+  animation: route-in 150ms var(--ease-out);
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.routeKicker {
+  color: var(--c-accent-text);
+}
+
+.routeTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.4375rem); /* -> 23px */
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--c-brand);
+}
+
+.routeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.routeMain {
+  flex: 1 1 auto;
+}
+
+/* MPC / MEC · CEC toggle (under the chips, on deep blue) */
+.streamRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  animation: route-in var(--dur-base) var(--ease-out);
+}
+
+.streamLabel {
+  color: var(--c-on-dark-2);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
+.toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background: var(--c-brand);
+  border: 1px solid var(--c-dark-line);
+}
+
+.toggleBtn {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding-inline: var(--sp-4);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--c-on-dark-2);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.toggleBtn[aria-checked="true"] {
+  background: var(--c-accent);
+  color: var(--c-brand-deep);
+}
+
+.toggleBtn:focus-visible {
+  border-radius: var(--r-pill);
+}

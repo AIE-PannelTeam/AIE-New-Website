@@ -1,0 +1,35 @@
+.ticker {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: inline-flex;
+}
+
+.static {
+  display: inline-block;
+  line-height: 1;
+}
+
+.window {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  transition: transform 400ms var(--ease-out);
+}
+
+.col > span {
+  height: 1em;
+  line-height: 1;
+}
+
+:global(html[data-motion="reduced"]) .col {
+  transition: none;
+}

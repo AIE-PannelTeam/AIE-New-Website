@@ -1,0 +1,26 @@
+.num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.cols {
+  display: inline-flex;
+}
+
+.window {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  transition: transform 900ms var(--ease-out);
+}
+
+.col > span {
+  height: 1em;
+  line-height: 1;
+}

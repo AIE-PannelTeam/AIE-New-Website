@@ -1,0 +1,164 @@
+.section {
+  background: var(--c-paper);
+  padding-block: var(--sp-8) var(--sp-8);
+}
+
+.title {
+  font-size: var(--fs-h2);
+}
+
+.grid {
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+  padding-top: 18px; /* room for the raised card */
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.item {
+  display: flex;
+}
+
+.card {
+  --line: var(--c-accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--sp-5);
+  border-radius: var(--r-card-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-white);
+  color: var(--c-ink);
+  text-decoration: none;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.school { --line: var(--c-line-school); }
+.inter { --line: var(--c-line-inter); }
+.diploma { --line: var(--c-line-diploma); }
+.skill { --line: var(--c-line-skill); }
+
+.card:focus-visible {
+  border-radius: var(--r-card-lg);
+}
+
+/* chosen chip's line */
+.card[data-active] {
+  transform: translateY(-18px);
+  box-shadow: var(--shadow-raised);
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-raised);
+}
+
+.card[data-active]:hover,
+.card[data-active]:focus-visible {
+  transform: translateY(-22px);
+}
+
+/* 8px colour bar: dim track, fills left -> right on hover/focus */
+.bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--line) 30%, transparent);
+  overflow: hidden;
+}
+
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.card:hover .bar::after,
+.card:focus-visible .bar::after,
+.card[data-active] .bar::after {
+  transform: scaleX(1);
+}
+
+/* reduced motion: show the full bar, no movement */
+:global(html[data-motion="reduced"]) .bar::after {
+  transform: scaleX(1);
+}
+
+.photo {
+  position: relative;
+  display: block;
+  margin-top: var(--sp-4);
+  aspect-ratio: 268 / 150;
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.photoInner {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, transparent 55%, color-mix(in srgb, var(--line) 35%, transparent) 55% 60%, transparent 60%),
+    linear-gradient(160deg, var(--c-photo-a), var(--c-photo-b));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.card:hover .photoInner,
+.card:focus-visible .photoInner {
+  transform: scale(1.05);
+}
+
+.cardTitle {
+  margin-top: var(--sp-5);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-heading);
+  line-height: 1.08;
+  color: var(--c-brand);
+}
+
+.text {
+  margin-top: var(--sp-3);
+  color: var(--c-mute);
+  font-size: var(--fs-small);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--tap-min);
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  font-weight: 800;
+  font-size: var(--fs-small);
+  color: var(--c-brand);
+}
+
+.more span {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.card:hover .more span,
+.card:focus-visible .more span {
+  transform: translateX(4px);
+}

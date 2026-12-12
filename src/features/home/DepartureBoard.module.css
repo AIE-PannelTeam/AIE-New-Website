@@ -1,0 +1,105 @@
+.section {
+  background: var(--c-brand);
+  color: var(--c-on-dark-1);
+  padding-block: var(--sp-8);
+}
+
+.heading {
+  color: var(--c-white);
+  font-size: var(--fs-h2);
+}
+
+.lead {
+  margin-top: var(--sp-2);
+  color: var(--c-on-dark-2);
+}
+
+.board {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-6);
+}
+
+.rowWrap {
+  border-radius: var(--r-input);
+  background: var(--c-brand-deep);
+  border: 1px solid transparent;
+  transition: border-color var(--dur-slow) var(--ease-out);
+}
+
+.rowWrap[data-fresh] {
+  border-color: var(--c-accent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "type status"
+    "title title"
+    "date date";
+  gap: var(--sp-1) var(--sp-4);
+  min-height: 60px;
+  padding: var(--sp-3) var(--sp-4);
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 1rem;
+  line-height: 1.3;
+  border-radius: var(--r-input);
+}
+
+a.row:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.type { grid-area: type; color: var(--c-accent); }
+.title { grid-area: title; color: var(--c-white); font-weight: 700; }
+.date { grid-area: date; color: var(--c-on-dark-2); }
+.status { grid-area: status; color: var(--c-board-status); text-align: right; }
+
+.empty {
+  grid-template-columns: 1fr;
+  grid-template-areas: "type" "status";
+}
+
+.empty .status {
+  text-align: left;
+}
+
+.skeleton {
+  height: 60px;
+  animation: pulse 1.4s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes pulse {
+  to { opacity: 0.55; }
+}
+
+/* Mobile 2 lines: TYPE + STATUS, then TITLE + DATE */
+@media (min-width: 480px) and (max-width: 767px) {
+  .row {
+    grid-template-areas:
+      "type status"
+      "title date";
+  }
+  .date { text-align: right; }
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: 11rem 1fr 13rem 6rem;
+    grid-template-areas: "type title date status";
+    align-items: center;
+    font-size: clamp(1rem, 0.85rem + 0.3vw, 1.1875rem); /* -> 19px */
+    padding-inline: var(--sp-5);
+  }
+  .status { text-align: left; }
+  .empty {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "type status";
+  }
+  .empty .status { text-align: right; }
+}

@@ -1,0 +1,50 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--tap-min);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-brand);
+  color: var(--c-accent);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.dark .mark {
+  background: var(--c-accent);
+  color: var(--c-brand-deep);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  color: var(--c-brand);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--c-mute);
+}
+
+.dark .name { color: var(--c-white); }
+.dark .sub { color: var(--c-on-dark-2); }

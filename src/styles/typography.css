@@ -1,0 +1,64 @@
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-heading);
+  color: var(--c-brand);
+  text-wrap: balance;
+}
+
+.display {
+  font-size: var(--fs-display);
+}
+
+h1,
+.h1 {
+  font-size: var(--fs-h1);
+}
+
+h2,
+.h2 {
+  font-size: var(--fs-h2);
+}
+
+h3,
+.h3 {
+  font-size: var(--fs-h3);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+small,
+.text-small {
+  font-size: var(--fs-small);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.text-mute {
+  color: var(--c-mute);
+}
+
+.text-accent {
+  color: var(--c-accent-text);
+}
+
+/* Numbers that change (counters, fees) keep their width */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

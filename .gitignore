@@ -1,0 +1,27 @@
+# deps
+node_modules/
+
+# next
+.next/
+.next-e2e/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env: secrets never go in the repo
+.env
+.env*.local
+
+# supabase local
+supabase/.branches
+supabase/.temp
+
+# tests
+playwright-report/
+test-results/
+coverage/
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log

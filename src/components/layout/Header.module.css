@@ -1,0 +1,145 @@
+.wrap {
+  position: fixed;
+  inset: var(--sp-3) 0 auto;
+  z-index: var(--z-header);
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  max-width: var(--container-max);
+  height: var(--header-h);
+  margin-inline: auto;
+  padding-inline: var(--sp-3) var(--sp-2);
+  pointer-events: auto;
+  transition: transform var(--dur-base) var(--ease-out);
+  transform-origin: 50% 0;
+}
+
+/* Background layer scales so the pill looks 68 -> 58px without animating height. */
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-nav);
+  transform-origin: 50% 50%;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.wrap[data-compact] .pill::before {
+  transform: scaleY(0.853); /* 58 / 68 */
+}
+
+.wrap[data-compact] .pill {
+  transform: translateY(-5px);
+}
+
+.nav {
+  display: none;
+  margin-inline: auto;
+}
+
+.links {
+  position: relative;
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--sp-3);
+  color: var(--c-mute);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border-radius: var(--r-input);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--c-brand);
+}
+
+.link[aria-current="page"] {
+  color: var(--c-brand);
+  font-weight: 800;
+}
+
+/* 1px wide bar, positioned and stretched with transform only */
+.bar {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 1px;
+  height: 3px;
+  background: var(--c-accent);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: auto;
+}
+
+.login {
+  display: none !important;
+}
+
+.menuBtn {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: 50%;
+  color: var(--c-brand);
+}
+
+.menuBtn:hover {
+  background: var(--c-paper);
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    inset-block-start: var(--header-top);
+  }
+  .pill {
+    padding-inline: var(--sp-4) var(--sp-2);
+  }
+}
+
+@media (min-width: 1200px) {
+  .nav {
+    display: block;
+  }
+  .actions {
+    margin-left: 0;
+  }
+  .login {
+    display: inline-flex !important;
+  }
+  .menuBtn {
+    display: none;
+  }
+}
+
+/* Small phones: keep logo words, drop if space is very tight */
+@media (max-width: 359px) {
+  .pill :global(a[aria-label^="Ahmed"]) > span:last-child {
+    display: none;
+  }
+}

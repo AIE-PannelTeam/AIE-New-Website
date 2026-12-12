@@ -1,0 +1,148 @@
+/*
+ * AIE design tokens. The ONLY place raw colour / size values live.
+ * Components use var(--token) and never a hex code of their own.
+ */
+:root {
+  /* ---------- Colour: brand (Arctic Ice palette) ----------
+   * #0B2A3D deep · #104E6F ocean · #1E7EA0 sea · #4DB6D6 accent
+   * #A9E4F7 ice · #E6F8FF mist
+   */
+  --c-brand: #0b2a3d; /* buttons, dark cards, dark text */
+  --c-brand-deep: #071d2b; /* page-dark backgrounds (a shade under #0B2A3D) */
+  --c-ocean: #104e6f;
+  --c-sea: #1e7ea0;
+  --c-accent: #4db6d6; /* the route, highlights, primary button */
+  --c-ice: #a9e4f7;
+  --c-mist: #e6f8ff;
+  --c-accent-text: #104e6f; /* accent-coloured text on light backgrounds (AA) */
+
+  /* ---------- Colour: neutrals ---------- */
+  --c-ink: #0b2a3d;
+  --c-mute: #45667a;
+  --c-paper: #f2fbff;
+  --c-white: #ffffff;
+  --c-line: #cfe7f2;
+
+  /* ---------- Colour: on dark ---------- */
+  --c-on-dark-1: #e6f8ff;
+  --c-on-dark-2: #a9e4f7;
+  --c-on-dark-3: #7fb0c6;
+  --c-dark-line: #1b4d68;
+  --c-dark-card-line: #174560;
+  --c-station-off: #6f9ab0;
+  --c-board-status: #7ee2a8;
+
+  /* ---------- Colour: programme lines ---------- */
+  --c-line-diploma: #5aa0f2; /* sky */
+  --c-line-inter: #f07a5c; /* coral */
+  --c-line-school: #2bc0ac; /* teal */
+  --c-line-skill: #a98bfa; /* violet */
+  --c-line-commerce: #f2b84b; /* amber: Inter MEC / CEC */
+
+  /* ---------- Colour: functional ---------- */
+  --c-wa: #1faf55;
+  --c-wa-text: #04210e;
+  --c-success-bg: #e3f6ea;
+  --c-success-text: #10552e;
+  --c-selected-bg: var(--c-mist);
+  --c-selected-border: var(--c-sea);
+  --c-error-text: #a3122e;
+  --c-error-bg: #fdecef;
+
+  /* ---------- Colour: page-specific ---------- */
+  --c-blueprint: #104e6f; /* Skills */
+  --c-blueprint-yellow: #ffd65c; /* Skills */
+  --c-night: #0d1117; /* Campus */
+
+  /* ---------- Overlays ---------- */
+  --c-scrim: rgb(7 29 43 / 0.6);
+  --c-accent-glow: rgb(77 182 214 / 0.22);
+  --c-on-accent-line: rgb(11 42 61 / 0.25); /* dividers on the accent strip */
+  --c-photo-a: #104e6f; /* empty photo frame gradient */
+  --c-photo-b: #0b2a3d;
+
+  /* ---------- Type families (set by next/font in layout.tsx) ---------- */
+  --rupee-fallback: "Noto Sans", "Segoe UI", "Nirmala UI", Roboto, Arial, sans-serif;
+  --font-heading: var(--font-bricolage), var(--rupee-fallback);
+  --font-body: var(--font-manrope), var(--rupee-fallback);
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* ---------- Type scale: fluid 360px -> 1440px ---------- */
+  --fs-display: clamp(2.5rem, 1.333rem + 5.185vw, 6rem); /* 40 -> 96 */
+  --fs-h1: clamp(2.25rem, 1.25rem + 4.444vw, 5.25rem); /* 36 -> 84 */
+  --fs-h2: clamp(1.75rem, 1.25rem + 2.222vw, 3.25rem); /* 28 -> 52 */
+  --fs-h3: clamp(1.25rem, 1.042rem + 0.926vw, 1.875rem); /* 20 -> 30 */
+  --fs-body: clamp(1rem, 0.9375rem + 0.278vw, 1.1875rem); /* 16 -> 19 */
+  --fs-small: 0.875rem; /* 14 */
+  --fs-label: clamp(0.75rem, 0.708rem + 0.185vw, 0.875rem); /* 12 -> 14 */
+  --fs-input: 1rem; /* 16+, stops iOS zoom */
+
+  --lh-heading: 1.03;
+  --lh-body: 1.5;
+  --ls-heading: -0.02em;
+
+  /* ---------- Space ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1312px;
+  --gutter: 16px; /* mobile */
+  --header-h: 68px;
+  --header-top: 24px;
+
+  /* ---------- Shape ---------- */
+  --r-input: 12px;
+  --r-input-lg: 14px;
+  --r-card: 16px;
+  --r-card-lg: 24px;
+  --r-pill: 999px;
+
+  /* ---------- Depth ---------- */
+  --shadow-raised: 0 18px 40px rgb(11 42 61 / 0.16);
+  --shadow-nav: 0 10px 30px rgb(11 42 61 / 0.18);
+  --shadow-ticket: 0 30px 60px rgb(7 29 43 / 0.3);
+
+  /* ---------- Controls ---------- */
+  --tap-min: 44px;
+  --btn-sm: 44px;
+  --btn-md: 52px;
+  --btn-lg: 62px;
+  --focus-ring: 3px solid var(--c-sea); /* 4.6:1 on white, 3.2:1 on deep blue */
+  --focus-offset: 3px;
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-story: 1200ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- Layers ---------- */
+  --z-header: 50;
+  --z-float: 60;
+  --z-sheet: 80;
+  --z-toast: 90;
+}
+
+/* tablet 768-1199 */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+/* desktop >= 1200 */
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 64px;
+  }
+}

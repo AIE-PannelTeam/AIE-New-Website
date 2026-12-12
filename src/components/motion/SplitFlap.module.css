@@ -1,0 +1,5 @@
+.flap {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  white-space: pre-wrap;
+}

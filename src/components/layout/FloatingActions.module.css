@@ -1,0 +1,108 @@
+.float {
+  position: fixed;
+  right: var(--sp-5);
+  bottom: var(--sp-5);
+  z-index: var(--z-float);
+  display: none;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.fab {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--c-wa);
+  color: var(--c-wa-text);
+  box-shadow: var(--shadow-raised);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.fab:hover,
+.fab:focus-visible {
+  transform: scale(1.06);
+}
+
+.fab:active {
+  transform: scale(0.97);
+}
+
+.fab:focus-visible {
+  border-radius: 50%;
+}
+
+.hint {
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  color: var(--c-brand);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  box-shadow: var(--shadow-raised);
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.hint[data-show] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mobile bottom bar */
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-float);
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));
+  background: var(--c-white);
+  border-top: 1px solid var(--c-line);
+  box-shadow: var(--shadow-nav);
+}
+
+.barItem {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 52px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--c-line);
+  color: var(--c-brand);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  text-decoration: none;
+}
+
+.barItem:active {
+  transform: scale(0.97);
+}
+
+.barWa {
+  background: var(--c-wa);
+  border-color: var(--c-wa);
+  color: var(--c-wa-text);
+}
+
+.barGold {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-brand-deep);
+}
+
+@media (min-width: 768px) {
+  .float {
+    display: flex;
+  }
+  .bar {
+    display: none;
+  }
+}

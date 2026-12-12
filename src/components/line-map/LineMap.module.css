@@ -1,0 +1,256 @@
+.wrap {
+  position: relative;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- Tracks (dim) ---------- */
+.tracks path,
+.alt,
+.route,
+.glow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tracks path {
+  stroke-width: 9;
+  opacity: 0.35;
+}
+
+.track_coral { stroke: var(--c-line-inter); }
+.track_sky { stroke: var(--c-line-diploma); }
+.track_main { stroke: var(--c-accent); }
+.track_violet { stroke: var(--c-line-skill); }
+.track_commerce { stroke: var(--c-line-commerce); }
+
+/* Alternative route (Diploma -> Job skills): light accent dashes */
+.alt {
+  stroke: var(--c-accent);
+  stroke-width: 5;
+  stroke-dasharray: 2 16;
+  opacity: 0.75;
+}
+
+/* ---------- Active route ---------- */
+.route {
+  stroke: var(--c-accent);
+  stroke-width: 11;
+}
+
+.glow {
+  stroke: var(--c-accent);
+  stroke-width: 26;
+  opacity: 0.22;
+}
+
+/* pathLength=1, so dash values are fractions of the path */
+.route[data-draw],
+.glow[data-draw] {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+/*
+ * Full motion, before JS takes over: start hidden so the draw doesn't flash.
+ * If JS never runs, the fallback animation reveals the route after 1.5s.
+ */
+:global(html[data-motion="full"]) .svg:not([data-drawn]) [data-draw] {
+  stroke-dashoffset: 1;
+  animation: reveal-route 0.01s 1.5s forwards;
+}
+
+:global(html[data-motion="full"]) .svg[data-js] [data-draw] {
+  animation: none;
+}
+
+@keyframes reveal-route {
+  to { stroke-dashoffset: 0; }
+}
+
+.ghost {
+  animation: fade-out 200ms var(--ease-out) forwards;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+/* ---------- Stations ---------- */
+.station {
+  cursor: pointer;
+  outline: none;
+}
+
+.hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+}
+
+.station:focus-visible .hit {
+  stroke: var(--c-accent);
+}
+
+.dot {
+  fill: var(--c-brand-deep);
+  stroke: var(--c-station-off);
+  stroke-width: 6;
+  transition: stroke var(--dur-fast) var(--ease-out);
+}
+
+.station[data-on] .dot { stroke: var(--c-accent); }
+.station[data-on][data-wait] .dot { stroke: var(--c-station-off); }
+.station:hover .dot { stroke: var(--c-white); }
+.station[data-on]:hover .dot { stroke: var(--c-accent); }
+
+.title {
+  fill: var(--c-on-dark-1);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 19px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--c-brand);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.sub {
+  fill: var(--c-on-dark-3);
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--c-brand);
+  stroke-width: 4px;
+}
+
+.station[data-on] .sub,
+.station[data-here] .sub {
+  fill: var(--c-accent);
+}
+
+/* Tablet: the map is drawn smaller, so labels get bigger in map units */
+@media (max-width: 1199px) {
+  .title { font-size: 25px; }
+  .sub { font-size: 18px; }
+}
+
+/* ---------- You are here ---------- */
+.ring {
+  fill: none;
+  stroke: var(--c-accent);
+  stroke-width: 2;
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 1.8s var(--ease-out) infinite;
+}
+
+.ring2 {
+  opacity: 0.25;
+  animation-delay: 0.9s;
+}
+
+.wrap[data-paused] .ring {
+  animation-play-state: paused;
+}
+
+@keyframes ring {
+  from {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.train {
+  fill: var(--c-white);
+  pointer-events: none;
+}
+
+/* ---------- Popover ---------- */
+.popover {
+  position: absolute;
+  z-index: 2;
+  width: min(280px, 70vw);
+  padding: var(--sp-4);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-raised);
+  transform: translate(-50%, calc(-100% - 40px));
+  animation: pop-in var(--dur-fast) var(--ease-out);
+}
+
+.popover[data-below] {
+  transform: translate(-50%, 40px);
+}
+
+.popover[data-flip] {
+  transform: translate(calc(-100% + 40px), calc(-100% - 40px));
+}
+
+.popover[data-flip][data-below] {
+  transform: translate(calc(-100% + 40px), 40px);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; }
+}
+
+.popTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: var(--c-brand);
+}
+
+.popText {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-small);
+  color: var(--c-mute);
+}
+
+.popActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--sp-2);
+}
+
+.popLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-weight: 800;
+  font-size: var(--fs-small);
+  color: var(--c-brand);
+  text-decoration: none;
+}
+
+.popLink:hover {
+  text-decoration: underline;
+}
+
+.popClose {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: 50%;
+  color: var(--c-mute);
+}
+
+.popClose:hover {
+  background: var(--c-paper);
+}
