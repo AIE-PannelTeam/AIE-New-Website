@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/Button";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -33,6 +33,9 @@ export function EnquirySheet({
   phone,
   onClose,
   onSent,
+  source = "programs_ticket",
+  title,
+  intro,
 }: {
   open: boolean;
   channel: Channel;
@@ -42,6 +45,12 @@ export function EnquirySheet({
   onClose: () => void;
   /** called right after the enquiry is saved (ticket tear) */
   onSent?: (channel: Channel) => void;
+  /** analytics "source" for enquiry_start / enquiry_submit */
+  source?: string;
+  /** heading instead of the default for the channel */
+  title?: string;
+  /** line under the heading, e.g. the prefilled exam */
+  intro?: ReactNode;
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -57,14 +66,14 @@ export function EnquirySheet({
 
   useEffect(() => {
     if (!open) return;
-    track("enquiry_start", { source: "programs_ticket", channel });
+    track("enquiry_start", { source, channel });
     /* eslint-disable react-hooks/set-state-in-effect */
     setErrors({});
     setFailure(null);
     setPublicId(null);
     setWaOpened(false);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [open, channel]);
+  }, [open, channel, source]);
 
   if (!open) return null;
 
@@ -111,10 +120,10 @@ export function EnquirySheet({
         return;
       }
       setPublicId(data.publicId);
-      track("enquiry_submit", { source: "programs_ticket", channel });
+      track("enquiry_submit", { source, channel });
       onSent?.(channel);
       if (channel === "whatsapp" && waHref) {
-        track("whatsapp_click", { source: "programs_ticket" });
+        track("whatsapp_click", { source });
         if (win) {
           win.opener = null;
           win.location.href = waHref;
@@ -146,7 +155,7 @@ export function EnquirySheet({
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId} className={styles.panel}>
         <div className={styles.head}>
           <h2 id={titleId} className={styles.title}>
-            {publicId ? "Request received" : TITLES[channel]}
+            {publicId ? "Request received" : (title ?? TITLES[channel])}
           </h2>
           <button type="button" className={styles.close} onClick={onClose}>
             <span className="visually-hidden">Close</span>
@@ -177,7 +186,7 @@ export function EnquirySheet({
           </div>
         ) : (
           <form noValidate onSubmit={submit} className={styles.form}>
-            <p className={styles.muted}>So our team can confirm your batch. Takes 10 seconds.</p>
+            <p className={styles.muted}>{intro ?? "So our team can confirm your batch. Takes 10 seconds."}</p>
 
             <label className={styles.field}>
               <span className={styles.fieldLabel}>Your name</span>

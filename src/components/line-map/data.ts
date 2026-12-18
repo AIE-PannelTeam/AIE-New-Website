@@ -1,3 +1,4 @@
+import { ENABLED } from "@/lib/site";
 /**
  * AIE Line Map geometry and routes (Prompt 01, S2). viewBox 0 0 1312 520.
  * Pure data, shared by the SVG map, the mobile vertical route and tests.
@@ -18,21 +19,27 @@ export interface Station {
   subtitle: string;
   /** label above or below the dot */
   label: "above" | "below";
+  /** moves the label sideways, off a track that leaves the station at an angle */
+  dx?: number;
   /** one-line explanation for the station popover */
   info: string;
-  href: string;
+  /** null = no page to link to (e.g. a disabled page) */
+  href: string | null;
 }
 
+/** Entrance page is switched off (see ENABLED in site.ts): those stations explain, but link nowhere. */
+const ENTRANCE_HREF = ENABLED.entrance ? "/entrance" : null;
+
 export const STATIONS: Record<StationId, Station> = {
-  c10: { id: "c10", x: 90, y: 230, title: "Class 10", subtitle: "SSC · ICSE · CBSE", label: "below", info: "Coaching for SSC, ICSE and CBSE students, all subjects.", href: "/programs?level=school" },
-  inter: { id: "inter", x: 300, y: 105, title: "Intermediate", subtitle: "MPC · MEC · CEC", label: "above", info: "Board coaching for MPC, MEC and CEC.", href: "/programs?level=intermediate" },
-  eapcet: { id: "eapcet", x: 520, y: 105, title: "TG EAPCET", subtitle: "entrance", label: "above", info: "Entrance coaching for engineering admission after Inter MPC.", href: "/entrance" },
-  polycet: { id: "polycet", x: 230, y: 350, title: "POLYCET", subtitle: "entrance", label: "below", info: "Entrance coaching for Diploma admission after Class 10.", href: "/entrance" },
-  diploma: { id: "diploma", x: 420, y: 350, title: "Diploma", subtitle: "", label: "below", info: "Semester subject coaching for Diploma students.", href: "/programs?level=diploma" },
-  ecet: { id: "ecet", x: 660, y: 350, title: "TG ECET", subtitle: "lateral entry", label: "below", info: "Lateral-entry coaching: Diploma holders join B.E in 2nd year.", href: "/entrance" },
-  be: { id: "be", x: 780, y: 230, title: "B.E / B.Tech", subtitle: "", label: "above", info: "Subject coaching for Civil, CSE, Mechanical, EEE, ECE and AI.", href: "/programs?level=engineering" },
-  degree: { id: "degree", x: 600, y: 300, title: "Degree", subtitle: "B.Com · BBA · BA", label: "above", info: "After Inter MEC or CEC, most students join a B.Com, BBA or BA degree. Talk to us before you choose.", href: "/careers" },
-  skill: { id: "skill", x: 1000, y: 230, title: "Job skills", subtitle: "30–60 day courses", label: "below", info: "Practical job-skill courses such as Python, AutoCAD and ANSYS.", href: "/skills" },
+  c10: { id: "c10", x: 90, y: 230, title: "Class 10", subtitle: "SSC · ICSE · CBSE", label: "below", dx: -14, info: "Coaching for SSC, ICSE and CBSE students, all subjects.", href: "/programs?level=school" },
+  inter: { id: "inter", x: 300, y: 105, title: "Intermediate", subtitle: "MPC · CEC · BiPC", label: "above", info: "Board coaching for MPC, CEC and BiPC.", href: "/programs?level=intermediate" },
+  eapcet: { id: "eapcet", x: 520, y: 105, title: "TG EAPCET", subtitle: "entrance", label: "above", info: "Entrance coaching for engineering admission after Inter MPC.", href: ENTRANCE_HREF },
+  polycet: { id: "polycet", x: 230, y: 350, title: "POLYCET", subtitle: "entrance", label: "below", info: "Entrance coaching for Diploma admission after Class 10.", href: ENTRANCE_HREF },
+  diploma: { id: "diploma", x: 420, y: 350, title: "Diploma", subtitle: "", label: "below", dx: -18, info: "Semester subject coaching for Diploma students.", href: "/programs?level=diploma" },
+  ecet: { id: "ecet", x: 660, y: 350, title: "TG ECET", subtitle: "lateral entry", label: "below", info: "Lateral-entry coaching: Diploma holders join B.E in 2nd year.", href: ENTRANCE_HREF },
+  be: { id: "be", x: 780, y: 230, title: "B.E / B.Tech", subtitle: "", label: "above", dx: 24, info: "Subject coaching for Civil, CSE, Mechanical, EEE, ECE and AI.", href: "/programs?level=engineering" },
+  degree: { id: "degree", x: 600, y: 300, title: "Degree", subtitle: "B.Com · BBA · BA", label: "above", info: "After Inter CEC, most students join a B.Com, BBA or BA degree. Talk to us before you choose.", href: "/careers" },
+  skill: { id: "skill", x: 1000, y: 230, title: "Job skills", subtitle: "30–60 day courses", label: "below", dx: 44, info: "Practical job-skill courses such as Python, AutoCAD and ANSYS.", href: "/skills" },
   career: { id: "career", x: 1220, y: 230, title: "Career", subtitle: "", label: "below", info: "Career guidance for your next step after the course.", href: "/careers" },
 };
 
@@ -44,7 +51,7 @@ export const TRACKS = [
   { id: "sky", d: "M90 230 L200 350 H420" },
   { id: "main", d: "M420 350 H660 L780 230 H1000 H1220" },
   { id: "violet", d: "M420 350 L500 440 H880 L1000 230" },
-  /* commerce line for Inter MEC / CEC: crosses the ECET and violet lines */
+  /* commerce line for Inter CEC: crosses the ECET and violet lines */
   { id: "commerce", d: "M300 105 L495 300 H860 L900 340 H1040 L1220 230" },
 ] as const;
 
@@ -157,11 +164,11 @@ const ROUTES: Record<RouteKey, RouteDef> = {
     here: "inter",
     chains: [buildChain(["inter", "degree", "career"])],
     alt: null,
-    subtitles: { inter: "MEC · CEC" },
+    subtitles: { inter: "CEC" },
     title: "Inter → Degree → Career",
     stops: 2,
-    stageLabel: "Intermediate (MEC / CEC)",
-    batchHref: "/programs?level=intermediate&stream=mec-cec",
+    stageLabel: "Intermediate (CEC)",
+    batchHref: "/programs?level=intermediate&stream=cec",
     vertical: ["inter", "degree", "career"],
   },
   diploma: {
@@ -214,6 +221,20 @@ export function getRoute(stage: Stage, stream: InterStream = "mpc"): RouteDef {
 export function routeStations(route: RouteDef): Set<StationId> {
   return new Set(route.chains.flatMap((c) => c.stations));
 }
+
+export type RouteLine = "school" | "inter" | "commerce" | "diploma" | "skill";
+
+const ROUTE_LINE: Record<RouteKey, RouteLine> = {
+  class10: "school",
+  "intermediate-mpc": "inter",
+  "intermediate-mec-cec": "commerce",
+  diploma: "diploma",
+  be: "diploma",
+  skill: "skill",
+};
+
+/** The line colour a route is drawn in (<div data-route-line> sets --route, see tokens.css). */
+export const routeLine = (route: RouteDef): RouteLine => ROUTE_LINE[route.key];
 
 export function whatsappMessage(route: RouteDef): string {
   return `Hello AIE, I am at: ${route.stageLabel}. Please guide me about ${route.title}.`;

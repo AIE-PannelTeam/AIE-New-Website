@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const routeTitle = (page: import("@playwright/test").Page) => page.locator("[data-route-title]");
 
 test.describe("Home: route finder", () => {
-  test("all five chips + the MPC / MEC · CEC toggle show the right route", async ({ page }) => {
+  test("all five chips + the MPC / CEC toggle show the right route", async ({ page }) => {
     await page.goto("/");
     const chips = page.getByRole("radiogroup", { name: "Where are you now" });
     await expect(chips.getByRole("radio", { name: "I'm in Diploma" })).toHaveAttribute("aria-checked", "true");
@@ -21,7 +21,7 @@ test.describe("Home: route finder", () => {
     }
 
     await chips.getByRole("radio", { name: "I'm in Intermediate" }).click();
-    await page.getByRole("radio", { name: "MEC · CEC" }).click();
+    await page.getByRole("radio", { name: "CEC", exact: true }).click();
     await expect(routeTitle(page)).toHaveText("Inter → Degree → Career");
     await expect(page).toHaveURL(/stage=intermediate&stream=mec-cec/);
   });
@@ -45,8 +45,8 @@ test.describe("Home: route finder", () => {
 
   test("no horizontal scroll", async ({ page }) => {
     await page.goto("/");
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    const vw = page.viewportSize()!.width;
+    expect(await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth])).toEqual([vw, vw]);
   });
 });
 
@@ -70,7 +70,7 @@ test.describe("Home: desktop map", () => {
     await expect(routeTitle(page)).toHaveText("Subjects → Skills → Career", { timeout: 8000 });
 
     await page.getByRole("radio", { name: "I'm in Intermediate" }).click();
-    await page.getByRole("radio", { name: "MEC · CEC" }).click();
+    await page.getByRole("radio", { name: "CEC", exact: true }).click();
     await expect(routeTitle(page)).toHaveText("Inter → Degree → Career");
     await expect(page.getByRole("button", { name: "Play tour" })).toBeVisible();
     await page.waitForTimeout(6000);
@@ -86,13 +86,42 @@ test.describe("Home: desktop map", () => {
   });
 });
 
+test.describe("Home: ticket to Admission", () => {
+  test("follows the chosen chip, can be changed on the ticket, and fills in the form", async ({ page }) => {
+    await page.goto("/?stage=be");
+    const from = page.getByRole("combobox", { name: "I am at" });
+    const next = page.locator("[data-next-stop]");
+    const go = page.getByRole("link", { name: "Start my admission" });
+    await expect(next).toHaveText("Job skills");
+    await expect(page.getByRole("link", { name: /^You are here/ })).toContainText("Diploma, B.E & Degree");
+
+    await from.selectOption({ label: "Inter CEC" });
+    await expect(next).toHaveText("Degree");
+    await expect(routeTitle(page)).toHaveText("Inter → Degree → Career"); // the map follows
+    await expect(page).toHaveURL(/stage=intermediate&stream=mec-cec/);
+
+    await from.selectOption({ label: "Class 10" });
+    await expect(next).toHaveText("Inter or Diploma");
+    await go.click();
+    await expect(page).toHaveURL(/\/admission\?level=class-10/);
+    await expect(page.getByRole("combobox", { name: "and I study" })).toContainText("Class 10");
+  });
+
+  test("last section links to Results, Events, Campus and Instructors; the clock shows the date", async ({ page }) => {
+    await page.goto("/");
+    const look = page.getByRole("region", { name: "Get off and look around." });
+    for (const href of ["/results", "/events", "/campus", "/instructors"]) await expect(look.locator(`a[href="${href}"]`)).toHaveCount(1);
+    await expect(page.locator("[data-clock]")).toContainText(/\d\d:\d\d/);
+  });
+});
+
 test("header stays on screen while scrolling down", async ({ page }) => {
   await page.goto("/");
   await page.mouse.wheel(0, 1500);
   await page.waitForTimeout(500);
   const box = await page.locator("header").first().boundingBox();
   expect(box?.y ?? -1).toBeGreaterThanOrEqual(0);
-  await expect(page.getByRole("link", { name: "Admission" }).first()).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Admission", exact: true }).first()).toBeInViewport();
 });
 
 test.describe("Home: reduced motion", () => {

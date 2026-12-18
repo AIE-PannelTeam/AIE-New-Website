@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isOnScreen, onceInView } from "@/hooks/useInView";
+import { onceInView } from "@/hooks/useInView";
 import { motionAllowed } from "@/hooks/useMotionAllowed";
 import styles from "./RollingNumber.module.css";
 
 /**
- * Odometer number. The server HTML already shows the real value (each column
- * is parked on its final digit). If the number starts below the fold, the
- * columns roll one full turn back to the same digit once (900ms, stagger 90ms).
+ * Odometer number that counts up from 0. Each column holds 0-9 and then 0 up
+ * to its digit; it rolls from the first 0 to the digit (one full turn and a
+ * bit), right-hand columns a little later, once, when it comes into view
+ * (also when it is on screen at load). The HTML holds the real value: without
+ * JavaScript or with reduced motion the number simply stands there.
  */
 export function RollingNumber({ value, className }: { value: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -16,21 +18,15 @@ export function RollingNumber({ value, className }: { value: number; className?:
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !motionAllowed() || isOnScreen(el)) return;
-    // Park each column on its real digit one full turn earlier, so the roll
-    // never shows a 0 or a wrong number before it starts.
-    const cols = Array.from(el.querySelectorAll<HTMLElement>("[data-col]"));
-    const finals = cols.map((c) => c.style.transform);
-    cols.forEach((c) => {
-      const d = Number(c.dataset.col);
-      c.style.transition = "none";
-      c.style.transform = `translateY(-${(d / (11 + d)) * 100}%)`;
-    });
+    if (!el) return;
+    if (!motionAllowed()) {
+      el.dataset.rolled = "";
+      return;
+    }
     return onceInView(el, () => {
-      cols.forEach((c, i) => {
-        c.style.transition = "";
-        c.style.transitionDelay = `${i * 90}ms`;
-        c.style.transform = finals[i]!;
+      // next frame, so the parked 0 is painted before the roll starts
+      requestAnimationFrame(() => {
+        el.dataset.rolled = "";
       });
     });
   }, [value]);
@@ -45,7 +41,10 @@ export function RollingNumber({ value, className }: { value: number; className?:
           const stack = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...Array.from({ length: d + 1 }, (_, k) => k)];
           return (
             <span key={i} className={styles.window}>
-              <span data-col={d} className={styles.col} style={{ transform: `translateY(-${(10 + d) / stack.length * 100}%)` }}>
+              <span
+                className={styles.col}
+                style={{ transform: `translateY(-${((10 + d) / stack.length) * 100}%)`, transitionDelay: `${i * 140}ms` }}
+              >
                 {stack.map((n, k) => (
                   <span key={k}>{n}</span>
                 ))}

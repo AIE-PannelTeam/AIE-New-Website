@@ -9,7 +9,7 @@ export function Hero({ whatsapp, phone, sinceYear }: { whatsapp: string | null; 
       <div className="container">
         <h1 id="home-title" className={styles.h1}>
           <span className={styles.line1}>Where are you now?</span>{" "}
-          <span className={styles.line2}>We know your next station.</span>
+          <span className={styles.line2}>We know your <span className={styles.next}>next station.</span></span>
         </h1>
         <p className={styles.sub}>
           SSC, Intermediate, Diploma, Engineering and entrance coaching in Hyderabad

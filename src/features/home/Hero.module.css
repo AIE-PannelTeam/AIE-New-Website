@@ -27,6 +27,11 @@
   color: var(--c-accent);
 }
 
+/* takes the colour of the chosen line */
+.next {
+  color: var(--route);
+}
+
 /* Animation 1: mask reveal, CSS only, full-motion only (text is in the HTML) */
 :global(html[data-motion="full"]) .line1,
 :global(html[data-motion="full"]) .line2 {
@@ -99,7 +104,7 @@
 }
 
 .chip[aria-checked="true"] {
-  border-color: var(--c-accent);
+  border-color: var(--route);
   color: var(--c-brand-deep);
   font-weight: 700;
 }
@@ -110,7 +115,7 @@
   inset: -1px;
   z-index: -1;
   border-radius: var(--r-pill);
-  background: var(--c-accent);
+  background: var(--route);
 }
 
 .chipText {
@@ -279,7 +284,14 @@
   flex: 1 1 auto;
 }
 
-/* MPC / MEC · CEC toggle (under the chips, on deep blue) */
+/* small laptops: the map is drawn smaller, so it moves down, clear of the route card */
+@media (min-width: 1200px) and (max-width: 1339px) {
+  .mapDesktop {
+    padding-top: 56px;
+  }
+}
+
+/* MPC / CEC toggle (under the chips, on dark) */
 .streamRow {
   display: flex;
   flex-wrap: wrap;
@@ -318,7 +330,7 @@
 }
 
 .toggleBtn[aria-checked="true"] {
-  background: var(--c-accent);
+  background: var(--route);
   color: var(--c-brand-deep);
 }
 

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildChain, getRoute, routeStations, whatsappMessage } from "@/components/line-map/data";
+import { admissionHref, ticketStops } from "@/features/home/ticket";
+import { INTERESTS } from "@/features/admission/admission";
 import { formatBoardDate, formatPhone } from "@/lib/format";
 import { waLink } from "@/lib/whatsapp";
 
@@ -48,6 +50,16 @@ describe("Line Map routes (Prompt 01)", () => {
     expect(c.d).toBe("M420 350 L660 350 L780 230");
     expect(c.stationLengths[1]).toBe(240);
     expect(() => buildChain(["c10", "career"])).toThrow();
+  });
+
+  it("Home ticket: stops, and admission links the form understands", () => {
+    expect(ticketStops(getRoute("class10"))[1]).toBe("Inter or Diploma");
+    expect(ticketStops(getRoute("skill"))).toEqual(["Job skills", "Career"]);
+    expect(admissionHref(getRoute("class10"))).toBe("/admission?level=class-10");
+    for (const r of [getRoute("intermediate"), getRoute("intermediate", "mec-cec"), getRoute("diploma"), getRoute("be"), getRoute("skill")]) {
+      const interest = new URLSearchParams(admissionHref(r).split("?")[1]).get("interest");
+      expect(INTERESTS.map((i) => i.key)).toContain(interest);
+    }
   });
 
   it("WhatsApp message carries stage and route", () => {

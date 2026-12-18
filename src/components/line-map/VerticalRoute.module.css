@@ -16,7 +16,7 @@
   bottom: 22px;
   width: 6px;
   border-radius: 3px;
-  background: var(--c-accent);
+  background: var(--route);
 }
 
 .line > .stop,
@@ -53,13 +53,13 @@
   height: 32px;
   border-radius: 50%;
   background: var(--c-brand-deep);
-  border: 5px solid var(--c-accent);
+  border: 5px solid var(--route);
 }
 
 .stop[data-here] .dot {
   box-shadow:
     0 0 0 6px var(--c-brand),
-    0 0 0 8px var(--c-accent-glow);
+    0 0 0 8px color-mix(in srgb, var(--route) 45%, transparent);
 }
 
 .link {
@@ -79,7 +79,7 @@
 
 .sub {
   font-size: var(--fs-small);
-  color: var(--c-accent);
+  color: var(--c-on-dark-2);
 }
 
 .fork {

@@ -1,0 +1,554 @@
+/* About AIE (the institute): dark hero, light page, line colours. The people are on /instructors. */
+
+.page {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+.h2 {
+  color: var(--c-ink);
+  font-size: var(--fs-h2);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  padding-top: calc(var(--sp-3) + var(--header-h) + var(--sp-6));
+  padding-bottom: var(--sp-8);
+  background: var(--c-brand-deep);
+  color: var(--c-on-dark-1);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: calc(var(--header-top) + var(--header-h) + var(--sp-7));
+    padding-bottom: var(--sp-9);
+  }
+}
+
+.heroGrid {
+  display: grid;
+  gap: var(--sp-7);
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+}
+
+.kicker {
+  color: var(--c-on-dark-2);
+}
+
+.h1 {
+  margin-top: var(--sp-3);
+  color: var(--c-white);
+  font-size: clamp(2.5rem, 1.3rem + 5vw, 5.5rem);
+  line-height: 1;
+}
+
+.h1Line {
+  display: block;
+  color: var(--c-accent);
+}
+
+:global(html[data-motion="full"]) .h1Line {
+  animation: climb 700ms 200ms var(--ease-out) backwards;
+}
+
+@keyframes climb {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.tagline {
+  max-width: 46ch;
+  margin-top: var(--sp-5);
+  color: var(--c-on-dark-1);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.45;
+}
+
+/* the right side of the hero: the route, then the numbers */
+.glance {
+  display: grid;
+  gap: var(--sp-7);
+}
+
+.route {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+}
+
+/* the track to the next stop, in this stop's colour */
+.stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  right: -10px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+
+:global(html[data-motion="full"]) .stop:not(:last-child)::before {
+  animation: track 500ms var(--ease-out) backwards;
+  animation-delay: calc(300ms + var(--i) * 150ms);
+}
+
+@keyframes track {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.stopDot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border: 5px solid var(--line);
+  border-radius: 50%;
+  background: var(--c-brand-deep);
+}
+
+.stop:last-child .stopDot {
+  background: var(--line);
+}
+
+.short {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .short {
+    display: inline;
+  }
+}
+
+.stopLabel {
+  padding-right: var(--sp-1);
+  color: var(--c-on-dark-1);
+  font-weight: 700;
+  font-size: clamp(0.75rem, 0.65rem + 0.3vw, 0.9375rem);
+  line-height: 1.2;
+}
+
+/* AIE at a glance: big numbers on a metro line */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: var(--sp-3);
+}
+
+.fact {
+  border-top: 6px solid var(--c-accent);
+  padding-top: var(--sp-3);
+}
+
+.fact:nth-child(2) {
+  border-color: var(--c-line-diploma);
+}
+
+.fact:nth-child(3) {
+  border-color: var(--c-line-school);
+}
+
+.factLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.factBig {
+  display: block;
+  color: var(--c-white);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2rem, 1.4rem + 3vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.factSmall {
+  display: block;
+  margin-top: var(--sp-2);
+  color: var(--c-on-dark-2);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
+.factLink:hover .factSmall {
+  color: var(--c-white);
+}
+
+/* ---------- who we are ---------- */
+.who {
+  padding-block: var(--sp-8) 0;
+}
+
+.whoGrid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.whoHead {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-5);
+}
+
+/* the motto, from the institute's own site */
+.motto {
+  margin: 0;
+  padding: var(--sp-5);
+  border-left: 6px solid var(--c-line-commerce);
+  border-radius: 0 var(--r-card) var(--r-card) 0;
+  background: var(--c-white);
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+
+.motto blockquote {
+  margin: 0;
+  color: var(--c-ink);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: var(--ls-heading);
+}
+
+.motto figcaption {
+  margin-top: var(--sp-3);
+  color: var(--c-mute);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .whoGrid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: var(--sp-8);
+  }
+}
+
+.whoText {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: 68ch;
+  color: var(--c-ocean);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.whoText p:first-child::first-line {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+
+.photo {
+  margin-top: var(--sp-7);
+}
+
+.photoFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-card-lg);
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .photoFrame {
+    aspect-ratio: 1312 / 520;
+  }
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+/* ---------- mission and vision ---------- */
+.mv {
+  padding-top: var(--sp-8);
+}
+
+.mvGrid {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 900px) {
+  .mvGrid {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start; /* each card only as tall as its words */
+    gap: var(--sp-5);
+  }
+}
+
+.mvCard {
+  padding: var(--sp-5) var(--sp-6);
+  border-radius: var(--r-card-lg);
+  background: var(--c-white);
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+
+.mvCard[data-kind="vision"] {
+  background: var(--c-brand-deep);
+  box-shadow: none;
+}
+
+.mvLabel {
+  margin: 0;
+  color: var(--c-mute);
+  font-size: var(--fs-label);
+}
+
+.mvCard[data-kind="vision"] .mvLabel {
+  color: var(--c-on-dark-2);
+}
+
+.mvText {
+  margin-top: var(--sp-3);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.mvCard[data-kind="vision"] .mvText {
+  color: var(--c-white);
+}
+
+/* ---------- how we teach ---------- */
+.how {
+  padding-top: var(--sp-8);
+}
+
+.hlList {
+  display: grid;
+  gap: var(--sp-4);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .hlList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .hlList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.hl {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+  box-shadow: inset 0 6px 0 var(--hl), 0 0 0 1px var(--c-line);
+}
+
+.hlNo {
+  color: var(--hl);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 2.5rem;
+  line-height: 1;
+  -webkit-text-stroke: 1.5px var(--c-brand-deep);
+}
+
+.hlTitle {
+  color: var(--c-ink);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.hlNote {
+  color: var(--c-mute);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---------- what we teach ---------- */
+.what {
+  padding-block: var(--sp-8);
+}
+
+.lines {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
+@media (min-width: 768px) {
+  .lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .lines {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.line {
+  position: relative;
+  display: grid;
+  gap: var(--sp-1);
+  height: 100%;
+  padding: var(--sp-5) var(--sp-5) var(--sp-5) calc(var(--sp-5) + 10px);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+  box-shadow: 0 0 0 1px var(--c-line);
+  color: var(--c-ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.line::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  background: var(--line);
+}
+
+.line:hover {
+  box-shadow: 0 0 0 2px var(--line), var(--shadow-raised);
+  transform: translateY(-4px);
+}
+
+.lineTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.lineText {
+  color: var(--c-mute);
+  font-size: var(--fs-small);
+}
+
+.lineGo {
+  margin-top: var(--sp-2);
+  font-weight: 800;
+}
+
+.whereTitle {
+  margin-top: var(--sp-7);
+  color: var(--c-ink);
+  font-size: var(--fs-h3);
+}
+
+.branches {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.branches .branch {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-card);
+  background: var(--c-brand-deep);
+  color: var(--c-on-dark-2);
+}
+
+.branchName {
+  color: var(--c-white);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.branchAddr {
+  font-size: var(--fs-small);
+}
+
+.branchPhone {
+  justify-self: start;
+  color: var(--c-white);
+  font-weight: 700;
+}
+
+.branchGo {
+  justify-self: start;
+  margin-top: var(--sp-2);
+  color: var(--c-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- a career building institute ---------- */
+.career {
+  padding-block: var(--sp-8);
+  background: var(--c-accent);
+  color: var(--c-brand-deep);
+}
+
+.careerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+}
+
+.careerTitle {
+  color: inherit;
+  font-size: var(--fs-h2);
+}
+
+.careerText {
+  max-width: 60ch;
+  margin-top: var(--sp-3);
+  font-size: 1.0625rem;
+}
+
+.careerBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}

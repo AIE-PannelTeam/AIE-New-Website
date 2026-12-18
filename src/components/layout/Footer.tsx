@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { directionsUrl, type Branch } from "@/features/admission/admission";
 import type { SiteSettings } from "@/lib/data/types";
 import { formatPhone, telHref } from "@/lib/format";
-import { SITE } from "@/lib/site";
+import { ENABLED, SITE } from "@/lib/site";
 import styles from "./Footer.module.css";
 
 const SOCIAL_LABELS: Record<string, string> = {
@@ -12,7 +13,7 @@ const SOCIAL_LABELS: Record<string, string> = {
   x: "X",
 };
 
-export function Footer({ settings, studentLoginHref }: { settings: SiteSettings; studentLoginHref: string }) {
+export function Footer({ settings, studentLoginHref, branches }: { settings: SiteSettings; studentLoginHref: string; branches: Branch[] }) {
   const year = new Date().getFullYear();
   const social = Object.entries(settings.social).filter(([, url]) => Boolean(url));
   const columns = [
@@ -20,15 +21,17 @@ export function Footer({ settings, studentLoginHref }: { settings: SiteSettings;
       title: "Learn",
       links: [
         { href: "/programs", label: "Programs" },
-        { href: "/entrance", label: "Entrance Exams" },
         { href: "/skills", label: "Skill Courses" },
       ],
     },
     {
       title: "Explore",
       links: [
+        { href: "/about", label: "About AIE" },
+        { href: "/instructors", label: "Instructors" },
         { href: "/careers", label: "Career Guidance" },
-        { href: "/results", label: "Results" },
+        ...(ENABLED.results ? [{ href: "/results", label: "AIE Results" }] : []),
+        { href: "/events", label: "Events" },
         { href: "/campus", label: "Campus Life" },
       ],
     },
@@ -48,7 +51,27 @@ export function Footer({ settings, studentLoginHref }: { settings: SiteSettings;
         <div className={styles.brand}>
           <p className={styles.name}>{SITE.name}</p>
           <address className={styles.contact}>
-            {settings.address && <span>{settings.address}</span>}
+            {branches.length > 0 ? (
+              branches.map((b) => {
+                const map = directionsUrl(b);
+                return (
+                  <span key={b.slug} className={styles.branch}>
+                    <strong>{b.name}</strong>
+                    {b.address && <> · {b.address}</>}
+                    {map && (
+                      <>
+                        {" · "}
+                        <a href={map} target="_blank" rel="noopener noreferrer" aria-label={`Directions to the ${b.name} branch`}>
+                          Directions
+                        </a>
+                      </>
+                    )}
+                  </span>
+                );
+              })
+            ) : (
+              settings.address && <span>{settings.address}</span>
+            )}
             <span className={styles.row}>
               {settings.phones.map((p, i) => (
                 <span key={p}>
@@ -103,7 +126,6 @@ export function Footer({ settings, studentLoginHref }: { settings: SiteSettings;
           ))}
           <li><Link href="/privacy">Privacy Policy</Link></li>
           <li><Link href="/terms">Terms</Link></li>
-          <li><Link href="/refund-policy">Refund Policy</Link></li>
         </ul>
       </div>
     </footer>

@@ -9,10 +9,17 @@ function Stop({ id, route }: { id: StationId; route: RouteDef }) {
   return (
     <li className={styles.stop} data-here={isHere || undefined}>
       <span className={styles.dot} aria-hidden="true" />
-      <Link href={s.href} className={styles.link}>
-        <span className={styles.title}>{s.title}</span>
-        {sub && <span className={styles.sub}>{sub}</span>}
-      </Link>
+      {s.href ? (
+        <Link href={s.href} className={styles.link}>
+          <span className={styles.title}>{s.title}</span>
+          {sub && <span className={styles.sub}>{sub}</span>}
+        </Link>
+      ) : (
+        <span className={styles.link}>
+          <span className={styles.title}>{s.title}</span>
+          {sub && <span className={styles.sub}>{sub}</span>}
+        </span>
+      )}
     </li>
   );
 }

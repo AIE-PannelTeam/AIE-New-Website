@@ -6,10 +6,10 @@ import styles from "./Hero.module.css";
 
 const STREAMS: Array<{ id: InterStream; label: string }> = [
   { id: "mpc", label: "MPC" },
-  { id: "mec-cec", label: "MEC · CEC" },
+  { id: "mec-cec", label: "CEC" },
 ];
 
-/** Shown only for "I'm in Intermediate": MPC goes via EAPCET, MEC · CEC stays on board coaching. */
+/** Shown only for "I'm in Intermediate": MPC goes via EAPCET, CEC stays on board coaching (id kept as "mec-cec" for old links). */
 export function StreamToggle() {
   const { stage, stream, setStream } = useStage();
   if (stage !== "intermediate") return null;

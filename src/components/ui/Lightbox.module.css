@@ -1,0 +1,146 @@
+/* Full-screen photo / video viewer (Events, Campus) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  background: var(--c-lightbox);
+  color: var(--c-white);
+}
+
+:global(html[data-motion="full"]) .lightbox[data-fade] {
+  animation: lbIn 300ms var(--ease-out);
+}
+
+@keyframes lbIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--c-on-dark-2);
+}
+
+.close,
+.btn {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 1px solid var(--c-dark-line);
+  border-radius: 50%;
+  color: var(--c-white);
+  font-size: 1.25rem;
+}
+
+.close:hover,
+.btn:hover {
+  background: var(--c-ocean);
+}
+
+.stage {
+  position: relative;
+  margin: 0 var(--sp-3);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: center / contain no-repeat;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.slide[data-on] {
+  opacity: 1;
+  visibility: visible;
+  view-transition-name: aie-photo;
+}
+
+:global(html[data-motion="full"]) .slide[data-on][data-dir] {
+  animation: slideIn 260ms var(--ease-out);
+}
+
+:global(html[data-motion="full"]) .slide[data-on][data-dir="-1"] {
+  animation-name: slideInBack;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes slideInBack {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+.img {
+  object-fit: contain;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  text-align: center;
+}
+
+.date {
+  color: var(--c-on-dark-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  line-height: 1.75;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    position: absolute;
+    inset: 50% var(--sp-4) auto;
+    justify-content: space-between;
+    padding: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .btn {
+    width: 56px;
+    height: 56px;
+    background: var(--c-lightbox-btn);
+    pointer-events: auto;
+  }
+}
+

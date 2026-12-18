@@ -98,6 +98,11 @@
   color: var(--c-brand-deep);
 }
 
+/* Admission form: hidden while a blank is being filled, so the keyboard and the field have the room */
+:global(body:has([data-hide-bar] :is(input:not([type="checkbox"]), [role="combobox"]):focus)) .bar {
+  display: none;
+}
+
 @media (min-width: 768px) {
   .float {
     display: flex;

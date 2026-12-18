@@ -48,3 +48,9 @@
 
 .dark .name { color: var(--c-white); }
 .dark .sub { color: var(--c-on-dark-2); }
+
+@media (max-width: 400px) {
+  .logo {
+    gap: var(--sp-2);
+  }
+}

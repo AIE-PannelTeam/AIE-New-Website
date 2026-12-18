@@ -1,0 +1,139 @@
+/* Poster drawings (EventArt.tsx): ink and paper shapes on the event type's colour. */
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--type);
+  color: var(--type);
+}
+
+.ink {
+  fill: var(--c-brand-deep);
+}
+
+.paper {
+  fill: var(--c-white);
+}
+
+.inkLine,
+.paperLine,
+.colourLine {
+  fill: none;
+  stroke: var(--c-brand-deep);
+}
+
+.paperLine {
+  stroke: var(--c-white);
+}
+
+.colourLine {
+  stroke: currentColor;
+}
+
+.station {
+  fill: currentColor;
+  stroke: var(--c-brand-deep);
+  stroke-width: 6;
+}
+
+/* Each drawing has one small loop. Paused unless the deck is playing or the poster is pointed at. */
+:global(html[data-motion="full"]) :is(.spin, .spinBack, .wave, .swing, .bounce, .arc, .pulse) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 9s linear infinite paused;
+}
+
+:global([data-play]) :is(.spin, .spinBack, .wave, .swing, .bounce, .arc, .pulse),
+:global([data-poster]:hover) :is(.spin, .spinBack, .wave, .swing, .bounce, .arc, .pulse),
+:global([data-poster]:focus-visible) :is(.spin, .spinBack, .wave, .swing, .bounce, .arc, .pulse) {
+  animation-play-state: running !important;
+}
+
+:global(html[data-motion="full"]) .spinBack {
+  animation-name: spinBack;
+  animation-duration: 6.5s;
+}
+
+:global(html[data-motion="full"]) .wave {
+  animation-name: wave;
+  animation-duration: 1.6s;
+  animation-timing-function: ease-in-out;
+}
+
+:global(html[data-motion="full"]) .swing {
+  transform-origin: 50% 0;
+  animation-name: swing;
+  animation-duration: 3.2s;
+  animation-timing-function: ease-in-out;
+}
+
+:global(html[data-motion="full"]) .bounce {
+  animation-name: bounce;
+  animation-duration: 1.4s;
+  animation-timing-function: ease-in-out;
+}
+
+/* the ball travels along the dashed arc */
+:global(html[data-motion="full"]) .arc {
+  transform-box: view-box;
+  transform-origin: 120px 226px;
+  animation-name: arc;
+  animation-duration: 2.6s;
+  animation-timing-function: ease-in-out;
+}
+
+:global(html[data-motion="full"]) .pulse {
+  animation-name: pulse;
+  animation-duration: 1.8s;
+  animation-timing-function: ease-out;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinBack {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes wave {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes swing {
+  25% {
+    transform: rotate(9deg);
+  }
+  75% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-9px) rotate(8deg);
+  }
+}
+
+@keyframes arc {
+  25% {
+    transform: rotate(62deg);
+  }
+  75% {
+    transform: rotate(-62deg);
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { MotionScript } from "@/components/motion/MotionScript";
 import { fontVariables } from "@/lib/fonts";
-import { MOTION_SCRIPT } from "@/lib/motion/motion-script";
 import { SITE } from "@/lib/site";
 import "@/styles/globals.css";
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B2A3D", // brand deep blue (meta tag needs a literal value)
+  themeColor: "#111827", // brand ink (meta tag needs a literal value)
   width: "device-width",
   initialScale: 1,
 };
@@ -33,9 +33,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-IN" className={fontVariables} suppressHydrationWarning>
       <head>
         {/* Decides full vs reduced motion before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
+        <MotionScript />
       </head>
-      <body>
+      {/* browser extensions such as Grammarly add attributes to the body before React starts */}
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main">
           Skip to content
         </a>

@@ -129,3 +129,22 @@ ol[role="list"] {
   background: var(--c-accent);
   color: var(--c-brand-deep);
 }
+
+/* Print only the marked card (Careers: documents bag) on pages that have one. */
+@media print {
+  body:has([data-print-area]) * {
+    visibility: hidden;
+  }
+  [data-print-area],
+  [data-print-area] * {
+    visibility: visible;
+  }
+  [data-print-area] {
+    position: absolute;
+    inset: 0 0 auto 0;
+    box-shadow: none !important;
+  }
+  [data-no-print] {
+    display: none !important;
+  }
+}

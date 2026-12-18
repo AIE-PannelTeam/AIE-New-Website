@@ -108,3 +108,17 @@
     grid-column: auto;
   }
 }
+
+.branch {
+  display: block;
+}
+
+.branch strong {
+  color: var(--c-white);
+  font-weight: 700;
+}
+
+.branch a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

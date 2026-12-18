@@ -45,3 +45,25 @@ html[data-motion="reduced"] [data-reveal] {
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* Entrance exam switch (View Transitions): page content cross-fades in 400ms.
+   The exam chips are their own group and are not faded, so the selected fill
+   can slide. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+}
+
+::view-transition-old(exam-chips) {
+  display: none;
+}
+
+::view-transition-new(exam-chips) {
+  animation: none;
+}
+
+/* Skills: course card grows into the syllabus sheet (and back). */
+::view-transition-group(skill-sheet) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
