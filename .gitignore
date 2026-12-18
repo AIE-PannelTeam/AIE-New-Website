@@ -25,3 +25,6 @@ coverage/
 .DS_Store
 Thumbs.db
 *.log
+
+# office material (100 MB of syllabus PDFs); the data is in src/features/programs/diplomaSyllabus.ts
+/Diploma Syllabus/

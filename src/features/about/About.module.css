@@ -1,0 +1,757 @@
+/* About & Faculty, "ID Card Wall" (Prompt 06). Grey Slate palette via tokens. */
+
+.page {
+  background: var(--c-paper);
+}
+
+/* ---------- S1 Hero (dark): Chairman, then Managing Director ---------- */
+.hero {
+  display: grid;
+  gap: var(--sp-9);
+  padding-top: calc(var(--sp-3) + var(--header-h) + var(--sp-6));
+  padding-bottom: var(--sp-8);
+  background: var(--c-brand-deep);
+  color: var(--c-on-dark-1);
+  overflow: hidden;
+}
+
+.leader {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+}
+
+.leaderTitle {
+  color: var(--c-white);
+}
+
+.titleA {
+  display: block;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.titleB {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--c-accent);
+  font-size: clamp(2.75rem, 1.6rem + 4vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.bio {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: 60ch;
+  margin-top: var(--sp-5);
+  color: var(--c-on-dark-2);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* photo with a name plate over its corner */
+.photoWrap {
+  position: relative;
+  margin: 0 0 var(--sp-7);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 616 / 420;
+  border-radius: var(--r-card-lg);
+  overflow: hidden;
+  background: var(--c-brand);
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+/* a leader without a photo yet */
+.frameInitials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--c-accent);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(4rem, 2rem + 8vw, 9rem);
+  letter-spacing: -0.03em;
+}
+
+.plate {
+  position: absolute;
+  left: calc(-1 * var(--sp-2));
+  bottom: calc(-1 * var(--sp-8));
+  display: grid;
+  gap: 2px;
+  max-width: 92%;
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-card);
+  background: var(--c-accent);
+  color: var(--c-brand-deep);
+  box-shadow: var(--shadow-raised);
+}
+
+.plateName {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+  line-height: 1.1;
+}
+
+.plateRole {
+  margin-top: var(--sp-1);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.plateQual {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: calc(var(--header-top) + var(--header-h) + var(--sp-7));
+    padding-bottom: var(--sp-9);
+  }
+  .plate {
+    bottom: calc(-1 * var(--sp-7));
+  }
+}
+
+@media (min-width: 1024px) {
+  .leader {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+  .flip .photoWrap {
+    order: -1;
+  }
+  .plate {
+    left: calc(-1 * var(--sp-5));
+    padding: var(--sp-5) var(--sp-6);
+  }
+  /* always towards the text */
+  .flip .plate {
+    left: auto;
+    right: calc(-1 * var(--sp-5));
+  }
+}
+
+@media (min-width: 1280px) {
+  .leader {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 616px);
+  }
+  .flip {
+    grid-template-columns: minmax(0, 616px) minmax(0, 1fr);
+  }
+}
+
+/* the plate slides onto the photo once */
+:global(html[data-motion="full"]) .onLoad .plate {
+  animation: plateIn 500ms 400ms var(--ease-out) backwards;
+}
+
+:global(html[data-motion="full"]) .photoWrap[data-reveal="pending"] .plate {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+:global(html[data-motion="full"]) .photoWrap[data-reveal="done"] .plate {
+  transition:
+    transform 500ms var(--ease-out) 350ms,
+    opacity 500ms var(--ease-out) 350ms;
+}
+
+@keyframes plateIn {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+/* ---------- S1b The promise, mission and vision ---------- */
+.promise {
+  padding-top: var(--sp-8);
+}
+
+.h1 {
+  color: var(--c-ink);
+  font-size: var(--fs-h2);
+}
+
+.mvGrid {
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+}
+
+@media (min-width: 768px) {
+  .mvGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+  }
+}
+
+.mvCard {
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+}
+
+.mvLabel {
+  margin: 0;
+  color: var(--c-mute);
+  font-size: var(--fs-label);
+}
+
+.mvText {
+  margin-top: var(--sp-2);
+  color: var(--c-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.3;
+}
+
+/* the office's photo with students, when there is one */
+.groupPhoto {
+  padding-top: var(--sp-8);
+}
+
+.groupFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-card-lg);
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .groupFrame {
+    aspect-ratio: 1312 / 520;
+  }
+}
+
+/* ---------- S2 Meet your mentors ---------- */
+.faculty {
+  padding-block: var(--sp-8);
+  scroll-margin-top: calc(var(--header-h) + var(--sp-5));
+}
+
+@media (min-width: 768px) {
+  .faculty {
+    padding-block: var(--sp-9);
+  }
+}
+
+.h2 {
+  color: var(--c-ink);
+  font-size: var(--fs-h2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+
+.chip {
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  color: var(--c-ink);
+  font-weight: 600;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--c-sea);
+}
+
+/* a stream chip carries its colour */
+.chip[style]::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: var(--sp-2);
+  border-radius: 50%;
+  background: var(--dept);
+}
+
+.chip[style][aria-pressed="true"]::before {
+  background: currentColor;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--c-brand);
+  background: var(--c-brand);
+  color: var(--c-white);
+}
+
+/* phones 2 per row, tablets 3, desktop 4 */
+.wall {
+  --swing: 0deg;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6) var(--sp-3);
+  margin-top: var(--sp-7);
+}
+
+@media (min-width: 768px) {
+  .wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-7) var(--sp-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.slot[data-gone] {
+  display: none;
+}
+
+.hanger {
+  position: relative;
+  height: 100%;
+  transform: rotate(var(--swing));
+  transform-origin: 50% -12px;
+}
+
+/* lanyard clip */
+.clip {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 14px;
+  border-radius: var(--r-pill);
+  background: var(--c-brand);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .clip {
+    width: 60px;
+    height: 16px;
+  }
+}
+
+.flipper {
+  position: relative;
+  display: grid;
+  /* the back face must never widen the card past its column */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  height: 100%;
+  perspective: 1000px;
+}
+
+.front,
+.back {
+  grid-area: 1 / 1;
+  border-radius: var(--r-card);
+  backface-visibility: hidden;
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+
+.front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-4) var(--sp-3) var(--sp-4);
+  border: 1px solid var(--c-line);
+  background: var(--c-white);
+}
+
+@media (min-width: 768px) {
+  .front {
+    padding: var(--sp-5);
+  }
+}
+
+.back {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--sp-5);
+  background: var(--c-brand);
+  color: var(--c-on-dark-1);
+  transform: rotateY(180deg);
+}
+
+.flipper[data-flipped] .front {
+  transform: rotateY(-180deg);
+}
+
+.flipper[data-flipped] .back {
+  transform: rotateY(0deg);
+}
+
+:global(html[data-motion="reduced"]) .front,
+:global(html[data-motion="reduced"]) .back {
+  transition: none;
+}
+
+.bar {
+  display: block;
+  height: 6px;
+  margin-top: var(--sp-1);
+  border-radius: var(--r-pill);
+  background: var(--dept);
+}
+
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-top: var(--sp-3);
+  border-radius: var(--r-input);
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(135deg, rgb(17 24 39 / 0.04) 0 10px, transparent 10px 20px),
+    var(--c-ice);
+}
+
+@media (min-width: 768px) {
+  .photo {
+    aspect-ratio: 276 / 200;
+    margin-top: var(--sp-4);
+  }
+}
+
+.initials {
+  color: var(--c-ocean);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  letter-spacing: 0.02em;
+}
+
+.name {
+  margin-top: var(--sp-4);
+  color: var(--c-ink);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  line-height: 1.2;
+}
+
+.role {
+  margin-top: var(--sp-1);
+  color: var(--c-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.facultySub {
+  margin-top: var(--sp-2);
+  color: var(--c-mute);
+}
+
+.qual {
+  margin-top: var(--sp-2);
+  color: var(--c-mute);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* the whole front is the flip target */
+.flipBtn {
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  align-self: flex-start;
+  color: var(--c-ocean);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flipBtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-card);
+}
+
+.front:has(.flipBtn) {
+  cursor: pointer;
+}
+
+.front:has(.flipBtn):hover {
+  border-color: var(--c-sea);
+}
+
+.backKicker {
+  margin: 0;
+  color: var(--c-accent);
+  font-size: var(--fs-label);
+}
+
+.topics {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  color: var(--c-white);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.sheet .topics {
+  color: var(--c-ink);
+}
+
+.backFoot {
+  margin-top: auto;
+  padding-top: var(--sp-5);
+}
+
+.backName {
+  color: var(--c-accent);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.sheet .backName {
+  margin-top: var(--sp-5);
+  color: var(--c-ink);
+  font-size: 1.375rem;
+}
+
+.backQual {
+  margin-top: 2px;
+  color: var(--c-on-dark-2);
+  font-size: 0.8125rem;
+}
+
+.sheet .backQual {
+  color: var(--c-mute);
+}
+
+.backBtn {
+  width: 100%;
+  margin-top: var(--sp-4);
+}
+
+.backClose {
+  display: block;
+  margin: var(--sp-2) auto 0;
+  min-height: var(--tap-min);
+  color: var(--c-on-dark-2);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-7);
+}
+
+/* phones: bottom sheet instead of flip */
+.sheetRoot {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheetScrim {
+  position: absolute;
+  inset: 0;
+  background: var(--c-scrim);
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-6) var(--sp-5) calc(var(--sp-5) + env(safe-area-inset-bottom));
+  border-radius: var(--r-card-lg) var(--r-card-lg) 0 0;
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.sheet .backKicker {
+  color: var(--c-mute);
+}
+
+:global(html[data-motion="full"]) .sheet {
+  animation: sheetUp 300ms var(--ease-out);
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.sheetClose {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  background: var(--c-white);
+}
+
+/* ---------- S3 Highlights ---------- */
+.highlights {
+  padding-block: var(--sp-8);
+  background: var(--c-brand-deep);
+  color: var(--c-on-dark-1);
+}
+
+.hlList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+@media (min-width: 1024px) {
+  .hlList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+}
+
+.hlItem {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 72px;
+  padding: var(--sp-4);
+  border: 1px solid var(--c-dark-line);
+  border-radius: var(--r-card);
+  color: var(--c-white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem);
+  line-height: 1.2;
+}
+
+.hlItem::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+.hlCta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-7);
+}
+
+/* ---------- Instructors page: heading over the leaders, office team, closing band ---------- */
+.peopleHead {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.peopleKicker {
+  color: var(--c-on-dark-2);
+}
+
+.peopleH1 {
+  color: var(--c-white);
+  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5rem);
+  line-height: 1;
+}
+
+.peopleH1 span {
+  color: var(--c-accent);
+}
+
+.peopleSub {
+  max-width: 60ch;
+  color: var(--c-on-dark-2);
+  font-size: 1.125rem;
+}
+
+.office {
+  padding-bottom: var(--sp-8);
+}
+
+.officeTitle {
+  color: var(--c-ink);
+  font-size: var(--fs-h3);
+}
+
+.officeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+.office .officeItem {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+}
+
+.officeName {
+  font-weight: 700;
+}
+
+.officeRole {
+  color: var(--c-mute);
+  font-size: var(--fs-small);
+}
+
+.peopleCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+}
+
+.peopleCtaText {
+  color: var(--c-white);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-heading);
+  line-height: 1.1;
+}
+
+.peopleCtaBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}

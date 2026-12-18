@@ -137,8 +137,9 @@ export function LineMap({ route }: { route: RouteDef }) {
 
   // Move focus into the popover so keyboard users reach "See programs".
   const popRef = useRef<HTMLAnchorElement>(null);
+  const popCloseRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (open) popRef.current?.focus({ preventScroll: true });
+    if (open) (popRef.current ?? popCloseRef.current)?.focus({ preventScroll: true });
   }, [open]);
 
   const closePopover = useCallback(() => {
@@ -223,11 +224,11 @@ export function LineMap({ route }: { route: RouteDef }) {
             >
               <circle cx={s.x} cy={s.y} r={30} className={styles.hit} />
               <circle cx={s.x} cy={s.y} r={15} data-dot className={styles.dot} />
-              <text x={s.x} y={above ? s.y - 44 : s.y + 46} className={styles.title}>
+              <text x={s.x + (s.dx ?? 0)} y={above ? s.y - 44 : s.y + 46} className={styles.title}>
                 {s.title}
               </text>
               {sub && (
-                <text x={s.x} y={above ? s.y - 25 : s.y + 66} className={styles.sub}>
+                <text x={s.x + (s.dx ?? 0)} y={above ? s.y - 25 : s.y + 66} className={styles.sub}>
                   {sub}
                 </text>
               )}
@@ -252,10 +253,12 @@ export function LineMap({ route }: { route: RouteDef }) {
           <p className={styles.popTitle}>{openStation.title}</p>
           <p className={styles.popText}>{openStation.info}</p>
           <div className={styles.popActions}>
-            <Link ref={popRef} href={openStation.href} className={styles.popLink}>
-              See programs →
-            </Link>
-            <button type="button" className={styles.popClose} onClick={closePopover}>
+            {openStation.href && (
+              <Link ref={popRef} href={openStation.href} className={styles.popLink}>
+                See programs →
+              </Link>
+            )}
+            <button ref={popCloseRef} type="button" className={styles.popClose} onClick={closePopover}>
               <span className="visually-hidden">Close</span>
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                 <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />

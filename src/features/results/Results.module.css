@@ -1,0 +1,980 @@
+/* Results & Notices, "Departure Board" (Prompt 07). Grey Slate palette via tokens. */
+
+.page {
+  background: var(--c-paper);
+}
+
+.h2 {
+  color: var(--c-ink);
+  font-size: var(--fs-h2);
+}
+
+.h2Small {
+  color: var(--c-ink);
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+}
+
+/* ---------- S1 Hero + search (dark) ---------- */
+.hero {
+  padding-top: calc(var(--sp-3) + var(--header-h) + var(--sp-5));
+  padding-bottom: var(--sp-8);
+  background: var(--c-brand);
+  color: var(--c-on-dark-1);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: calc(var(--header-top) + var(--header-h) + var(--sp-7));
+  }
+}
+
+.h1 {
+  color: var(--c-white);
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 4rem);
+}
+
+.sub {
+  margin-top: var(--sp-3);
+  color: var(--c-on-dark-2);
+}
+
+.searchCard {
+  margin-top: var(--sp-5);
+  padding: var(--sp-4);
+  border-radius: var(--r-card-lg);
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-ticket);
+}
+
+@media (min-width: 768px) {
+  .searchCard {
+    margin-top: var(--sp-6);
+    padding: var(--sp-5);
+  }
+}
+
+.searchForm {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.label {
+  color: var(--c-ink);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+.idRow {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 768px) {
+  .idRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sp-5);
+  }
+  .idRow .input {
+    min-height: var(--btn-lg);
+    padding-inline: var(--sp-5);
+    font-size: 1.0625rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .idRow[data-step="1"] {
+    grid-template-columns: minmax(0, 1fr) 342px;
+  }
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-input);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-size: var(--fs-input);
+  text-overflow: ellipsis;
+}
+
+.input::placeholder {
+  color: var(--c-mute);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--c-brand);
+}
+
+.input[readonly] {
+  background: var(--c-ice);
+  font-family: var(--font-mono);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--c-error-text);
+}
+
+.go {
+  min-width: 220px;
+}
+
+.change {
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-3);
+  color: var(--c-ocean);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.verify {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: var(--sp-4) 0 0;
+  border: 0;
+  border-top: 1px dashed var(--c-line);
+}
+
+.verifyLegend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--c-ink);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.verifyHelp {
+  clear: both;
+  color: var(--c-mute);
+  font-size: var(--fs-small);
+}
+
+.verifyGrid {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .verifyGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .verify .go {
+    justify-self: start;
+  }
+}
+
+.fieldError,
+.formError {
+  color: var(--c-error-text);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
+.formError {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-input);
+  background: var(--c-error-bg);
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.skeleton {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.skeleton span {
+  height: 14px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--c-ice), var(--c-paper), var(--c-ice));
+  background-size: 200% 100%;
+}
+
+.skeleton span:nth-child(2) {
+  width: 80%;
+}
+
+.skeleton span:nth-child(3) {
+  width: 60%;
+}
+
+:global(html[data-motion="full"]) .skeleton span {
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.result:focus {
+  outline: none;
+}
+
+.resultHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.resultName {
+  color: var(--c-ink);
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+}
+
+.resultBatch {
+  margin-top: 2px;
+  color: var(--c-mute);
+}
+
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.empty {
+  margin-top: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-input);
+  color: var(--c-mute);
+}
+
+.scores {
+  width: 100%;
+  margin-top: var(--sp-4);
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.scores th {
+  padding: var(--sp-2) var(--sp-2) var(--sp-2) 0;
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-mute);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.scores td {
+  padding: var(--sp-3) var(--sp-2) var(--sp-3) 0;
+  border-bottom: 1px solid var(--c-ice);
+  color: var(--c-ink);
+}
+
+:global(html[data-motion="full"]) .scores tbody tr {
+  animation: rowIn 300ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 50ms);
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.scoreExam {
+  display: block;
+  color: var(--c-mute);
+  font-size: 0.8125rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .scores .mono {
+    padding-right: var(--sp-4);
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ---------- S2 Departure board ---------- */
+.board {
+  --board-cols: minmax(0, 1.3fr) minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 0.8fr) 112px;
+  margin-top: var(--sp-7);
+}
+
+.boardHead {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .boardHead {
+    display: grid;
+    grid-template-columns: var(--board-cols);
+    gap: var(--sp-4);
+    padding: 0 var(--sp-5) var(--sp-3);
+    color: var(--c-accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.boardList {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+/* phones: each exam is a card */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name go"
+    "what go"
+    "date go"
+    "status go";
+  gap: var(--sp-1) var(--sp-4);
+  align-items: center;
+  padding: var(--sp-4);
+  border: 1px solid var(--c-dark-card-line);
+  border-radius: var(--r-input);
+  background: var(--c-brand-deep);
+  color: var(--c-on-dark-1);
+  font-family: var(--font-mono);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: var(--board-cols);
+    grid-template-areas: "name what date status go";
+    gap: var(--sp-4);
+    min-height: 64px;
+    padding: var(--sp-3) calc(var(--sp-5) - 1px);
+  }
+
+  /* split-flap seam: a hairline behind the letters, with a hinge at each end */
+  .row::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 5px) 0 auto;
+    height: 10px;
+    background:
+      linear-gradient(var(--c-dark-line), var(--c-dark-line)) 0 50% / 4px 10px no-repeat,
+      linear-gradient(var(--c-dark-line), var(--c-dark-line)) 100% 50% / 4px 10px no-repeat,
+      linear-gradient(var(--c-dark-card-line), var(--c-dark-card-line)) 50% 50% / 100% 1px no-repeat;
+    pointer-events: none;
+  }
+
+  .row > * {
+    position: relative;
+  }
+}
+
+a.row:hover,
+a.row:focus-visible {
+  border-color: var(--c-accent);
+}
+
+a.row:hover .bGo svg,
+a.row:focus-visible .bGo svg {
+  transform: translateY(-3px);
+}
+
+.bName {
+  grid-area: name;
+  color: var(--c-white);
+  font-weight: 700;
+  font-size: clamp(0.9375rem, 0.82rem + 0.42vw, 1.1875rem);
+  letter-spacing: 0.02em;
+}
+
+.bWhat {
+  grid-area: what;
+  color: var(--c-on-dark-2);
+  font-size: clamp(0.8125rem, 0.66rem + 0.6vw, 1.1875rem);
+  letter-spacing: 0.02em;
+}
+
+.bDate {
+  grid-area: date;
+  color: var(--c-on-dark-2);
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 1rem);
+}
+
+.bStatus {
+  grid-area: status;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--sp-4);
+}
+
+.bGo {
+  grid-area: go;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-self: end;
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+.bGo svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.boardEmpty {
+  padding: var(--sp-6) var(--sp-5);
+  border: 1px dashed var(--c-dark-line);
+  border-radius: var(--r-input);
+  background: var(--c-brand-deep);
+  color: var(--c-on-dark-2);
+  text-align: center;
+}
+
+.boardEmpty strong {
+  display: block;
+  margin-bottom: var(--sp-1);
+  color: var(--c-white);
+  font-size: 1.125rem;
+}
+
+.boardMore {
+  min-height: var(--tap-min);
+  margin-top: var(--sp-3);
+  padding: 0 var(--sp-5);
+  border: 1px solid var(--c-dark-line);
+  border-radius: var(--r-pill);
+  color: var(--c-on-dark-1);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 700;
+  font-size: clamp(0.8125rem, 0.75rem + 0.35vw, 1.0625rem);
+  letter-spacing: 0.04em;
+}
+
+.status[data-status="out"] {
+  color: var(--c-status-live);
+}
+
+.status[data-status="awaited"] {
+  color: var(--c-accent);
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+:global(html[data-motion="full"]) .liveDot {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(1.6);
+  }
+}
+
+/* a status just changed: border blinks 3 times, then stops */
+:global(html[data-motion="full"]) .row[data-blink] {
+  animation: blink 600ms ease-in-out 3;
+}
+
+@keyframes blink {
+  50% {
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 2px var(--c-accent);
+  }
+}
+
+.updated {
+  margin-top: var(--sp-4);
+  color: var(--c-on-dark-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* ---------- S3 Toppers ---------- */
+.toppers {
+  padding-block: var(--sp-8) var(--sp-7);
+}
+
+.lead {
+  margin-top: var(--sp-2);
+  color: var(--c-mute);
+}
+
+.toppersHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-5);
+}
+
+.topperFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.selectWrap {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.selLabel {
+  color: var(--c-mute);
+  font-weight: 700;
+  font-size: var(--fs-label);
+}
+
+.select {
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-6) 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-input);
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.podium {
+  margin-top: var(--sp-6);
+}
+
+/* phones: 1, 2, 3 stacked as rows: rank badge, photo, name */
+.podiumList {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 52px 64px minmax(0, 1fr);
+  grid-template-areas: "block face caption";
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+}
+
+.step[data-rank="1"] {
+  order: 1;
+}
+.step[data-rank="2"] {
+  order: 2;
+}
+.step[data-rank="3"] {
+  order: 3;
+}
+
+.face {
+  position: relative;
+  grid-area: face;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--c-ice);
+  color: var(--c-ocean);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.faceImg {
+  object-fit: cover;
+}
+
+/* no topper yet: striped circle with a plain figure */
+.face[data-empty] {
+  background: repeating-linear-gradient(135deg, var(--c-ice) 0 10px, var(--c-paper) 10px 20px);
+}
+
+.faceIcon {
+  width: 60%;
+  fill: var(--c-on-dark-3);
+}
+
+.pendingNote {
+  max-width: 60ch;
+  margin: var(--sp-5) auto 0;
+  color: var(--c-mute);
+  text-align: center;
+}
+
+.caption {
+  grid-area: caption;
+  display: grid;
+  gap: 2px;
+  color: var(--c-ink);
+}
+
+.block {
+  grid-area: block;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: var(--r-input);
+  background: var(--c-brand);
+  color: var(--c-on-dark-1);
+}
+
+.step[data-rank="1"] .block {
+  background: var(--c-accent);
+  color: var(--c-brand-deep);
+}
+
+.rankNo {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.tName {
+  font-weight: 700;
+}
+
+.tMarks {
+  color: var(--c-mute);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+}
+
+/* tablet+: real podium 2-1-3. Photo on top; rank, name and marks sit on the block.
+   Only the block's background layer scales, so the text never looks squashed. */
+@media (min-width: 768px) {
+  .podiumList {
+    grid-template-columns: repeat(3, minmax(0, 300px));
+    justify-content: center;
+    align-items: end;
+    gap: 20px;
+  }
+  .step {
+    --block-h: 140px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(var(--block-h), auto);
+    grid-template-areas:
+      "face"
+      "block";
+    gap: 20px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    order: 0 !important;
+  }
+  .step[data-rank="1"] {
+    --block-h: 260px;
+  }
+  .step[data-rank="2"] {
+    --block-h: 190px;
+  }
+  .podium .face {
+    justify-self: center;
+    width: 120px;
+    height: 120px;
+    font-size: 2rem;
+  }
+  .block,
+  .step[data-rank="1"] .block {
+    position: relative;
+    place-items: start center;
+    align-self: stretch;
+    height: auto;
+    padding-top: 22px;
+    background: none;
+  }
+  .block::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px 20px 0 0;
+    background: var(--c-brand);
+    transform-origin: 50% 100%;
+  }
+  .step[data-rank="1"] .block::before {
+    background: var(--c-accent);
+  }
+  .rankNo {
+    position: relative;
+    font-size: 3rem;
+  }
+  .caption {
+    z-index: 1;
+    grid-area: block;
+    align-self: start;
+    justify-items: center;
+    padding: 78px var(--sp-4) var(--sp-3);
+    color: var(--c-on-dark-1);
+    font-size: 1rem;
+    text-align: center;
+  }
+  .step .tMarks {
+    color: var(--c-on-dark-2);
+  }
+  .step[data-rank="1"] .caption,
+  .step[data-rank="1"] .tMarks {
+    color: var(--c-brand-deep);
+  }
+
+  /* rise: 3, then 2, then 1 (300 ms apart), then the photos drop in */
+  :global(html[data-motion="full"]) .podium[data-anim="pending"] .block::before {
+    transform: scaleY(0);
+  }
+  :global(html[data-motion="full"]) .podium[data-anim="pending"] :is(.face, .caption, .rankNo) {
+    opacity: 0;
+  }
+  :global(html[data-motion="full"]) .podium[data-anim="run"] .block::before {
+    animation: rise 500ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--rise, 0ms) backwards;
+  }
+  :global(html[data-motion="full"]) .podium[data-anim="run"] :is(.caption, .rankNo) {
+    animation: fadeIn 250ms var(--ease-out) calc(var(--rise, 0ms) + 250ms) backwards;
+  }
+  .step[data-rank="2"] {
+    --rise: 300ms;
+  }
+  .step[data-rank="1"] {
+    --rise: 600ms;
+  }
+  :global(html[data-motion="full"]) .podium[data-anim="run"] .face {
+    animation: drop 350ms var(--ease-out) 850ms backwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+.topperCards {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .topperCards {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+.topperCard {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+}
+
+.topperCard .face {
+  width: 64px;
+  height: 64px;
+  font-size: 1.25rem;
+}
+
+.tCardRank {
+  color: var(--c-mute);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tCardName {
+  color: var(--c-ink);
+  font-weight: 800;
+}
+
+.tCardMeta {
+  color: var(--c-mute);
+  font-size: var(--fs-small);
+}
+
+/* ---------- S4 Reviews ---------- */
+.reviews {
+  padding-block: var(--sp-7) var(--sp-8);
+}
+
+.reviewsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.pause {
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  color: var(--c-ink);
+  font-weight: 700;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+}
+
+.stars {
+  color: var(--c-star);
+  font-size: 1.125rem;
+  letter-spacing: 0.15em;
+}
+
+.starsOff {
+  color: var(--c-line);
+}
+
+.quote {
+  margin: var(--sp-3) 0 0;
+  color: var(--c-mute);
+  font-size: 1rem;
+  white-space: pre-line;
+}
+
+.author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  color: var(--c-ink);
+  font-weight: 800;
+}
+
+/* reduced motion: a plain row; phones swipe */
+.reviews .reviewRow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%;
+  gap: var(--sp-3);
+  margin: var(--sp-5) calc(-1 * var(--gutter)) 0;
+  padding: 0 var(--gutter) var(--sp-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+}
+
+.reviewRow > li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .reviews .reviewRow {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* moves on its own (Reviews.tsx); can also be swiped */
+.moving {
+  position: relative;
+  display: flex;
+  margin-top: var(--sp-5);
+  /* the first card starts under the heading */
+  padding-left: max(var(--gutter), (100vw - var(--container-max)) / 2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.moving::-webkit-scrollbar {
+  display: none;
+}
+
+/* (the extra class beats the ul[role="list"] reset, which zeroes padding) */
+.moving .movingSet {
+  display: flex;
+  flex: none;
+  gap: 20px;
+  margin: 0;
+  padding-right: 20px;
+}
+
+.movingSet > li {
+  flex: none;
+  width: min(424px, 85vw);
+}

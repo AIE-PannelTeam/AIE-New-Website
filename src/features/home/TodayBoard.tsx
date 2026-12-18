@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { getActiveNotices } from "@/lib/data/notices";
 import { DepartureBoard } from "./DepartureBoard";
+import { StationClock } from "./StationClock";
 import styles from "./DepartureBoard.module.css";
 
-/** Streams in after the hero (Suspense). Read failure hides the board. */
+/** Part of the cached page (no Suspense: without JavaScript a streamed board would stay a skeleton). Read failure hides it. */
 export async function TodayBoard({ phone }: { phone: string | null }) {
   let notices;
   try {
@@ -19,28 +20,21 @@ export async function TodayBoard({ phone }: { phone: string | null }) {
   );
 }
 
-export function BoardShell({ children }: { children: ReactNode }) {
+function BoardShell({ children }: { children: ReactNode }) {
   return (
     <section className={styles.section} aria-labelledby="today-title">
       <div className="container">
-        <h2 id="today-title" className={styles.heading}>
-          Today at AIE
-        </h2>
-        <p className={styles.lead}>Updates the moment the office posts them.</p>
+        <div className={styles.head}>
+          <div>
+            <h2 id="today-title" className={styles.heading}>
+              Today at AIE
+            </h2>
+            <p className={styles.lead}>Updates the moment the office posts them.</p>
+          </div>
+          <StationClock />
+        </div>
         {children}
       </div>
     </section>
-  );
-}
-
-export function BoardSkeleton() {
-  return (
-    <BoardShell>
-      <ul role="list" className={styles.board} aria-busy="true" aria-label="Loading updates">
-        {[0, 1, 2, 3].map((i) => (
-          <li key={i} className={`${styles.rowWrap} ${styles.skeleton}`} />
-        ))}
-      </ul>
-    </BoardShell>
   );
 }

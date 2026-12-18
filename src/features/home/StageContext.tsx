@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { getRoute, type RouteDef } from "@/components/line-map/data";
+import { getRoute, routeLine, type RouteDef } from "@/components/line-map/data";
 import { motionAllowed } from "@/hooks/useMotionAllowed";
 import { isInterStream, isStage, type InterStream, type Stage } from "@/lib/data/types";
 
@@ -14,6 +14,8 @@ interface StageState {
   /** user choice: stops the auto tour and is remembered */
   setStage: (s: Stage) => void;
   setStream: (s: InterStream) => void;
+  /** both at once (the ticket) */
+  choose: (s: Stage, stream: InterStream) => void;
   /** true while the map plays every route by itself */
   auto: boolean;
   setAuto: (on: boolean) => void;
@@ -92,23 +94,14 @@ export function StageProvider({ defaultStage, children }: { defaultStage: Stage;
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  const setStage = useCallback(
-    (s: Stage) => {
-      setAutoState(false);
-      setStageState(s);
-      persist(s, stream);
-    },
-    [stream],
-  );
-
-  const setStream = useCallback(
-    (s: InterStream) => {
-      setAutoState(false);
-      setStreamState(s);
-      persist(stage, s);
-    },
-    [stage],
-  );
+  const choose = useCallback((s: Stage, g: InterStream) => {
+    setAutoState(false);
+    setStageState(s);
+    setStreamState(g);
+    persist(s, g);
+  }, []);
+  const setStage = useCallback((s: Stage) => choose(s, stream), [choose, stream]);
+  const setStream = useCallback((g: InterStream) => choose(stage, g), [choose, stage]);
 
   const autoNext = useCallback(() => {
     const i = TOUR.findIndex((t) => t.stage === stage && (stage !== "intermediate" || t.stream === stream));
@@ -118,9 +111,14 @@ export function StageProvider({ defaultStage, children }: { defaultStage: Stage;
   }, [stage, stream]);
 
   const value = useMemo(
-    () => ({ stage, stream, route: getRoute(stage, stream), setStage, setStream, auto, setAuto: setAutoState, autoNext }),
-    [stage, stream, setStage, setStream, auto, autoNext],
+    () => ({ stage, stream, route: getRoute(stage, stream), setStage, setStream, choose, auto, setAuto: setAutoState, autoNext }),
+    [stage, stream, setStage, setStream, choose, auto, autoNext],
   );
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  // data-route-line gives everything inside the chosen line's colour (--route)
+  return (
+    <Ctx.Provider value={value}>
+      <div data-route-line={routeLine(value.route)}>{children}</div>
+    </Ctx.Provider>
+  );
 }

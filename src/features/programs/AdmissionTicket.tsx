@@ -7,14 +7,17 @@ import { motionAllowed } from "@/hooks/useMotionAllowed";
 import { track } from "@/lib/analytics/track";
 import { telHref } from "@/lib/format";
 import { waLink } from "@/lib/whatsapp";
-import { levelTab, timingByKey } from "./catalog";
+import { levelTab, programLine, timingByKey } from "./catalog";
 import { useBuilder } from "./BuilderContext";
 import { EnquirySheet, type Channel } from "./EnquirySheet";
+import { StreamArt } from "./StreamArt";
 import {
   branchName,
+  chosenTiming,
   computeTotal,
   formatINR,
   streamName,
+  studyDetail,
   ticketCode,
   UNIT_SUFFIX,
   whatsappTicketMessage,
@@ -79,7 +82,9 @@ export function AdmissionTicket({ variant }: { variant: "aside" | "sheet" }) {
   const code = ticketCode(sel);
   const stream = streamName(catalog, sel);
   const title = [levelTab(sel.level).label, stream].filter(Boolean).join(" · ");
-  const sub = [sel.timing ? timingByKey(sel.timing).label : null, branchName(catalog, sel.branch) || null].filter(Boolean).join(" · ");
+  const timing = chosenTiming(catalog, sel);
+  const detail = studyDetail(catalog, sel);
+  const sub = [timing ? timingByKey(timing).label : null, branchName(catalog, sel.branch) || null].filter(Boolean).join(" · ");
   const message = whatsappTicketMessage(catalog, sel);
   const wa = waLink(whatsapp, message);
   const askWa = waLink(whatsapp, "Hello AIE, I need help choosing my subjects and batch.");
@@ -154,11 +159,20 @@ export function AdmissionTicket({ variant }: { variant: "aside" | "sheet" }) {
   const shown = [...lines, ...leaving.filter((l) => !lines.some((x) => x.key === l.key))];
 
   return (
-    <div ref={ref} className={styles.ticket} data-variant={variant}>
+    <div ref={ref} className={styles.ticket} data-variant={variant} data-route-line={programLine(sel.level, sel.stream)}>
       <div className={styles.top}>
-        <p className={`label ${styles.kicker}`}>Admission ticket</p>
+        <div className={styles.head}>
+          <div>
+            <p className={`label ${styles.kicker}`}>Admission ticket</p>
+            <p className={styles.sub}>{sub || "Pick a timing and branch location."}</p>
+          </div>
+          {/* re-keyed: the drawing is stamped again for each new choice */}
+          <span key={`${sel.level}-${sel.stream}`} className={styles.stamp} data-art-play>
+            <StreamArt slug={sel.stream} />
+          </span>
+        </div>
         <p className={styles.title}>{title}</p>
-        {sub ? <p className={styles.sub}>{sub}</p> : <p className={styles.subMuted}>Pick a timing and branch below.</p>}
+        {detail && <p className={styles.detail}>{detail}</p>}
 
         {shown.length > 0 && (
           <ul role="list" className={styles.lines} aria-label="Subjects on your ticket">
@@ -245,9 +259,10 @@ export function AdmissionTicket({ variant }: { variant: "aside" | "sheet" }) {
         payload={{
           level: sel.level,
           stream: sel.stream,
+          scheme: sel.scheme,
           semester: sel.semester,
           subjects: lines.map((l) => ({ id: l.subjectId, name: l.name, fee: l.fee, unit: l.unit })),
-          timing: sel.timing ? timingByKey(sel.timing).type : null,
+          timing: timing ? timingByKey(timing).type : null,
           branch: sel.branch,
           ticketCode: code,
           sourcePage: "/programs",

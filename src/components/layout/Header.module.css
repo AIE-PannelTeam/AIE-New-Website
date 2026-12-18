@@ -61,6 +61,7 @@
   color: var(--c-mute);
   font-weight: 600;
   font-size: 0.9375rem;
+  white-space: nowrap;
   text-decoration: none;
   border-radius: var(--r-input);
   transition: color var(--dur-fast) var(--ease-out);
@@ -137,9 +138,34 @@
   }
 }
 
-/* Small phones: keep logo words, drop if space is very tight */
-@media (max-width: 359px) {
-  .pill :global(a[aria-label^="Ahmed"]) > span:last-child {
+/* Narrow phones: logo + Admission + menu do not fit, and the menu button must never
+   leave the screen. Admission stays in the bottom bar and in the menu. */
+@media (max-width: 419px) {
+  .admission {
+    display: none !important;
+  }
+}
+
+/* Laptops: 8 menu links + two buttons only fit with tighter links and "Login · DPP"
+   (the link is still read as "Student Login · DPP"). */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .links {
+    gap: 0;
+  }
+  .link {
+    padding-inline: var(--sp-2);
+    font-size: 0.875rem;
+  }
+  .loginWord {
     display: none;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .link {
+    padding-inline: 6px;
+  }
+  .pill {
+    gap: var(--sp-3);
   }
 }

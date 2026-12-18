@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Hero } from "@/features/home/Hero";
 import { LineCards } from "@/features/home/LineCards";
+import { LookAround } from "@/features/home/LookAround";
 import { NumberStrip } from "@/features/home/NumberStrip";
+import { RouteTicket } from "@/features/home/RouteTicket";
 import { StageProvider } from "@/features/home/StageContext";
-import { BoardSkeleton, TodayBoard } from "@/features/home/TodayBoard";
+import { TodayBoard } from "@/features/home/TodayBoard";
+import { getHomeLines } from "@/lib/data/home-lines";
 import { getHomeStats } from "@/lib/data/home-stats";
 import { getSettings } from "@/lib/data/settings";
 import { SITE } from "@/lib/site";
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [settings, stats] = await Promise.all([getSettings(), getHomeStats()]);
+  const [settings, stats, lines] = await Promise.all([getSettings(), getHomeStats(), getHomeLines()]);
   const phone = settings.phones[0] ?? null;
 
   const jsonLd = {
@@ -52,16 +54,16 @@ export default async function HomePage() {
     <main id="main">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <StageProvider defaultStage={settings.defaultStage}>
         <Hero whatsapp={settings.whatsapp} phone={phone} sinceYear={settings.sinceYear} />
         <NumberStrip stats={stats} />
-        <LineCards />
-      </StageProvider>
-      <Suspense fallback={<BoardSkeleton />}>
+        <LineCards lines={lines} />
+        <RouteTicket />
         <TodayBoard phone={phone} />
-      </Suspense>
+        <LookAround />
+      </StageProvider>
     </main>
   );
 }

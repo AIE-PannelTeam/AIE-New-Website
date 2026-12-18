@@ -1,12 +1,14 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { isTestCatalog } from "@/lib/data/test-catalog";
+import { notifyOffice } from "@/lib/notify";
 import { createAnonServerClient } from "@/lib/supabase/anon-server";
-import { CONSENT_VERSION, enquirySchema, indianMobile } from "@/lib/validation/enquiry";
+import { ADMISSION_CONSENT_VERSION, CONSENT_VERSION, enquirySchema, indianMobile } from "@/lib/validation/enquiry";
 
 /**
  * POST /api/enquiries: the only public way to add an enquiry.
  * Server-side validation, honeypot, per-IP limit here, per-mobile limit in the
- * database function. Returns { publicId } (AIE-YYYY-NNNN).
+ * database function. Returns { publicId, duplicate } (AIE-YYYY-NNNN; duplicate =
+ * the same request was already saved in the last 24 hours, nothing new stored).
  */
 
 // Best-effort per-IP limit (per server instance): 5 requests / 10 minutes.
@@ -50,32 +52,35 @@ export async function POST(req: NextRequest) {
   }
 
   // e2e fixture build only: no database, fixed id.
-  if (isTestCatalog()) return NextResponse.json({ publicId: "AIE-TEST-0001" }, { status: 201 });
+  if (isTestCatalog()) return NextResponse.json({ publicId: "AIE-TEST-0001", duplicate: false }, { status: 201 });
 
   const db = createAnonServerClient();
   if (!db) return NextResponse.json({ error: FAIL }, { status: 503 });
 
   const e = parsed.data;
-  const { data, error } = await db.rpc("submit_enquiry", {
-    p: {
-      name: e.name,
-      mobile: e.mobile,
-      level: e.level ?? null,
-      stream: e.stream ?? null,
-      semester: e.semester ?? null,
-      interest: e.subjects.map((s) => s.name).join(", ").slice(0, 300) || null,
-      subjects: e.subjects,
-      timing: e.timing ?? null,
-      branch_slug: e.branch ?? null,
-      ticket_code: e.ticketCode ?? null,
-      channel: e.channel,
-      source_page: e.sourcePage ?? "/programs",
-      is_minor: e.isMinor,
-      guardian_name: e.isMinor ? e.guardianName : null,
-      guardian_mobile: e.isMinor ? indianMobile.parse(e.guardianMobile) : null,
-      consent_version: CONSENT_VERSION,
-    },
-  });
+  const interest = e.interest || e.subjects.map((s) => s.name).join(", ").slice(0, 300) || null;
+  const p = {
+    name: e.name,
+    mobile: e.mobile,
+    level: e.level ?? null,
+    stream: e.stream ?? null,
+    scheme: e.scheme ?? null,
+    semester: e.semester ?? null,
+    interest,
+    subjects: e.subjects,
+    timing: e.timing ?? null,
+    branch_slug: e.branch ?? null,
+    ticket_code: e.ticketCode ?? null,
+    channel: e.channel,
+    source_page: e.sourcePage ?? "/programs",
+    is_minor: e.isMinor,
+    guardian_name: e.isMinor ? e.guardianName : null,
+    guardian_mobile: e.isMinor ? indianMobile.parse(e.guardianMobile) : null,
+    consent_version: e.form === "admission" ? ADMISSION_CONSENT_VERSION : CONSENT_VERSION,
+  };
+  let { data, error } = await db.rpc("send_enquiry", { p });
+  // migration 20261218 not run yet: the first version of the function still saves the enquiry
+  if (error?.code === "PGRST202") ({ data, error } = await db.rpc("submit_enquiry", { p }));
 
   if (error) {
     if (error.message.includes("rate_limited")) {
@@ -85,5 +90,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: FAIL }, { status: 500 });
   }
 
-  return NextResponse.json({ publicId: String(data) }, { status: 201 });
+  const saved = (typeof data === "string" ? { publicId: data, duplicate: false } : data) as { publicId: string; duplicate: boolean };
+  if (!saved.duplicate) {
+    after(() => notifyOffice({ publicId: saved.publicId, study: [e.level, e.stream].filter(Boolean).join(" / ") || null, interest }));
+  }
+  return NextResponse.json(saved, { status: saved.duplicate ? 200 : 201 });
 }

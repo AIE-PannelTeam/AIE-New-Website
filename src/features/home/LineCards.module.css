@@ -1,6 +1,6 @@
 .section {
   background: var(--c-paper);
-  padding-block: var(--sp-8) var(--sp-8);
+  padding-top: var(--sp-8);
 }
 
 .title {
@@ -8,43 +8,15 @@
 }
 
 .grid {
+  position: relative;
+  z-index: 1; /* the tracks start behind the cards */
   display: grid;
   gap: var(--sp-4);
-  margin-top: var(--sp-6);
-  padding-top: 18px; /* room for the raised card */
-}
-
-@media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1200px) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  margin-top: var(--sp-5);
 }
 
 .item {
   display: flex;
-}
-
-.card {
-  --line: var(--c-accent);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: var(--sp-5);
-  border-radius: var(--r-card-lg);
-  border: 1px solid var(--c-line);
-  background: var(--c-white);
-  color: var(--c-ink);
-  text-decoration: none;
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
 }
 
 .school { --line: var(--c-line-school); }
@@ -52,82 +24,59 @@
 .diploma { --line: var(--c-line-diploma); }
 .skill { --line: var(--c-line-skill); }
 
+/* phones: drawing on the left, words on the right */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  width: 100%;
+  min-height: 168px;
+  border-radius: var(--r-card-lg);
+  background: var(--c-white);
+  box-shadow: 0 0 0 1px var(--c-line);
+  color: var(--c-ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
 .card:focus-visible {
   border-radius: var(--r-card-lg);
 }
 
-/* chosen chip's line */
+/* the chosen chip's line */
 .card[data-active] {
-  transform: translateY(-18px);
-  box-shadow: var(--shadow-raised);
+  box-shadow: 0 0 0 3px var(--line), var(--shadow-raised);
 }
 
-.card:hover,
-.card:focus-visible {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-raised);
-}
-
-.card[data-active]:hover,
-.card[data-active]:focus-visible {
-  transform: translateY(-22px);
-}
-
-/* 8px colour bar: dim track, fills left -> right on hover/focus */
-.bar {
-  position: relative;
-  height: 8px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--line) 30%, transparent);
-  overflow: hidden;
-}
-
-.bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--line);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.card:hover .bar::after,
-.card:focus-visible .bar::after,
-.card[data-active] .bar::after {
-  transform: scaleX(1);
-}
-
-/* reduced motion: show the full bar, no movement */
-:global(html[data-motion="reduced"]) .bar::after {
-  transform: scaleX(1);
-}
-
-.photo {
+.art {
   position: relative;
   display: block;
-  margin-top: var(--sp-4);
-  aspect-ratio: 268 / 150;
-  border-radius: var(--r-card);
   overflow: hidden;
 }
 
-.photoInner {
+.here {
   position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(135deg, transparent 55%, color-mix(in srgb, var(--line) 35%, transparent) 55% 60%, transparent 60%),
-    linear-gradient(160deg, var(--c-photo-a), var(--c-photo-b));
-  transition: transform var(--dur-slow) var(--ease-out);
+  left: var(--sp-3);
+  bottom: var(--sp-3);
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-brand-deep);
+  color: var(--c-white);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1;
 }
 
-.card:hover .photoInner,
-.card:focus-visible .photoInner {
-  transform: scale(1.05);
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-4) var(--sp-4) var(--sp-2);
 }
 
 .cardTitle {
-  margin-top: var(--sp-5);
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: var(--fs-h3);
@@ -137,9 +86,13 @@
 }
 
 .text {
-  margin-top: var(--sp-3);
+  margin-top: var(--sp-2);
   color: var(--c-mute);
   font-size: var(--fs-small);
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .more {
@@ -148,7 +101,6 @@
   gap: var(--sp-1);
   min-height: var(--tap-min);
   margin-top: auto;
-  padding-top: var(--sp-4);
   font-weight: 800;
   font-size: var(--fs-small);
   color: var(--c-brand);
@@ -161,4 +113,85 @@
 .card:hover .more span,
 .card:focus-visible .more span {
   transform: translateX(4px);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--sp-6);
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 18px; /* room for the raised card */
+  }
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .art {
+    aspect-ratio: 320 / 216;
+  }
+  .body {
+    min-height: 186px;
+    padding: var(--sp-5) var(--sp-5) var(--sp-3);
+  }
+  .card[data-active] {
+    transform: translateY(-18px);
+  }
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 0 0 1px var(--c-line), var(--shadow-raised);
+  }
+  .card[data-active]:hover,
+  .card[data-active]:focus-visible {
+    transform: translateY(-22px);
+    box-shadow: 0 0 0 3px var(--line), var(--shadow-raised);
+  }
+}
+
+/* ---------- four lines become one ---------- */
+.merge {
+  position: relative;
+}
+
+.wide,
+.narrow {
+  display: block;
+  overflow: visible;
+}
+
+.wide { display: none; }
+
+.narrow {
+  width: 60px;
+  height: 100px;
+  margin-inline: auto;
+}
+
+.track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 10.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+}
+
+.merge[data-lines="pending"] .track {
+  stroke-dashoffset: 1;
+}
+
+.merge[data-lines="done"] .track {
+  transition: stroke-dashoffset 1400ms var(--ease-in-out);
+}
+
+@media (min-width: 1200px) {
+  .wide {
+    display: block;
+    width: 100%;
+  }
+  .narrow { display: none; }
 }

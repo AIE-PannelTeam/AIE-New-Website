@@ -14,6 +14,38 @@
   color: var(--c-on-dark-2);
 }
 
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4) var(--sp-6);
+}
+
+/* station clock */
+.clock {
+  display: grid;
+  gap: var(--sp-1);
+  min-height: 92px;
+}
+
+.clockTime {
+  justify-self: start;
+  padding: 0.1em 0.22em;
+  border-radius: var(--r-input);
+  background: linear-gradient(var(--c-ocean) 50%, var(--c-brand-deep) 50%); /* the two halves of a flap */
+  color: var(--c-white);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.clockDay {
+  color: var(--c-on-dark-2);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
 .board {
   display: grid;
   gap: var(--sp-2);
@@ -67,15 +99,6 @@ a.row:hover .title {
 
 .empty .status {
   text-align: left;
-}
-
-.skeleton {
-  height: 60px;
-  animation: pulse 1.4s var(--ease-in-out) infinite alternate;
-}
-
-@keyframes pulse {
-  to { opacity: 0.55; }
 }
 
 /* Mobile 2 lines: TYPE + STATUS, then TITLE + DATE */

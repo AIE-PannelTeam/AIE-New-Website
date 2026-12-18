@@ -73,10 +73,13 @@ export function Header({ studentLoginHref, phone }: { studentLoginHref: string; 
           </nav>
 
           <div className={styles.actions}>
-            <Button href={studentLoginHref} variant="outline" size="sm" className={styles.login}>
-              Student Login · DPP
+            <Button href={studentLoginHref} variant="outline" size="sm" className={styles.login} aria-label="Student Login · DPP">
+              {/* one span, so the button's gap does not land between the words */}
+              <span>
+                <span className={styles.loginWord}>Student </span>Login · DPP
+              </span>
             </Button>
-            <Button href="/admission" variant="accent" size="sm">
+            <Button href="/admission" variant="accent" size="sm" className={styles.admission}>
               Admission
             </Button>
             <button

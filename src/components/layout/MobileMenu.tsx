@@ -17,7 +17,7 @@ interface Props {
   phone: string | null;
 }
 
-/** Full-screen deep-blue sheet: stagger 40ms, focus trap, Esc closes, background scroll locked. */
+/** Full-screen dark sheet: stagger 40ms, focus trap, Esc closes, background scroll locked. */
 export function MobileMenu({ open, onClose, activeHref, studentLoginHref, phone }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(ref, open, onClose);

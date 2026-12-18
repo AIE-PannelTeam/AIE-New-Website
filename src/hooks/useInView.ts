@@ -22,7 +22,8 @@ export function useInView<T extends Element>(ref: RefObject<T | null>, rootMargi
 export function onceInView(el: Element, onEnter: () => void): () => void {
   const io = new IntersectionObserver(
     (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
+      // also fire for content the visitor jumped past (End key, anchor links)
+      if (entries.some((e) => e.isIntersecting || e.boundingClientRect.bottom < 0)) {
         io.disconnect();
         onEnter();
       }

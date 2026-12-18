@@ -3,33 +3,35 @@
  * Components use var(--token) and never a hex code of their own.
  */
 :root {
-  /* ---------- Colour: brand (Arctic Ice palette) ----------
-   * #0B2A3D deep · #104E6F ocean · #1E7EA0 sea · #4DB6D6 accent
-   * #A9E4F7 ice · #E6F8FF mist
+  /* ---------- Colour: brand (Slate palette) ----------
+   * #111827 ink · #374151 slate · #6B7280 steel · #D1D5DB silver
+   * #E5E7EB cloud · #F9FAFB snow
+   * Three in-between greys (#0B111E, #4B5563, #9CA3AF) exist only to keep
+   * text readable (WCAG AA) where no palette step is dark/light enough.
    */
-  --c-brand: #0b2a3d; /* buttons, dark cards, dark text */
-  --c-brand-deep: #071d2b; /* page-dark backgrounds (a shade under #0B2A3D) */
-  --c-ocean: #104e6f;
-  --c-sea: #1e7ea0;
-  --c-accent: #4db6d6; /* the route, highlights, primary button */
-  --c-ice: #a9e4f7;
-  --c-mist: #e6f8ff;
-  --c-accent-text: #104e6f; /* accent-coloured text on light backgrounds (AA) */
+  --c-brand: #111827; /* buttons, dark cards, dark text */
+  --c-brand-deep: #0b111e; /* page-dark backgrounds (a shade under #111827) */
+  --c-ocean: #374151;
+  --c-sea: #6b7280;
+  --c-accent: #d1d5db; /* the route, highlights, primary button */
+  --c-ice: #e5e7eb;
+  --c-mist: #f9fafb;
+  --c-accent-text: #374151; /* accent-role text on light backgrounds (AA) */
 
   /* ---------- Colour: neutrals ---------- */
-  --c-ink: #0b2a3d;
-  --c-mute: #45667a;
-  --c-paper: #f2fbff;
+  --c-ink: #111827;
+  --c-mute: #4b5563;
+  --c-paper: #f9fafb;
   --c-white: #ffffff;
-  --c-line: #cfe7f2;
+  --c-line: #d1d5db;
 
   /* ---------- Colour: on dark ---------- */
-  --c-on-dark-1: #e6f8ff;
-  --c-on-dark-2: #a9e4f7;
-  --c-on-dark-3: #7fb0c6;
-  --c-dark-line: #1b4d68;
-  --c-dark-card-line: #174560;
-  --c-station-off: #6f9ab0;
+  --c-on-dark-1: #f9fafb;
+  --c-on-dark-2: #d1d5db;
+  --c-on-dark-3: #9ca3af;
+  --c-dark-line: #374151;
+  --c-dark-card-line: #2b3443;
+  --c-station-off: #6b7280;
   --c-board-status: #7ee2a8;
 
   /* ---------- Colour: programme lines ---------- */
@@ -37,29 +39,66 @@
   --c-line-inter: #f07a5c; /* coral */
   --c-line-school: #2bc0ac; /* teal */
   --c-line-skill: #a98bfa; /* violet */
-  --c-line-commerce: #f2b84b; /* amber: Inter MEC / CEC */
+  --c-line-commerce: #f2b84b; /* amber: Inter CEC */
 
   /* ---------- Colour: functional ---------- */
   --c-wa: #1faf55;
   --c-wa-text: #04210e;
   --c-success-bg: #e3f6ea;
   --c-success-text: #10552e;
+  --c-status-live: #4ade80; /* LIVE on dark boards (Results) */
+  --c-star: #b7791f; /* review stars (decorative; the rating is in text) */
+  --c-lightbox: rgb(11 17 30 / 0.96); /* photo viewer backdrop (Events) */
+  --c-lightbox-btn: rgb(11 17 30 / 0.6);
   --c-selected-bg: var(--c-mist);
   --c-selected-border: var(--c-sea);
   --c-error-text: #a3122e;
   --c-error-bg: #fdecef;
 
   /* ---------- Colour: page-specific ---------- */
-  --c-blueprint: #104e6f; /* Skills */
-  --c-blueprint-yellow: #ffd65c; /* Skills */
-  --c-night: #0d1117; /* Campus */
+  --c-heat-first: var(--c-accent); /* Entrance heat map: priority 3, ink text */
+  --c-heat-next: var(--c-sea); /* priority 2, white text (4.8:1) */
+  --c-heat-later: var(--c-ocean); /* priority 1, white text */
+  --c-heat-none: var(--c-brand); /* priority not set yet: neutral tile */
+  --c-blueprint-grid: rgb(255 255 255 / 0.07); /* Skills hero 32px grid lines */
+  --c-blueprint-line: rgb(255 255 255 / 0.35); /* Skills hero pencil lines */
+  /* Campus: the colours of its design image (user request 2026-12-15), not the Slate palette */
+  --c-night: #0d1117; /* page background */
+  --c-campus-frame: #2a354a; /* window frames, empty day line */
+  --c-campus-glass: #1b2433;
+  --c-campus-gold: #c9a227;
+  --c-campus-on-gold: #061733;
+  --c-campus-dawn: #f7c66b;
+  --c-campus-sky: #5aa0f2;
+  --c-campus-dusk: #f07a5c;
+  --c-campus-dark: #3b3f8f;
+  --c-campus-text: #b9c3d6;
+  --c-campus-chip: #e7ecf6;
+  --c-campus-chip-line: #35507a;
+  --c-campus-ph-a: #13294b; /* striped frame while a photo is missing */
+  --c-campus-ph-b: #183258;
+  --c-campus-ph-text: #afc0de;
+
+  /* Admission: the colours of its design image (like Campus); header and footer stay Slate */
+  --c-adm-gold: #c9a227;
+  --c-adm-ink: #061733;
+  --c-adm-blank: rgb(255 255 255 / 0.45); /* a blank still to fill */
+  --c-adm-chat-head: #075e54;
+  --c-adm-chat: #e9e2d6;
+  --c-adm-bubble: #dcf8c6;
+  --c-adm-bubble-text: #0f2a14;
+  --c-adm-bubble-soft: #3c5a42; /* "Draft" / "Sent" line in the bubble */
+  --c-adm-map: #e4e9f2; /* landmark sketch: ground, blocks, water, park */
+  --c-adm-map-block: #d3dae7;
+  --c-adm-map-water: #9fd3e6;
+  --c-adm-map-road: #ffffff;
 
   /* ---------- Overlays ---------- */
-  --c-scrim: rgb(7 29 43 / 0.6);
-  --c-accent-glow: rgb(77 182 214 / 0.22);
-  --c-on-accent-line: rgb(11 42 61 / 0.25); /* dividers on the accent strip */
-  --c-photo-a: #104e6f; /* empty photo frame gradient */
-  --c-photo-b: #0b2a3d;
+  --c-scrim: rgb(11 17 30 / 0.6);
+  --c-accent-glow: rgb(209 213 219 / 0.22);
+  --c-on-accent-line: rgb(17 24 39 / 0.25); /* dividers on the accent strip */
+  --c-photo-a: #374151; /* empty photo frame gradient */
+  --c-photo-b: #111827;
 
   /* ---------- Type families (set by next/font in layout.tsx) ---------- */
   --rupee-fallback: "Noto Sans", "Segoe UI", "Nirmala UI", Roboto, Arial, sans-serif;
@@ -106,16 +145,17 @@
   --r-pill: 999px;
 
   /* ---------- Depth ---------- */
-  --shadow-raised: 0 18px 40px rgb(11 42 61 / 0.16);
-  --shadow-nav: 0 10px 30px rgb(11 42 61 / 0.18);
-  --shadow-ticket: 0 30px 60px rgb(7 29 43 / 0.3);
+  --shadow-raised: 0 18px 40px rgb(17 24 39 / 0.16);
+  --shadow-photo: 0 10px 24px rgb(17 24 39 / 0.14);
+  --shadow-nav: 0 10px 30px rgb(17 24 39 / 0.18);
+  --shadow-ticket: 0 30px 60px rgb(11 17 30 / 0.3);
 
   /* ---------- Controls ---------- */
   --tap-min: 44px;
   --btn-sm: 44px;
   --btn-md: 52px;
   --btn-lg: 62px;
-  --focus-ring: 3px solid var(--c-sea); /* 4.6:1 on white, 3.2:1 on deep blue */
+  --focus-ring: 3px solid var(--c-sea); /* 4.8:1 on white, 3.7:1 on #111827 */
   --focus-offset: 3px;
 
   /* ---------- Motion ---------- */
@@ -146,3 +186,18 @@
     --gutter: 64px;
   }
 }
+
+/* --route: the chosen line's colour on Home. Registered, so one transition
+   here fades every element that uses it. */
+@property --route {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d1d5db;
+}
+
+[data-route-line] { transition: --route var(--dur-slow) var(--ease-out); }
+[data-route-line="school"] { --route: var(--c-line-school); }
+[data-route-line="inter"] { --route: var(--c-line-inter); }
+[data-route-line="commerce"] { --route: var(--c-line-commerce); }
+[data-route-line="diploma"] { --route: var(--c-line-diploma); }
+[data-route-line="skill"] { --route: var(--c-line-skill); }

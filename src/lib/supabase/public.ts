@@ -1,6 +1,9 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+/** Table or column not there yet: a migration has not been run on this project. */
+export const isNotMigrated = (code: string | undefined) => code === "PGRST205" || code === "42P01" || code === "42703";
+
 /**
  * Read-only client for PUBLIC data on public pages (anon key, RLS applies).
  * No cookies, so pages using it stay statically generated and revalidate.

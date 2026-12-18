@@ -15,6 +15,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob:${supabaseHost ? ` https://${supabaseHost}` : ""}`,
+  `media-src 'self'${supabaseHost ? ` https://${supabaseHost}` : ""}`,
   "font-src 'self'",
   `connect-src 'self'${supabaseHost ? ` https://${supabaseHost} wss://${supabaseHost}` : ""}`,
   "frame-src https://www.google.com https://maps.google.com",
@@ -60,11 +61,27 @@ const nextConfig: NextConfig = {
       : [],
   },
   async redirects() {
-    return legacyRedirects.map(([source, destination]) => ({
-      source,
-      destination,
-      statusCode: 301 as const,
-    }));
+    return [
+      ...legacyRedirects.map(([source, destination]) => ({
+        source,
+        destination,
+        statusCode: 301 as const,
+      })),
+      // Prompt 03 form /entrance?exam=ecet -> the indexable /entrance/ecet
+      {
+        source: "/entrance",
+        has: [{ type: "query" as const, key: "exam", value: "(?<exam>eapcet|ecet|polycet)" }],
+        destination: "/entrance/:exam",
+        statusCode: 301 as const,
+      },
+      // Prompt 04 form /skills?course=autocad-bim -> /skills/autocad-bim (sheet open)
+      {
+        source: "/skills",
+        has: [{ type: "query" as const, key: "course", value: "(?<course>[a-z0-9-]+)" }],
+        destination: "/skills/:course",
+        statusCode: 301 as const,
+      },
+    ];
   },
   async headers() {
     return [

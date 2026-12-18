@@ -1,5 +1,6 @@
 -- Seed: ONLY verified content (Prompt 00, section 12). Office to confirm before launch.
--- Not seeded on purpose: coaching subjects + fees, batches/timings, WhatsApp number, Mehdipatnam address, notices.
+-- Diploma subjects (C24 / C26) come from migration 20261219000001: on a fresh database run that file again after this seed.
+-- Not seeded on purpose: coaching fees, batches/timings, WhatsApp number, Mehdipatnam address, notices.
 
 insert into public.settings (id, phones, whatsapp, email, address, since_year, default_stage)
 values (
@@ -21,14 +22,16 @@ insert into public.levels (slug, name, sort_order) values
   ('school', 'School', 1),
   ('intermediate', 'Intermediate', 2),
   ('diploma', 'Diploma', 3),
-  ('engineering', 'Engineering', 4);
+  ('engineering', 'Engineering', 4),
+  ('degree', 'Degree', 5);
+-- Degree courses: migration 20261219000001.
 
 insert into public.streams (level_id, slug, name, sort_order)
 select l.id, s.slug, s.name, s.ord
 from public.levels l
 join (values
   ('school', 'ssc', 'SSC', 1), ('school', 'icse', 'ICSE', 2), ('school', 'cbse', 'CBSE', 3),
-  ('intermediate', 'mpc', 'MPC', 1), ('intermediate', 'mec', 'MEC', 2), ('intermediate', 'cec', 'CEC', 3),
+  ('intermediate', 'mpc', 'MPC', 1), ('intermediate', 'cec', 'CEC', 2), ('intermediate', 'bipc', 'BiPC', 3),
   -- Diploma branches as listed in Prompt 02 (office to confirm)
   ('diploma', 'cse', 'CSE', 1), ('diploma', 'civil', 'Civil', 2), ('diploma', 'mechanical', 'Mechanical', 3),
   ('diploma', 'eee', 'EEE', 4), ('diploma', 'ece', 'ECE', 5), ('diploma', 'ai', 'AI', 6),

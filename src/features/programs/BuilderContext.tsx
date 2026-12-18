@@ -1,8 +1,17 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { Catalog, LevelSlug, TimingKey } from "./catalog";
-import { CUSTOM_MAX, defaultSelection, parseSelection, selectionToQuery, ticketLines, visibleSubjects, type Selection, type TicketLine } from "./ticket";
+import { programLine, type Catalog, type LevelSlug, type TimingKey } from "./catalog";
+import {
+  CUSTOM_MAX,
+  defaultSelection,
+  parseSelection,
+  selectionToQuery,
+  ticketLines,
+  visibleSubjects,
+  type Selection,
+  type TicketLine,
+} from "./ticket";
 
 /** A subject name "flying" from its card into the ticket. */
 export interface Flight {
@@ -20,10 +29,16 @@ interface BuilderState {
   phone: string | null;
   setLevel: (l: LevelSlug) => void;
   setStream: (s: string) => void;
+  setScheme: (s: string) => void;
   setSemester: (n: number | null) => void;
   toggleSubject: (id: number, from?: { rect: DOMRect; text: string }) => void;
   selectAll: (ids: number[]) => void;
   setCustom: (text: string) => void;
+  /** text in the "Tell us your subject" box, before it is added to the ticket */
+  draft: string;
+  /** goes up each time the visitor changes the level (not when the link sets it) */
+  levelChanges: number;
+  setDraft: (text: string) => void;
   setTiming: (t: TimingKey) => void;
   setBranch: (b: string) => void;
   flight: Flight | null;
@@ -37,6 +52,9 @@ const HASH_LEVELS: Record<string, LevelSlug> = {
   btech: "engineering",
   diploma: "diploma",
   inter: "intermediate",
+  degree: "degree",
+  skill: "skill",
+  skills: "skill",
   intermediate: "intermediate",
   school: "school",
   ssc: "school",
@@ -50,7 +68,7 @@ export function useBuilder(): BuilderState {
 
 /**
  * Batch-builder state. The page is static, so the server renders the default
- * level; the URL (?level=&stream=&sem=&s=&c=&t=&b=) is read after hydration
+ * level; the URL (?level=&stream=&sch=&sem=&s=&c=&t=&b=) is read after hydration
  * and every change is written back with replaceState (share / refresh safe).
  */
 export function BuilderProvider({
@@ -67,8 +85,11 @@ export function BuilderProvider({
   children: ReactNode;
 }) {
   const [sel, setSel] = useState<Selection>(() => defaultSelection(catalog, defaultLevel));
+  const [draft, setDraft] = useState("");
+  const [levelChanges, setLevelChanges] = useState(0);
   const [flight, setFlight] = useState<Flight | null>(null);
   const hydrated = useRef(false);
+  const parsed = useRef<Selection | null>(null);
 
   useEffect(() => {
     // One-time sync from the URL after hydration. Old site links arrive as
@@ -76,29 +97,47 @@ export function BuilderProvider({
     const params = new URLSearchParams(window.location.search);
     const fromHash = HASH_LEVELS[window.location.hash.slice(1).toLowerCase()];
     if (!params.has("level") && fromHash) params.set("level", fromHash);
+    const first = parseSelection(params, catalog, defaultLevel);
+    parsed.current = first;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSel(parseSelection(params, catalog, defaultLevel));
-    hydrated.current = true;
+    setSel(first);
+    if (first.custom) setDraft(first.custom);
   }, [catalog, defaultLevel]);
 
+  // Write each change back to the URL, but only once the state read from the
+  // URL is in place (Strict Mode runs effects twice: writing earlier would wipe the link).
   useEffect(() => {
-    if (!hydrated.current) return;
+    if (!hydrated.current) {
+      if (sel === parsed.current) hydrated.current = true;
+      return;
+    }
     const url = new URL(window.location.href);
     url.search = selectionToQuery(sel);
     window.history.replaceState(window.history.state, "", url);
   }, [sel]);
 
   const setLevel = useCallback(
-    (level: LevelSlug) =>
-      setSel((s) => (s.level === level ? s : { ...defaultSelection(catalog, level), timing: s.timing, branch: s.branch })),
-    [catalog],
+    (level: LevelSlug) => {
+      if (level === sel.level) return;
+      setDraft("");
+      setLevelChanges((n) => n + 1);
+      setSel((s) => ({ ...defaultSelection(catalog, level), timing: s.timing, branch: s.branch }));
+    },
+    [catalog, sel.level],
   );
 
+  // Diploma chain: scheme -> branch -> semester, then the student taps the subjects (none are ticked for them).
   const setStream = useCallback((stream: string) => setSel((s) => (s.stream === stream ? s : { ...s, stream, subjectIds: [] })), []);
+
+  const setScheme = useCallback(
+    (scheme: string) => setSel((s) => (s.scheme === scheme ? s : { ...s, scheme, semester: null, subjectIds: [] })),
+    [],
+  );
 
   const setSemester = useCallback(
     (semester: number | null) =>
       setSel((s) => {
+        if (s.semester === semester) return s;
         const next = { ...s, semester };
         const visible = new Set(visibleSubjects(catalog, next).map((x) => x.id));
         return { ...next, subjectIds: s.subjectIds.filter((id) => visible.has(id)) };
@@ -120,7 +159,11 @@ export function BuilderProvider({
     [],
   );
 
-  const setCustom = useCallback((text: string) => setSel((s) => ({ ...s, custom: text.trim().slice(0, CUSTOM_MAX) })), []);
+  const setCustom = useCallback((text: string) => {
+    const custom = text.trim().slice(0, CUSTOM_MAX);
+    setDraft(custom);
+    setSel((s) => ({ ...s, custom }));
+  }, []);
   const setTiming = useCallback((timing: TimingKey) => setSel((s) => ({ ...s, timing })), []);
   const setBranch = useCallback((branch: string) => setSel((s) => ({ ...s, branch })), []);
 
@@ -133,16 +176,25 @@ export function BuilderProvider({
       phone,
       setLevel,
       setStream,
+      setScheme,
       setSemester,
       toggleSubject,
       selectAll,
       setCustom,
+      draft,
+      setDraft,
+      levelChanges,
       setTiming,
       setBranch,
       flight,
     }),
-    [catalog, sel, whatsapp, phone, setLevel, setStream, setSemester, toggleSubject, selectAll, setCustom, setTiming, setBranch, flight],
+    [catalog, sel, whatsapp, phone, setLevel, setStream, setScheme, setSemester, toggleSubject, selectAll, setCustom, draft, levelChanges, setTiming, setBranch, flight],
   );
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  // data-route-line gives the page the chosen line's colour (--route, see tokens.css)
+  return (
+    <Ctx.Provider value={value}>
+      <div data-route-line={programLine(sel.level, sel.stream)}>{children}</div>
+    </Ctx.Provider>
+  );
 }
