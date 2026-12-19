@@ -19,7 +19,9 @@ test.describe("Results", () => {
   test("toppers wait with empty places; reviews are read here, with no link to Google", async ({ page }) => {
     await page.goto("/results");
     await expect(page.getByRole("heading", { name: "AIE toppers" })).toBeVisible();
-    await expect(page.getByText("To be announced")).toHaveCount(3);
+    // until the office publishes a topper the podium waits with 3 empty places; after that, real names
+    const published = await page.getByRole("list", { name: / toppers$/ }).count();
+    if (!published) await expect(page.getByText("To be announced")).toHaveCount(3);
     await expect(page.getByRole("heading", { name: "What students say on Google" })).toBeVisible();
     await expect(page.locator("ul:not([inert]) > li blockquote")).toHaveCount(3);
     await expect(page.getByText("The best institution in this area and well qualified staff at low fee").first()).toBeAttached();

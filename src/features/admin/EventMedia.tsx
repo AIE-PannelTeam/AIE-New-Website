@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { browserClient } from "@/lib/supabase/browser";
 import { afterUpload, setEventCover } from "./actions";
 import { Icon } from "./icons";
-import { fileProblem, isVideoName, publicUrl, safeFileName } from "./storage";
+import { CACHE_SECONDS, fileProblem, isVideoName, publicUrl, safeFileName } from "./storage";
 import { dropHandlers } from "./UploadField";
 import styles from "./Admin.module.css";
 
@@ -52,7 +52,7 @@ export function EventMedia({ eventId, slug, cover }: { eventId: string; slug: st
       setProgress(`Uploading ${i + 1} of ${chosen.length}…`);
       const { error: e } = await browserClient()
         .storage.from(BUCKET)
-        .upload(`${slug}/${safeFileName(file.name, Date.now() + i)}`, file, { contentType: file.type, upsert: false });
+        .upload(`${slug}/${safeFileName(file.name, Date.now() + i)}`, file, { contentType: file.type, upsert: false, cacheControl: CACHE_SECONDS });
       if (e) failed.push(`${file.name} (${e.message})`);
     }
     setProgress(null);

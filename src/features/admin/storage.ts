@@ -1,6 +1,12 @@
 /** Storage helpers shared by the admin upload boxes (browser) and tests. */
 import type { Bucket } from "./resources";
 
+/**
+ * Browsers and Supabase's network may keep an uploaded file for a year: every
+ * upload gets a new, unique name (safeFileName) and is never overwritten.
+ */
+export const CACHE_SECONDS = "31536000";
+
 /** Largest file each bucket takes (set in the migrations). */
 export const BUCKET_LIMIT_MB: Record<Bucket, number> = { "site-media": 10, "campus-media": 20, "event-photos": 50 };
 

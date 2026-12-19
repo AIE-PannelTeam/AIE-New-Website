@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { initials } from "./about";
 import styles from "./About.module.css";
+import { STORAGE_IMAGE } from "@/lib/images";
 
 interface Props {
   name: string;
@@ -34,7 +35,7 @@ export function LeaderProfile({ name, role, qualification, bio, photo, alt, flip
       <RevealOnScroll as="figure" className={`${styles.photoWrap} ${first ? styles.onLoad : ""}`}>
         <div className={styles.frame}>
           {photo ? (
-            <Image src={photo} alt={alt} fill priority={first} sizes="(min-width: 1280px) 616px, (min-width: 1024px) 48vw, 92vw" unoptimized={typeof photo === "string"} className={styles.photoImg} />
+            <Image src={photo} alt={alt} fill priority={first} sizes="(min-width: 1280px) 616px, (min-width: 1024px) 48vw, 92vw" unoptimized={typeof photo === "string" && STORAGE_IMAGE.unoptimized} className={styles.photoImg} />
           ) : (
             <span className={styles.frameInitials} aria-hidden="true">
               {initials(name)}

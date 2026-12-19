@@ -20,6 +20,7 @@ import {
   type TopperCourse,
 } from "./results";
 import styles from "./Results.module.css";
+import { STORAGE_IMAGE } from "@/lib/images";
 
 const CONFETTI_KEY = "aie.results.confetti";
 
@@ -27,7 +28,7 @@ function Face({ t }: { t: Topper }) {
   return (
     <span className={styles.face}>
       {t.photoUrl ? (
-        <Image src={t.photoUrl} alt="" fill sizes="120px" unoptimized className={styles.faceImg} />
+        <Image src={t.photoUrl} alt="" fill sizes="120px" {...STORAGE_IMAGE} className={styles.faceImg} />
       ) : (
         <span aria-hidden="true">{initials(t.name)}</span>
       )}

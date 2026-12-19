@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { onceInView } from "@/hooks/useInView";
 import { motionAllowed } from "@/hooks/useMotionAllowed";
 import styles from "./Skills.module.css";
+import { STORAGE_IMAGE } from "@/lib/images";
 
 const MAX_TILT = 8;
 
@@ -88,7 +89,7 @@ export function Certificate({
 
           {photoUrl && (
             <div className={styles.photo}>
-              <Image src={photoUrl} alt="Student project work at AIE" fill sizes="(min-width: 1200px) 300px, 90vw" unoptimized />
+              <Image src={photoUrl} alt="Student project work at AIE" fill sizes="(min-width: 1200px) 300px, 90vw" {...STORAGE_IMAGE} />
             </div>
           )}
         </div>

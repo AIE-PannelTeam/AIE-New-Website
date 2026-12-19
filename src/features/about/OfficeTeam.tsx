@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { initials, type Teacher } from "./about";
 import styles from "./About.module.css";
+import { STORAGE_IMAGE } from "@/lib/images";
 
 /**
  * "Office team" on the Instructors page: the same hanging ID cards as the
@@ -36,7 +37,7 @@ export function OfficeTeam({ people }: { people: Teacher[] }) {
                           alt={`Photo of ${p.name}`}
                           fill
                           sizes="(min-width: 1024px) 276px, 45vw"
-                          unoptimized
+                          {...STORAGE_IMAGE}
                           className={styles.photoImg}
                         />
                       ) : (

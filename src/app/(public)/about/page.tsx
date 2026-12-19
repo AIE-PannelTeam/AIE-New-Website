@@ -13,6 +13,7 @@ import { formatPhone, telHref } from "@/lib/format";
 import { getHomeLines } from "@/lib/data/home-lines";
 import { getSettings } from "@/lib/data/settings";
 import { SITE } from "@/lib/site";
+import { STORAGE_IMAGE } from "@/lib/images";
 
 /** Static; refreshes every 5 minutes or when the admin saves (tags "about", "settings"). */
 export const revalidate = 300;
@@ -161,7 +162,7 @@ export default async function AboutPage() {
         {data.photoUrl && (
           <div className={`container ${styles.photo}`}>
             <div className={styles.photoFrame}>
-              <Image src={data.photoUrl} alt="Students at AIE" fill sizes="92vw" unoptimized className={styles.photoImg} />
+              <Image {...STORAGE_IMAGE} src={data.photoUrl} alt="Students at AIE" fill sizes="92vw" className={styles.photoImg} />
             </div>
           </div>
         )}

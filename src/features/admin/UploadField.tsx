@@ -4,7 +4,7 @@ import { useId, useState, type DragEvent } from "react";
 import { browserClient } from "@/lib/supabase/browser";
 import { Icon } from "./icons";
 import type { Field } from "./resources";
-import { BUCKET_LIMIT_MB, fileProblem, isVideoName, publicUrl, safeFileName } from "./storage";
+import { BUCKET_LIMIT_MB, CACHE_SECONDS, fileProblem, isVideoName, publicUrl, safeFileName } from "./storage";
 import styles from "./Admin.module.css";
 
 type UploadDef = Extract<Field, { type: "upload" }>;
@@ -55,7 +55,7 @@ export function UploadField({ field: f, initial, labelledBy }: { field: UploadDe
     try {
       const name = safeFileName(file.name);
       const path = f.folder ? `${f.folder}/${name}` : name;
-      const { error: upErr } = await browserClient().storage.from(f.bucket).upload(path, file, { contentType: file.type, upsert: false });
+      const { error: upErr } = await browserClient().storage.from(f.bucket).upload(path, file, { contentType: file.type, upsert: false, cacheControl: CACHE_SECONDS });
       if (upErr) throw new Error(upErr.message);
       setValue(f.store === "url" ? publicUrl(f.bucket, path) : f.store === "path" ? path : name);
       // tell the form something changed (it shows "not saved yet")

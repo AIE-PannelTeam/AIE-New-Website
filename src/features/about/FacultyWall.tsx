@@ -22,6 +22,7 @@ import {
   type Teacher,
 } from "./about";
 import styles from "./About.module.css";
+import { STORAGE_IMAGE } from "@/lib/images";
 
 const isWide = () => window.matchMedia("(min-width: 768px)").matches;
 const canSwing = () => motionAllowed() && window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
@@ -30,7 +31,7 @@ function Avatar({ t, className }: { t: Teacher; className?: string }) {
   return (
     <div className={[styles.photo, className].filter(Boolean).join(" ")}>
       {t.photoUrl ? (
-        <Image src={t.photoUrl} alt={`Photo of ${t.name}`} fill sizes="(min-width: 1024px) 276px, 45vw" unoptimized className={styles.photoImg} />
+        <Image src={t.photoUrl} alt={`Photo of ${t.name}`} fill sizes="(min-width: 1024px) 276px, 45vw" {...STORAGE_IMAGE} className={styles.photoImg} />
       ) : (
         <span className={styles.initials} aria-hidden="true">
           {initials(t.name)}

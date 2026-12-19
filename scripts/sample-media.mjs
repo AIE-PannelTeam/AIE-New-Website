@@ -40,6 +40,8 @@ const upload = (bucket, name, file) =>
   api("POST", `/storage/v1/object/${bucket}/${name}`, new Uint8Array(fs.readFileSync(file)), {
     "Content-Type": TYPE[path.extname(file)],
     "x-upsert": "true",
+    // samples keep their names when uploaded again, so a day only
+    "cache-control": "max-age=86400",
   });
 
 const SUMMARY = "Sample album with placeholder pictures. The office replaces them with real photos and videos from the admin panel.";

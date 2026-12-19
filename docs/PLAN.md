@@ -317,3 +317,10 @@ Also on 2026-12-19: phone links are never underlined (`a[href^="tel:"]` in globa
 
 Still in code (by design, not office content): page headlines and short intros, page on/off switches (`ENABLED` in site.ts), colours and drawings.
 To do in the Supabase dashboard: Authentication → Sign In / Providers → turn off "Allow new users to sign up" (a stranger who signs up gets no rights, but it keeps the user list clean).
+
+## Hosting on Vercel: speed fixes, 2026-12-19
+
+Measured on the live site (aie-new-website.vercel.app): pages were built in Washington (`X-Vercel-Id: bom1::iad1`) while Supabase is in Mumbai, so every page refresh and every admin click crossed the world several times; photos came straight from Supabase with `Cache-Control: private, no-cache` (never kept), 0.4–1.5 s each.
+- `vercel.json`: `"regions": ["bom1"]` (Mumbai, next to the database).
+- Photos: on Vercel (`VERCEL` set at build → `AIE_OPTIMIZE_IMAGES=1` in next.config.ts) every Storage photo goes through Next's image optimizer (resized, WebP, cached 31 days at the edge). Local builds still load them directly (NAT64 note above). One switch for all: `STORAGE_IMAGE` in `src/lib/images.ts`.
+- Admin uploads are stored with a 1-year cache (unique file names, never overwritten); the sample script with 1 day.

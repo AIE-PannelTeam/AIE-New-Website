@@ -54,8 +54,14 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   reactStrictMode: true,
+  // On Vercel, Supabase photos go through the image optimizer (resized WebP, cached at the edge).
+  // Elsewhere (local builds on NAT64 networks) they load straight from Storage: see src/lib/images.ts.
+  env: { AIE_OPTIMIZE_IMAGES: process.env.VERCEL ? "1" : "0" },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF is a little smaller but much slower to make on the first visit
+    formats: ["image/webp"],
+    // uploads get a new, unique file name each time, so a resized copy can be kept for 31 days
+    minimumCacheTTL: 2678400,
     remotePatterns: supabaseHost
       ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
       : [],
