@@ -38,6 +38,8 @@ interface FacultyRow {
   slug?: string | null;
   subjects?: Record<string, unknown> | null;
   staff?: string | null;
+  /** from migration 20261224000001 */
+  branch_id?: string | null;
 }
 
 export const getAboutData = cache(async (): Promise<AboutData> => {
@@ -45,7 +47,7 @@ export const getAboutData = cache(async (): Promise<AboutData> => {
   const db = createPublicClient(300, [ABOUT_TAG]);
   if (!db) return FALLBACK_ABOUT;
 
-  const [faculty, settings] = await Promise.all([
+  const [faculty, settings, branches] = await Promise.all([
     db
       .from("faculty")
       .select("*")
@@ -53,10 +55,12 @@ export const getAboutData = cache(async (): Promise<AboutData> => {
       .order("name")
       .returns<FacultyRow[]>(),
     db.from("settings").select("about_photo_url").eq("id", 1).maybeSingle<{ about_photo_url: string | null }>(),
+    db.from("branches").select("id, name").returns<Array<{ id: string; name: string }>>(),
   ]);
-  const failed = [faculty, settings].find((r) => r.error);
+  const failed = [faculty, settings, branches].find((r) => r.error);
   if (failed?.error) throw new Error(`[about] read failed: ${failed.error.message}`);
 
+  const branchName = new Map((branches.data ?? []).map((b) => [b.id, b.name]));
   const teachers: Teacher[] = (faculty.data ?? [])
     .filter((f) => isDepartment(f.department))
     .map((f) => ({
@@ -74,6 +78,7 @@ export const getAboutData = cache(async (): Promise<AboutData> => {
         Object.entries(f.subjects ?? {}).filter((e): e is [string, string] => isStream(e[0]) && typeof e[1] === "string" && e[1].trim() !== ""),
       ),
       staff: (["teaching", "office", "leader"] as const).includes(f.staff as StaffType) ? (f.staff as StaffType) : "teaching",
+      branch: (f.branch_id && branchName.get(f.branch_id)) || null,
     }));
 
   const content = await readContent(db);

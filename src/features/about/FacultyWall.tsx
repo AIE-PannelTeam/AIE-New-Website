@@ -10,8 +10,10 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { motionAllowed } from "@/hooks/useMotionAllowed";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import {
+  branchesOf,
   DEPT_META,
   FIRST_PAGE,
+  filterByBranch,
   filterByStream,
   initials,
   isStream,
@@ -82,7 +84,9 @@ function TeacherSheet({ t, onBook, onClose }: { t: Teacher; onBook: () => void; 
  */
 export function FacultyWall({ teachers, phone }: { teachers: Teacher[]; phone: string | null }) {
   const streams = streamsOf(teachers);
+  const branches = branchesOf(teachers);
   const [dept, setDept] = useState<Stream | "all">("all");
+  const [branch, setBranch] = useState<string | "all">("all");
   const [showAll, setShowAll] = useState(false);
   const [flipped, setFlipped] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Teacher | null>(null);
@@ -91,7 +95,7 @@ export function FacultyWall({ teachers, phone }: { teachers: Teacher[]; phone: s
   const flipState = useRef<Flip.FlipState | null>(null);
   const focusAfterFlip = useRef<string | null>(null);
 
-  const matching = filterByStream(teachers, dept);
+  const matching = filterByBranch(filterByStream(teachers, dept), branch);
   const shown = showAll ? matching : matching.slice(0, FIRST_PAGE);
   const shownIds = new Set(shown.map((t) => t.id));
 
@@ -120,7 +124,7 @@ export function FacultyWall({ teachers, phone }: { teachers: Teacher[]; phone: s
       onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, delay: 0.15 }),
       onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.2 }),
     });
-  }, [dept, showAll]);
+  }, [dept, branch, showAll]);
 
   const choose = (d: Stream | "all") => {
     if (d === dept) return;
@@ -131,6 +135,13 @@ export function FacultyWall({ teachers, phone }: { teachers: Teacher[]; phone: s
     if (d === "all") url.searchParams.delete("stream");
     else url.searchParams.set("stream", d);
     window.history.replaceState(window.history.state, "", url);
+  };
+
+  const chooseBranch = (b: string | "all") => {
+    if (b === branch) return;
+    capture();
+    setFlipped(null);
+    setBranch(b);
   };
 
   // Flip focus: the hidden face is inert, so move focus to the face that is now showing.
@@ -227,8 +238,19 @@ export function FacultyWall({ teachers, phone }: { teachers: Teacher[]; phone: s
           Our faculty
         </h2>
         <p className={styles.facultySub}>
-          {teachers.length} teachers, from school to engineering. Pick a stream to see who teaches it.
+          {teachers.length} teachers, from school to engineering. Pick a stream to see who teaches it
+          {branches.length > 1 ? ", or a branch to see who teaches there." : "."}
         </p>
+
+        {branches.length > 1 && (
+          <div className={styles.chips} role="group" aria-label="Filter by branch">
+            {(["all", ...branches] as const).map((b) => (
+              <button key={b} type="button" className={styles.chip} aria-pressed={branch === b} onClick={() => chooseBranch(b)}>
+                {b === "all" ? "All branches" : b}
+              </button>
+            ))}
+          </div>
+        )}
 
         {streams.length > 1 && (
           <div className={styles.chips} role="group" aria-label="Filter by stream">
@@ -271,6 +293,7 @@ export function FacultyWall({ teachers, phone }: { teachers: Teacher[]; phone: s
                       <h3 className={styles.name}>{t.name}</h3>
                       <p className={styles.role}>{t.role}</p>
                       {t.qualification && <p className={styles.qual}>{t.qualification}</p>}
+                      {t.branch && <p className={styles.branch}>{t.branch} branch</p>}
                       {flips && (
                         <button
                           type="button"

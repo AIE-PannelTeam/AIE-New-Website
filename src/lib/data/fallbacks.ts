@@ -116,8 +116,9 @@ export const FALLBACK_CAREERS: CareersData = {
 /* ---------------------------------------------------------------- About + Results (Prompts 06, 07) */
 
 /**
- * "Faculty Stream-Wise Subjects & Incharge Roles", academic year 2026-2027 (the user's file, 2026-12-18);
- * the same rows as migration 20261222000001. No photos, topics or profile consent.
+ * "Faculty Stream-Wise Subjects & Incharge Roles", academic year 2026-2027 (the user's file, 2026-12-18):
+ * the Malakpet branch, the same rows as migration 20261222000001. Then the Mehdipatnam branch (the user's
+ * file, 2026-12-19), the same rows as migration 20261224000001. No photos, topics or profile consent.
  */
 type Row = [slug: string, name: string, role: string, qualification: string | null, department: Department, subjects: Teacher["subjects"], staff?: StaffType];
 const TEACHERS: Row[] = [
@@ -138,26 +139,37 @@ const TEACHERS: Row[] = [
   ["rehan", "Mr. Rehan", "CSE Faculty", null, "cse", { engineering: "Automata, ALC, Distributed Systems, Machine Learning and more CSE subjects" }],
   ["sameer", "Mr. Sameer", "Mathematics Faculty", null, "inter", { intermediate: "1st Year: Maths 1A, 1B", diploma: "1st Year: Maths", engineering: "Signals and Systems, EMTL and more ECE subjects", courses: "BCA Maths" }],
   ["sami-cse", "Mr. Sami", "Diploma CSE Incharge", null, "cse", { diploma: "All CSE subjects", engineering: "AI, DBMS, Software Engineering, BDA, CD, DLT and more CSE subjects" }],
+];
+const MALAKPET = "Malakpet (Chaderghat)";
+const MEHDIPATNAM_TEACHERS: Row[] = [
+  ["abdul-waseem", "Mr. Abdul Waseem", "Engineering 1st Year Incharge", null, "inter", { engineering: "All Maths (M1, M2, M3, M4, Discrete Maths)", eapcet: "Maths" }],
+  ["mohammed-zaid", "Mr. Mohammed Zaid", "SSC Incharge", null, "inter", { school: "Science" }],
+  ["mohd-ahmed", "Mr. Mohd Ahmed", "Diploma and Engineering Civil Incharge", null, "civil", { diploma: "All Civil subjects" }],
+  ["abdul-khader", "Mr. Abdul Khader (Sufiyan)", "Diploma 1st Year Incharge", null, "inter", { school: "Maths", diploma: "Maths" }],
+  ["mohd-omer", "Mr. Mohd Omer", "Diploma and Engineering Mechanical Incharge", null, "mechanical", { diploma: "All Mechanical subjects" }],
+  ["mohammed-fareed", "Mr. Mohammed Fareed", "Diploma ECE Incharge", null, "ece", { diploma: "All ECE subjects, BEE, BEEE" }],
+  ["mohd-qhizar", "Mr. Mohd Qhizar", "Intermediate 2nd Year Incharge", null, "inter", { intermediate: "Maths", diploma: "Programming" }],
+  ["mohd-mohsin", "Mr. Mohd Mohsin", "Intermediate 1st Year Incharge", null, "inter", { intermediate: "Physics, Chemistry" }],
+  ["mohd-mazhar", "Mr. Mohd Mazhar", "CEC Incharge", null, "inter", { intermediate: "CEC, 1st and 2nd Year: Civics, Economics", eapcet: "Physics" }],
+  ["mudassir", "Dr. Mudassir", "Chemistry Faculty", null, "inter", { eapcet: "Chemistry" }],
+];
+const OFFICE: Row[] = [
   ["mohammed-aman", "Mr. Mohammed Aman", "Team Member and Social Media Manager", "DCSE, B.E (CSE), M.Tech (CSE)", "cse", {}, "office"],
   ["mohammed-muzammil", "Mr. Mohammed Muzammil", "Administration", null, "inter", {}, "office"],
   ["fazil", "Mr. Fazil", "Content Associate", null, "inter", {}, "office"],
   ["majid", "Mr. Majid", "Team Member", null, "inter", {}, "office"],
 ];
 
+function toTeacher([slug, name, role, qualification, department, subjects, staff = "teaching"]: Row, branch: string | null): Teacher {
+  return { id: slug, slug, name, role, qualification, department, photoUrl: null, topics: [], profileConsent: false, subjects, staff, branch };
+}
+
 export const FALLBACK_ABOUT: AboutData = {
-  teachers: TEACHERS.map(([slug, name, role, qualification, department, subjects, staff = "teaching"]) => ({
-    id: slug,
-    slug,
-    name,
-    role,
-    qualification,
-    department,
-    photoUrl: null,
-    topics: [],
-    profileConsent: false,
-    subjects,
-    staff,
-  })),
+  teachers: [
+    ...TEACHERS.map((r) => toTeacher(r, r[6] ? null : MALAKPET)),
+    ...MEHDIPATNAM_TEACHERS.map((r) => toTeacher(r, "Mehdipatnam")),
+    ...OFFICE.map((r) => toTeacher(r, null)),
+  ],
   photoUrl: null,
   leaders: null,
   mission: MISSION,

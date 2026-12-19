@@ -1,19 +1,30 @@
 import { expect, test } from "@playwright/test";
 import { ENABLED } from "../../src/lib/site";
 
-/** Test data: the built-in faculty list (16 teaching), Mr. Wajid has topics (flips), one test teacher; 10 exams, toppers, 4 reviews. */
+/** Test data: the built-in faculty list (16 Malakpet + 10 Mehdipatnam teaching), Mr. Wajid has topics (flips), one test teacher; 10 exams, toppers, 4 reviews. */
 test.describe("Instructors (test data)", () => {
-  test("17 teachers: 12 shown + Show all; stream chips; ?stream= deep link", async ({ page }) => {
+  test("27 teachers: 12 shown + Show all; stream chips; ?stream= deep link", async ({ page }) => {
     await page.goto("/instructors");
     await expect(page.locator("[data-card]:visible")).toHaveCount(12);
-    await page.getByRole("button", { name: "Show all 17 teachers" }).click();
-    await expect(page.locator("[data-card]:visible")).toHaveCount(17);
+    await page.getByRole("button", { name: "Show all 27 teachers" }).click();
+    await expect(page.locator("[data-card]:visible")).toHaveCount(27);
     const group = page.getByRole("group", { name: "Filter by stream" });
     await expect(group.getByRole("button")).toHaveText(["All", "School", "Intermediate", "Diploma", "Engineering", "EAPCET", "BCA & Courses"]);
     await page.goto("/instructors?stream=eapcet#faculty");
-    await expect(page.locator("[data-card]:visible")).toHaveCount(4);
+    await expect(page.locator("[data-card]:visible")).toHaveCount(7);
     await expect(page.locator("[data-card]:visible").first()).toContainText("Mr. Abdur Rahman");
     await expect(page.getByText("All Maths (M1, M2, M3, M4, Discrete Maths)")).toHaveCount(0); // subjects filter, not shown
+  });
+
+  test("branch chips: Mehdipatnam shows its 10 teachers, each card names the branch", async ({ page }) => {
+    await page.goto("/instructors");
+    const group = page.getByRole("group", { name: "Filter by branch" });
+    await expect(group.getByRole("button")).toHaveText(["All branches", "Malakpet (Chaderghat)", "Mehdipatnam"]);
+    await group.getByRole("button", { name: "Mehdipatnam" }).click();
+    const cards = page.locator("[data-card]:visible");
+    await expect(cards).toHaveCount(10);
+    await expect(cards.first()).toContainText("Mr. Abdul Waseem");
+    await expect(cards.first()).toContainText("Mehdipatnam branch");
   });
 
   test("office team is listed apart from the teachers", async ({ page }) => {

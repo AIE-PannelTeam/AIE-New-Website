@@ -472,6 +472,14 @@
   font-size: 0.75rem;
 }
 
+.branch {
+  margin-top: var(--sp-2);
+  color: var(--c-mute);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 /* the whole front is the flip target */
 .flipBtn {
   margin-top: auto;

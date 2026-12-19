@@ -493,8 +493,8 @@ export const RESOURCES: Resource[] = [
       ["sort_order", true],
     ],
     thumb: "photo_url",
-    list: ["name", "role", "staff", "qualification", "active"],
-    filters: ["staff", "department"],
+    list: ["name", "role", "staff", "branch_id", "active"],
+    filters: ["staff", "branch_id", "department"],
     search: ["name", "role"],
     fields: [
       { name: "name", label: "Name", type: "text", required: true, max: 60, placeholder: "Mr. Mohammed Aman" },
@@ -502,6 +502,7 @@ export const RESOURCES: Resource[] = [
       { name: "qualification", label: "Qualification", type: "text", placeholder: "B.E (CSE), M.Tech" },
       { name: "staff", label: "Shown in", type: "select", required: true, options: STAFF },
       { name: "department", label: "Card colour (department)", type: "select", required: true, options: DEPARTMENTS },
+      { name: "branch_id", label: "Branch", type: "relation", table: "branches", select: "id, name, sort_order", show: ["name"], help: "Where they teach; shown on the card and in the branch filter. Empty for the office team." },
       { name: "subjects", label: "What they teach, per stream", type: "keyvalue", keys: TEACH_STREAMS, wide: true, help: "Fill only the streams they teach; these make the stream filter." },
       { name: "photo_url", label: "Photo", type: "upload", bucket: "site-media", folder: "faculty", store: "url", accept: "image", wide: true, help: "Tick \"Photo consent\" too, or the photo is refused." },
       { name: "photo_consent", label: "Photo consent (they agreed)", type: "boolean" },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAIRMAN, filterByStream, initials, isManagingDirector, showingText, streamsOf } from "@/features/about/about";
+import { branchesOf, CHAIRMAN, filterByBranch, filterByStream, initials, isManagingDirector, showingText, streamsOf } from "@/features/about/about";
 import {
   changedExams,
   fmtDate,
@@ -19,9 +19,12 @@ import { FALLBACK_ABOUT, FALLBACK_RESULTS } from "@/lib/data/fallbacks";
 import { testLookup } from "@/lib/data/test-catalog";
 
 describe("About", () => {
-  it("the 2026-2027 faculty list: 16 teachers, 4 office, the Managing Director; no photos, topics or consent", () => {
+  it("the 2026-2027 faculty lists: 16 Malakpet + 10 Mehdipatnam teachers, 4 office, the Managing Director; no photos, topics or consent", () => {
     const by = (staff: string) => FALLBACK_ABOUT.teachers.filter((t) => t.staff === staff);
-    expect(by("teaching")).toHaveLength(16);
+    expect(by("teaching")).toHaveLength(26);
+    expect(by("teaching").filter((t) => t.branch === "Mehdipatnam")).toHaveLength(10);
+    expect(by("teaching").every((t) => t.branch)).toBe(true);
+    expect([...by("office"), ...by("leader")].every((t) => t.branch === null)).toBe(true);
     expect(by("office").map((t) => t.name)).toEqual(["Mr. Mohammed Aman", "Mr. Mohammed Muzammil", "Mr. Fazil", "Mr. Majid"]);
     expect(by("leader").map((t) => t.name)).toEqual(["Mr. Mohammed Rasool"]);
     expect(FALLBACK_ABOUT.teachers.every((t) => !t.photoUrl && t.topics.length === 0 && !t.profileConsent)).toBe(true);
@@ -31,8 +34,10 @@ describe("About", () => {
   it("stream chips and filtering by what teachers take", () => {
     const teaching = FALLBACK_ABOUT.teachers.filter((t) => t.staff === "teaching");
     expect(streamsOf(teaching)).toEqual(["school", "intermediate", "diploma", "engineering", "eapcet", "courses"]);
-    expect(filterByStream(teaching, "eapcet").map((t) => t.slug)).toEqual(["abdur-rahman", "abdul-rasheed", "sami-bipc"]);
-    expect(filterByStream(teaching, "all")).toHaveLength(16);
+    expect(filterByStream(teaching, "eapcet").map((t) => t.slug)).toEqual(["abdur-rahman", "abdul-rasheed", "sami-bipc", "abdul-waseem", "mohd-mazhar", "mudassir"]);
+    expect(filterByStream(teaching, "all")).toHaveLength(26);
+    expect(branchesOf(teaching)).toEqual(["Malakpet (Chaderghat)", "Mehdipatnam"]);
+    expect(filterByBranch(filterByStream(teaching, "eapcet"), "Mehdipatnam").map((t) => t.slug)).toEqual(["abdul-waseem", "mohd-mazhar", "mudassir"]);
   });
 
   it("initials skip titles", () => {

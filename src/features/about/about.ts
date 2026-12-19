@@ -48,6 +48,8 @@ export interface Teacher {
   subjects: Partial<Record<Stream, string>>;
   /** teaching = on the wall, office = office team, leader = has a leader section */
   staff: StaffType;
+  /** the branch they teach at (branches.name); null = not tied to one branch */
+  branch: string | null;
 }
 
 /** The Chairman / Managing Director sections (table leaders). */
@@ -137,6 +139,15 @@ export function streamsOf(teachers: Teacher[]): Stream[] {
 
 export function filterByStream(teachers: Teacher[], stream: Stream | "all"): Teacher[] {
   return stream === "all" ? teachers : teachers.filter((t) => t.subjects[stream]);
+}
+
+/** Branch chips: the branches teachers on the wall teach at, first-seen order (the list is sorted by branch). */
+export function branchesOf(teachers: Teacher[]): string[] {
+  return [...new Set(teachers.map((t) => t.branch).filter((b): b is string => !!b))];
+}
+
+export function filterByBranch(teachers: Teacher[], branch: string | "all"): Teacher[] {
+  return branch === "all" ? teachers : teachers.filter((t) => t.branch === branch);
 }
 
 export function departmentsOf(teachers: Teacher[]): Department[] {

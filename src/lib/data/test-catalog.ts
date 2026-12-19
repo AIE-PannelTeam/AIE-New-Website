@@ -112,7 +112,7 @@ export const testAbout = (): AboutData => ({
     ...FALLBACK_ABOUT.teachers.map((t) =>
       t.name === "Mr. Wajid" ? { ...t, topics: ["Test topic one", "Test topic two"], profileConsent: true } : t,
     ),
-    { id: "t-test", slug: "test-teacher", name: "Test Teacher", role: "Test Faculty", qualification: "Test B.E", department: "ece", photoUrl: null, topics: [], profileConsent: false, subjects: { eapcet: "Test subject" }, staff: "teaching" },
+    { id: "t-test", slug: "test-teacher", name: "Test Teacher", role: "Test Faculty", qualification: "Test B.E", department: "ece", photoUrl: null, topics: [], profileConsent: false, subjects: { eapcet: "Test subject" }, staff: "teaching", branch: "Malakpet (Chaderghat)" },
   ],
 });
 
