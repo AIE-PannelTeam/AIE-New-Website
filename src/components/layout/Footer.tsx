@@ -41,9 +41,11 @@ export function Footer({ settings, studentLoginHref, branches }: { settings: Sit
         { href: studentLoginHref, label: "Student Login" },
         { href: studentLoginHref, label: "DPP Practice" },
         { href: SITE.erpUrl, label: "Staff ERP" },
+        // the office's sign-in to change the website (user request 2026-12-19)
+        { href: "/admin/login", label: "Admin Login", plain: true },
       ],
     },
-  ];
+  ] as Array<{ title: string; links: Array<{ href: string; label: string; plain?: boolean }> }>;
 
   return (
     <footer className={styles.footer}>
@@ -100,6 +102,13 @@ export function Footer({ settings, studentLoginHref, branches }: { settings: Sit
                 /^https?:/.test(l.href) ? (
                   <li key={l.label}>
                     <a href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.label}
+                    </a>
+                  </li>
+                ) : l.plain ? (
+                  // plain link: no prefetch of the admin area on every public page
+                  <li key={l.label}>
+                    <a href={l.href} rel="nofollow">
                       {l.label}
                     </a>
                   </li>

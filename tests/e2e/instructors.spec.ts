@@ -17,6 +17,16 @@ test.describe("Instructors", () => {
     }
   });
 
+  test("office team: ID cards like the faculty, above the faculty wall (user request 2026-12-19)", async ({ page }) => {
+    await page.goto("/instructors");
+    const headings = await page.locator("main h2").allTextContents();
+    expect(headings.indexOf("Office team")).toBeGreaterThan(-1);
+    expect(headings.indexOf("Office team")).toBeLessThan(headings.indexOf("Our faculty"));
+    const office = page.getByRole("region", { name: "Office team" });
+    await expect(office.getByRole("heading", { level: 3, name: "Mr. Mohammed Aman" })).toBeVisible();
+    await expect(office.locator("li").filter({ hasText: "Mr. Mohammed Aman" })).toContainText("M.Tech (CSE)");
+  });
+
   test("faculty cards; the Managing Director is not repeated; stream filter works when there are streams", async ({ page }) => {
     await page.goto("/instructors#faculty");
     const cards = page.locator("[data-card]");

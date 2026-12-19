@@ -65,6 +65,11 @@ a {
   text-underline-offset: 0.18em;
 }
 
+/* phone numbers are tap targets, not text links: no underline (user request 2026-12-19) */
+a[href^="tel:"] {
+  text-decoration: none;
+}
+
 p,
 h1,
 h2,

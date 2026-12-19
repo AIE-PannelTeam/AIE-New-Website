@@ -164,6 +164,23 @@ test.describe("Results (test data)", () => {
     await expect(page.getByText("Rank 1", { exact: true })).toBeVisible();
   });
 
+  test("toppers filter: course, then its branches", async ({ page }) => {
+    await page.goto("/results");
+    const course = page.getByLabel("Course", { exact: true });
+    const branch = page.getByLabel("Branch", { exact: true });
+    await expect(course.locator("option")).toHaveText(["Diploma", "Intermediate", "ECET", "EAPCET"]);
+    await expect(branch.locator("option")).toHaveText(["All branches", "CSE", "Civil", "Mechanical", "EEE", "ECE", "AI"]);
+    await branch.selectOption("civil");
+    await expect(page.getByText("Test Other Topper")).toBeVisible();
+    await branch.selectOption("eee");
+    await expect(page.getByText("No Diploma · EEE toppers yet. Pick another course or branch.")).toBeVisible();
+    await course.selectOption("intermediate");
+    await expect(branch).toHaveValue("all");
+    await expect(page.getByText("Test Inter Topper")).toBeVisible();
+    await course.selectOption("eapcet");
+    await expect(branch.locator("option")).toHaveText(["All branches", "MPC", "BiPC"]);
+  });
+
   test("podium plays once: resizing or rotating never replays it", async ({ page }) => {
     await page.goto("/results");
     await page.getByRole("list", { name: "Test Exam 2026 toppers" }).scrollIntoViewIfNeeded();

@@ -59,7 +59,7 @@ values
    '{"intermediate": "1st Year: Maths 1A, 1B", "diploma": "1st Year: Maths", "engineering": "Signals and Systems, EMTL and more ECE subjects", "courses": "BCA Maths"}', 'teaching', 15),
   ('sami-cse', 'Mr. Sami', 'Diploma CSE Incharge', null, 'cse',
    '{"diploma": "All CSE subjects", "engineering": "AI, DBMS, Software Engineering, BDA, CD, DLT and more CSE subjects"}', 'teaching', 16),
-  ('mohammed-aman', 'Mr. Mohammed Aman', 'Team Member and Social Media Manager', 'DCSE, B.E (CSE)', 'cse', '{}', 'office', 20),
+  ('mohammed-aman', 'Mr. Mohammed Aman', 'Team Member and Social Media Manager', 'DCSE, B.E (CSE), M.Tech (CSE)', 'cse', '{}', 'office', 20),
   ('mohammed-muzammil', 'Mr. Mohammed Muzammil', 'Administration', null, 'inter', '{}', 'office', 21),
   ('fazil', 'Mr. Fazil', 'Content Associate', null, 'inter', '{}', 'office', 22),
   ('majid', 'Mr. Majid', 'Team Member', null, 'inter', '{}', 'office', 23)

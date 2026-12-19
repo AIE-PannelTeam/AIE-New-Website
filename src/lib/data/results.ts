@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import type { AieExam, ExamStatus, ResultsData, Review } from "@/features/results/results";
+import { isTopperCourse, type AieExam, type ExamStatus, type ResultsData, type Review } from "@/features/results/results";
 import { FALLBACK_RESULTS } from "./fallbacks";
 import { createPublicClient, isNotMigrated } from "@/lib/supabase/public";
 import { isTestCatalog, testResults } from "./test-catalog";
@@ -58,15 +58,13 @@ export const getResultsData = cache(async (): Promise<ResultsData> => {
   const db = createPublicClient(300, [RESULTS_TAG]);
   if (!db) return FALLBACK_RESULTS;
 
-  const [exams, toppers, reviews] = await Promise.all([
+  type TopperRow = { id: string; name: string; exam: string; year: number; marks: string; rank: number; photo_url: string | null; course?: string | null; branch?: string | null };
+  const readToppers = (cols: string) =>
+    db.from("toppers").select(cols).eq("published", true).order("year", { ascending: false }).order("rank").returns<TopperRow[]>();
+
+  const [exams, toppersRead, reviews] = await Promise.all([
     getExams(),
-    db
-      .from("toppers")
-      .select("id, name, exam, year, marks, rank, photo_url")
-      .eq("published", true)
-      .order("year", { ascending: false })
-      .order("rank")
-      .returns<Array<{ id: string; name: string; exam: string; year: number; marks: string; rank: number; photo_url: string | null }>>(),
+    readToppers("id, name, exam, year, marks, rank, photo_url, course, branch"),
     db
       .from("google_reviews")
       .select("id, author, text, rating")
@@ -74,13 +72,28 @@ export const getResultsData = cache(async (): Promise<ResultsData> => {
       .order("sort_order")
       .returns<Array<{ id: string; author: string; text: string; rating: number }>>(),
   ]);
+  let toppers = toppersRead;
+  if (toppers.error && isNotMigrated(toppers.error.code)) {
+    console.warn("[results] toppers.course is missing: run migration 20261223000001_toppers_filter.sql");
+    toppers = await readToppers("id, name, exam, year, marks, rank, photo_url");
+  }
   const failed = [toppers, reviews].find((r) => r.error);
   if (failed?.error) throw new Error(`[results] read failed: ${failed.error.message}`);
 
   return {
     exams: exams.exams,
     examsUpdatedAt: exams.updatedAt,
-    toppers: (toppers.data ?? []).map((t) => ({ id: t.id, name: t.name, exam: t.exam, year: t.year, marks: t.marks, rank: t.rank, photoUrl: t.photo_url })),
+    toppers: (toppers.data ?? []).map((t) => ({
+      id: t.id,
+      name: t.name,
+      exam: t.exam,
+      year: t.year,
+      marks: t.marks,
+      rank: t.rank,
+      photoUrl: t.photo_url,
+      course: isTopperCourse(t.course) ? t.course : null,
+      branch: t.branch ?? null,
+    })),
     reviews: withStarters(reviews.data ?? []),
   };
 });

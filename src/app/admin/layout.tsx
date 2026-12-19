@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
+/** Admin panel: never indexed (the header X-Robots-Tag says so too). */
+export const metadata: Metadata = {
+  title: { default: "Admin", template: "%s | AIE Admin" },
+  robots: { index: false, follow: false },
+};
+
+export default function AdminRoot({ children }: { children: ReactNode }) {
+  return children;
+}

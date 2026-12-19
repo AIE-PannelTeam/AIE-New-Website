@@ -128,10 +128,11 @@ export const testResults = (): ResultsData => ({
   })),
   examsUpdatedAt: "2026-12-01T10:30:00Z",
   toppers: [
-    { id: "p1", name: "Test Topper One", exam: "Test Exam", year: 2026, marks: "990 / 1000", rank: 1, photoUrl: null },
-    { id: "p2", name: "Test Topper Two", exam: "Test Exam", year: 2026, marks: "980 / 1000", rank: 2, photoUrl: null },
-    { id: "p3", name: "Test Topper Three", exam: "Test Exam", year: 2026, marks: "970 / 1000", rank: 3, photoUrl: null },
-    { id: "p4", name: "Test Other Topper", exam: "Test Other Exam", year: 2025, marks: "95%", rank: 1, photoUrl: null },
+    { id: "p1", name: "Test Topper One", exam: "Test Exam", year: 2026, marks: "990 / 1000", rank: 1, photoUrl: null, course: "diploma", branch: "cse" },
+    { id: "p2", name: "Test Topper Two", exam: "Test Exam", year: 2026, marks: "980 / 1000", rank: 2, photoUrl: null, course: "diploma", branch: "cse" },
+    { id: "p3", name: "Test Topper Three", exam: "Test Exam", year: 2026, marks: "970 / 1000", rank: 3, photoUrl: null, course: "diploma", branch: "cse" },
+    { id: "p4", name: "Test Other Topper", exam: "Test Other Exam", year: 2025, marks: "95%", rank: 1, photoUrl: null, course: "diploma", branch: "civil" },
+    { id: "p5", name: "Test Inter Topper", exam: "Test Inter Exam", year: 2026, marks: "470 / 470", rank: 1, photoUrl: null, course: "intermediate", branch: "mpc" },
   ],
   reviews: [1, 2, 3, 4].map((n) => ({ id: `r${n}`, author: `Test Reviewer ${n}`, text: `Test review text ${n}.`, rating: n === 4 ? 4 : 5 })),
 });

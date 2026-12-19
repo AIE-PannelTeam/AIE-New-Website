@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { RESULTS_TITLE } from "@/features/results/results";
+import { RESULTS_TITLE, topperBranches } from "@/features/results/results";
 import { ExamBoard } from "@/features/results/ExamBoard";
 import { ResultSearch } from "@/features/results/ResultSearch";
 import { Reviews } from "@/features/results/Reviews";
 import { Toppers } from "@/features/results/Toppers";
 import styles from "@/features/results/Results.module.css";
+import { getProgramsCatalog } from "@/lib/data/programs";
 import { getResultsData } from "@/lib/data/results";
 import { ENABLED, SITE } from "@/lib/site";
 
@@ -28,7 +29,9 @@ export const metadata: Metadata = {
 
 export default async function ResultsPage() {
   if (!ENABLED.results) notFound(); // on/off switch: ENABLED in site.ts
-  const data = await getResultsData();
+  const [data, catalog] = await Promise.all([getResultsData(), getProgramsCatalog()]);
+  // topper filter branches = the same Diploma / Intermediate streams as Programs
+  const branches = topperBranches({ diploma: catalog.streams.diploma, intermediate: catalog.streams.intermediate }, data.toppers);
   const base = SITE.url.replace(/\/$/, "");
   const graph = {
     "@context": "https://schema.org",
@@ -56,7 +59,7 @@ export default async function ResultsPage() {
           <ExamBoard initial={data.exams} updatedAt={data.examsUpdatedAt} />
         </div>
       </section>
-      <Toppers toppers={data.toppers} />
+      <Toppers toppers={data.toppers} branches={branches} />
       {data.reviews.length > 0 && <Reviews reviews={data.reviews} />}
     </main>
   );

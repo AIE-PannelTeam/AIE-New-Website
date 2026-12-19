@@ -292,3 +292,28 @@ User: "add some dummy images or videos in events and images in campus page, will
 - Header: with 8 links, screens 1200-1439px use tighter links and "Login · DPP" (still read as "Student Login · DPP").
 - About, second pass (user: text too large, empty spaces): mission / vision in body text size; the hero's right side has the route (School, Intermediate, Diploma, B.E / Degree, Job skills; short labels on phones) above the numbers; "Who we are" has the motto card ("Join Us & Move Towards Excellence", from the institute's site); "Where to find us" shows both branches with Directions.
 - Branch locations: Mehdipatnam's Google Maps pin (https://maps.app.goo.gl/Cwymz1LrXeQt9rtP8, sent 2026-12-18) saved in branches.map_url (live) and the fallback. The footer now lists every branch with a Directions link (`getBranches` in `src/lib/data/admission.ts`); Admission's Visit us uses the same row. Malakpet's pin (https://maps.app.goo.gl/bRXz9NGzeNvgxSaSA) saved the same way. Mehdipatnam's written address (Happy Scholars School, Asif Nagar Rd, Sri Ram Nagar Colony, MIGH Colony, Mehdipatnam, Hyderabad, Telangana 500006) saved the same way, so its live map now works. The phone/email row under Admission's Visit us was removed at the user's request (each branch card keeps its Call button; the footer keeps the contacts). Malakpet's own number (+91 81426 25611) saved in branches.phone (live) and the fallback; a branch's own number shows on its card on Admission and About. Mehdipatnam's own number (+91 81426 25311) saved the same way.
+
+## Office team cards + toppers filter: 2026-12-19 (user request)
+
+- Instructors: the office team uses the faculty wall's ID cards (clip, grey bar, photo or initials, name, role, qualification), with no filter or flip (`OfficeTeam.tsx`, rendered on the server).
+- Results, "AIE toppers": Course (Diploma, Intermediate, ECET, EAPCET) and Branch filters beside the heading, then Year / Exam when there is a choice. Branches are the site's own Programs streams: Diploma and ECET use the Diploma branches; Intermediate uses MPC, CEC, BiPC; EAPCET uses MPC and BiPC (`TOPPER_COURSE_META`, `topperBranches` in `results.ts`). "All branches" with two rank 1s shows cards (with the branch name), not the podium. An empty choice shows the empty podium with "No Diploma · EEE toppers yet."
+- Migration `20261223000001_toppers_filter.sql` (run after 20261222; safe to run twice): `toppers.course` and `toppers.branch`, rank unique per exam + year + course + branch, published needs a course. How the office fills them: top of the migration. Until it is run, the page reads toppers without them (none are published yet).
+
+## Admin panel: built 2026-12-19 (user request)
+
+Sign in at **/admin/login** (Supabase Auth, email + password). Only users with the `admin` role in `user_roles` get in. First login: `admin@ahmedsinstitute.in`, made with `node scripts/create-admin.mjs <email>` (prints a new random password; run again to reset a password or add another admin). Change the password after the first sign-in (Admin → Change password).
+
+How it works:
+- `src/proxy.ts` (Next 16's name for middleware): keeps the login fresh and sends visitors to /admin/login. Every admin page and server action checks the admin role again (`features/admin/auth.ts`), and RLS ("admins write …") has the final say. No service-role key is used by the website.
+- **One list describes every editable table**: `src/features/admin/resources.ts` (fields, help texts, allowed values, list columns, filters, search). The list, add and change pages (`app/admin/(panel)/[resource]/…`) and the save action are built from it. A new column only needs a line there.
+- Field types and their form <-> database rules: `features/admin/coerce.ts` (times in India time; lists one per line; paragraphs split by an empty line; skill syllabus "Week title | topic; topic"; Diploma semesters "3 | Semester 3"). Checked: pressing Save on any unchanged live row (5,477 values) changes nothing.
+- Every save refreshes all public pages (`updateTag` on every cache tag), so changes show at once (checked on a production build).
+- Uploads go straight from the browser to Supabase Storage with the admin's session (`UploadField.tsx`, `EventMedia.tsx`): site-media (leaders, faculty, toppers, About and Skills photos), campus-media, event-photos (albums: many files at once, delete, make cover). File names get a time prefix (keeps upload order, never overwrites). Removing a photo from a form leaves the old file in Storage.
+- CSV imports: /admin/upload-results (students: upserted by aie_id, only the last 4 mobile digits kept; marks: into score_uploads, which the database checks and files) and /admin/import-syllabus (subjects matched by branch + scheme + semester + code, or name; nothing deleted).
+- Database refusals (consent, publish rules, unique keys) are shown in plain words (`friendlyDbError`).
+- Tests: `tests/unit/admin.test.ts`, `tests/e2e/admin.spec.ts` (closed to visitors, wrong password). Signed-in flows were checked by hand on 2026-12-19 (add / change / delete a notice, album upload and delete).
+
+Also on 2026-12-19: phone links are never underlined (`a[href^="tel:"]` in globals.css); the office team comes before "Our faculty" on /instructors; Mr. Mohammed Aman's qualification is "DCSE, B.E (CSE), M.Tech (CSE)" (live, fallback and migration).
+
+Still in code (by design, not office content): page headlines and short intros, page on/off switches (`ENABLED` in site.ts), colours and drawings.
+To do in the Supabase dashboard: Authentication → Sign In / Providers → turn off "Allow new users to sign up" (a stranger who signs up gets no rights, but it keeps the user list clean).

@@ -6,7 +6,19 @@ import { confettiFrom } from "@/components/motion/confetti";
 import { initials } from "@/features/about/about";
 import { onceInView } from "@/hooks/useInView";
 import { motionAllowed } from "@/hooks/useMotionAllowed";
-import { examsOf, podium, topperGroup, yearsOf, type Topper } from "./results";
+import {
+  examsOf,
+  filterToppers,
+  isTopperCourse,
+  podium,
+  TOPPER_COURSE_META,
+  TOPPER_COURSES,
+  topperGroup,
+  yearsOf,
+  type Topper,
+  type TopperBranches,
+  type TopperCourse,
+} from "./results";
 import styles from "./Results.module.css";
 
 const CONFETTI_KEY = "aie.results.confetti";
@@ -51,8 +63,8 @@ function useRise(playKey: string, confetti: boolean) {
   return stage;
 }
 
-/** No published toppers yet: the podium waits with empty places. No invented names or marks. */
-function PodiumPending() {
+/** No published toppers (for this course / branch) yet: the podium waits with empty places. No invented names or marks. */
+function PodiumPending({ note }: { note: string }) {
   const stage = useRise("pending", false);
   return (
     <>
@@ -76,92 +88,111 @@ function PodiumPending() {
           ))}
         </div>
       </div>
-      <p className={styles.pendingNote}>Our toppers will appear here once the office has checked their marks and they have agreed to be shown.</p>
+      <p className={styles.pendingNote}>{note}</p>
     </>
+  );
+}
+
+/** A labelled dropdown in the filter row beside the heading. */
+function Pick({ id, label, value, onChange, options }: { id: string; label: string; value: string; onChange: (v: string) => void; options: Array<[value: string, text: string]> }) {
+  return (
+    <div className={styles.selectWrap}>
+      <label htmlFor={id} className={styles.selLabel}>
+        {label}
+      </label>
+      <select id={id} className={styles.select} value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map(([v, text]) => (
+          <option key={v} value={v}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </div>
   );
 }
 
 /**
  * "AIE toppers": only published (verified + consented) rows reach this
- * component. Ranks 1-3 for the chosen year + exam make a podium; fewer make
- * simple cards; none at all shows the empty podium.
+ * component. Filter by course (Diploma, Intermediate, ECET, EAPCET) and its
+ * branch (the site's own streams); then year and exam when there is a choice.
+ * Ranks 1-3 of one exam make a podium; otherwise simple cards; none shows the
+ * empty podium.
  */
-export function Toppers({ toppers }: { toppers: Topper[] }) {
-  if (toppers.length > 0) return <TopperGroups toppers={toppers} />;
-  return (
-    <section className={styles.toppers} aria-labelledby="toppers-title">
-      <div className="container">
-        <ToppersTitle />
-        <PodiumPending />
-      </div>
-    </section>
-  );
-}
-
-function ToppersTitle() {
-  return (
-    <div>
-      <h2 id="toppers-title" className={styles.h2}>
-        AIE toppers
-      </h2>
-      <p className={styles.lead}>Only verified marks, published with student permission.</p>
-    </div>
-  );
-}
-
-function TopperGroups({ toppers }: { toppers: Topper[] }) {
+export function Toppers({ toppers, branches }: { toppers: Topper[]; branches: TopperBranches }) {
   const ids = useId();
-  const years = yearsOf(toppers);
-  const [year, setYear] = useState(years[0]!);
-  const examsThisYear = examsOf(toppers.filter((t) => t.year === year));
-  const [examPick, setExamPick] = useState(examsThisYear[0]!);
-  const exam = examsThisYear.includes(examPick) ? examPick : examsThisYear[0]!;
-  const group = topperGroup(toppers, year, exam);
+  const [course, setCourse] = useState<TopperCourse>(() => TOPPER_COURSES.find((c) => toppers.some((t) => t.course === c)) ?? TOPPER_COURSES[0]);
+  const [branch, setBranch] = useState("all");
+  const [yearPick, setYearPick] = useState<number | null>(null);
+  const [examPick, setExamPick] = useState("");
+
+  const courseBranches = branches[course];
+  const branchName = (slug: string | null) => courseBranches.find((b) => b.slug === slug)?.name ?? null;
+  const label = branch === "all" ? TOPPER_COURSE_META[course].label : `${TOPPER_COURSE_META[course].label} · ${branchName(branch) ?? branch}`;
+
+  const list = filterToppers(toppers, course, branch);
+  const years = yearsOf(list);
+  const year = yearPick !== null && years.includes(yearPick) ? yearPick : years[0];
+  const examsThisYear = year === undefined ? [] : examsOf(list.filter((t) => t.year === year));
+  const exam = examsThisYear.includes(examPick) ? examPick : examsThisYear[0];
+  const group = year !== undefined && exam ? topperGroup(list, year, exam) : [];
   const p = podium(group);
-  const stage = useRise(`${year}-${exam}`, true);
+  const stage = useRise(`${course}-${branch}-${year}-${exam}`, true);
 
   return (
     <section className={styles.toppers} aria-labelledby="toppers-title">
       <div className="container">
         <div className={styles.toppersHead}>
-          <ToppersTitle />
+          <div>
+            <h2 id="toppers-title" className={styles.h2}>
+              AIE toppers
+            </h2>
+            <p className={styles.lead}>Only verified marks, published with student permission.</p>
+          </div>
 
-          {(years.length > 1 || examsThisYear.length > 1) && (
-            <div className={styles.topperFilters}>
-              {years.length > 1 && (
-                <div className={styles.selectWrap}>
-                  <label htmlFor={`${ids}-y`} className={styles.selLabel}>
-                    Year
-                  </label>
-                  <select id={`${ids}-y`} className={styles.select} value={year} onChange={(e) => setYear(Number(e.target.value))}>
-                    {years.map((y) => (
-                      <option key={y} value={y}>
-                        {y}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-              {examsThisYear.length > 1 && (
-                <div className={styles.selectWrap}>
-                  <label htmlFor={`${ids}-e`} className={styles.selLabel}>
-                    Exam
-                  </label>
-                  <select id={`${ids}-e`} className={styles.select} value={exam} onChange={(e) => setExamPick(e.target.value)}>
-                    {examsThisYear.map((x) => (
-                      <option key={x} value={x}>
-                        {x}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
-          )}
+          <div className={styles.topperFilters} role="group" aria-label="Filter toppers">
+            <Pick
+              id={`${ids}-c`}
+              label="Course"
+              value={course}
+              onChange={(v) => {
+                if (!isTopperCourse(v)) return;
+                setCourse(v);
+                setBranch("all");
+              }}
+              options={TOPPER_COURSES.map((c) => [c, TOPPER_COURSE_META[c].label])}
+            />
+            {courseBranches.length > 0 && (
+              <Pick
+                id={`${ids}-b`}
+                label="Branch"
+                value={branch}
+                onChange={setBranch}
+                options={[["all", "All branches"], ...courseBranches.map((b): [string, string] => [b.slug, b.name])]}
+              />
+            )}
+            {years.length > 1 && year !== undefined && (
+              <Pick id={`${ids}-y`} label="Year" value={String(year)} onChange={(v) => setYearPick(Number(v))} options={years.map((y) => [String(y), String(y)])} />
+            )}
+            {examsThisYear.length > 1 && exam && (
+              <Pick id={`${ids}-e`} label="Exam" value={exam} onChange={setExamPick} options={examsThisYear.map((x) => [x, x])} />
+            )}
+          </div>
         </div>
 
-        {p ? (
-          <div ref={stage} className={styles.podium} key={`${year}-${exam}`}>
+        <p className="visually-hidden" aria-live="polite">
+          {list.length > 0 ? `Showing ${label} toppers` : `No ${label} toppers yet`}
+        </p>
+
+        {list.length === 0 || year === undefined || !exam ? (
+          <PodiumPending
+            note={
+              toppers.length === 0
+                ? "Our toppers will appear here once the office has checked their marks and they have agreed to be shown."
+                : `No ${label} toppers yet. Pick another course or branch.`
+            }
+          />
+        ) : p ? (
+          <div ref={stage} className={styles.podium} key={`${course}-${branch}-${year}-${exam}`}>
             <ol className={styles.podiumList} aria-label={`${exam} ${year} toppers`}>
               {p.map((t) => (
                 <li key={t.id} className={styles.step} data-rank={t.rank}>
@@ -188,9 +219,7 @@ function TopperGroups({ toppers }: { toppers: Topper[] }) {
                 <div>
                   <p className={styles.tCardRank}>Rank {t.rank}</p>
                   <p className={styles.tCardName}>{t.name}</p>
-                  <p className={styles.tCardMeta}>
-                    {t.exam} · {t.marks}
-                  </p>
+                  <p className={styles.tCardMeta}>{[t.exam, branch === "all" ? branchName(t.branch) : null, t.marks].filter(Boolean).join(" · ")}</p>
                 </div>
               </li>
             ))}

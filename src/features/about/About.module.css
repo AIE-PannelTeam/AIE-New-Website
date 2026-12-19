@@ -699,38 +699,9 @@
   font-size: 1.125rem;
 }
 
+/* office team: the faculty wall's ID cards, between the leaders and the wall */
 .office {
-  padding-bottom: var(--sp-8);
-}
-
-.officeTitle {
-  color: var(--c-ink);
-  font-size: var(--fs-h3);
-}
-
-.officeList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
-  margin-top: var(--sp-4);
-}
-
-.office .officeItem {
-  display: grid;
-  gap: 2px;
-  padding: var(--sp-3) var(--sp-5);
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-card);
-  background: var(--c-white);
-}
-
-.officeName {
-  font-weight: 700;
-}
-
-.officeRole {
-  color: var(--c-mute);
-  font-size: var(--fs-small);
+  padding-top: var(--sp-8);
 }
 
 .peopleCta {

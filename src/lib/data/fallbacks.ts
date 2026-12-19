@@ -138,7 +138,7 @@ const TEACHERS: Row[] = [
   ["rehan", "Mr. Rehan", "CSE Faculty", null, "cse", { engineering: "Automata, ALC, Distributed Systems, Machine Learning and more CSE subjects" }],
   ["sameer", "Mr. Sameer", "Mathematics Faculty", null, "inter", { intermediate: "1st Year: Maths 1A, 1B", diploma: "1st Year: Maths", engineering: "Signals and Systems, EMTL and more ECE subjects", courses: "BCA Maths" }],
   ["sami-cse", "Mr. Sami", "Diploma CSE Incharge", null, "cse", { diploma: "All CSE subjects", engineering: "AI, DBMS, Software Engineering, BDA, CD, DLT and more CSE subjects" }],
-  ["mohammed-aman", "Mr. Mohammed Aman", "Team Member and Social Media Manager", "DCSE, B.E (CSE)", "cse", {}, "office"],
+  ["mohammed-aman", "Mr. Mohammed Aman", "Team Member and Social Media Manager", "DCSE, B.E (CSE), M.Tech (CSE)", "cse", {}, "office"],
   ["mohammed-muzammil", "Mr. Mohammed Muzammil", "Administration", null, "inter", {}, "office"],
   ["fazil", "Mr. Fazil", "Content Associate", null, "inter", {}, "office"],
   ["majid", "Mr. Majid", "Team Member", null, "inter", {}, "office"],

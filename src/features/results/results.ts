@@ -25,7 +25,53 @@ export interface Topper {
   marks: string;
   rank: number;
   photoUrl: string | null;
+  /** toppers.course; null on rows from before the filter (not shown) */
+  course: TopperCourse | null;
+  /** stream slug of the course's branch list (cse, civil, mpc ...); null = whole course */
+  branch: string | null;
 }
+
+/** The toppers filter (user request 2026-12-19). Branches come from the Programs streams of `from`. */
+export const TOPPER_COURSES = ["diploma", "intermediate", "ecet", "eapcet"] as const;
+export type TopperCourse = (typeof TOPPER_COURSES)[number];
+export const isTopperCourse = (v: unknown): v is TopperCourse => typeof v === "string" && (TOPPER_COURSES as readonly string[]).includes(v);
+
+export const TOPPER_COURSE_META: Record<TopperCourse, { label: string; from: "diploma" | "intermediate"; only?: string[] }> = {
+  diploma: { label: "Diploma", from: "diploma" },
+  intermediate: { label: "Intermediate", from: "intermediate" },
+  // ECET is written by Diploma students: the Diploma branches
+  ecet: { label: "ECET", from: "diploma" },
+  // EAPCET: Engineering (MPC) and Agriculture & Pharmacy (BiPC)
+  eapcet: { label: "EAPCET", from: "intermediate", only: ["mpc", "bipc"] },
+};
+
+export interface TopperBranch {
+  slug: string;
+  name: string;
+}
+export type TopperBranches = Record<TopperCourse, TopperBranch[]>;
+
+/**
+ * Branch list per course from the site's own streams (Programs), in their
+ * order. A branch used by a topper but missing from the list is added at the
+ * end, so no published topper is ever unreachable.
+ */
+export function topperBranches(streams: Record<"diploma" | "intermediate", TopperBranch[]>, toppers: Topper[]): TopperBranches {
+  const out = {} as TopperBranches;
+  for (const c of TOPPER_COURSES) {
+    const meta = TOPPER_COURSE_META[c];
+    const list = streams[meta.from].filter((s) => !meta.only || meta.only.includes(s.slug)).map((s) => ({ slug: s.slug, name: s.name }));
+    for (const t of toppers) {
+      if (t.course === c && t.branch && !list.some((s) => s.slug === t.branch)) list.push({ slug: t.branch, name: t.branch.toUpperCase() });
+    }
+    out[c] = list;
+  }
+  return out;
+}
+
+/** Toppers of one course, and of one branch unless "all". */
+export const filterToppers = (t: Topper[], course: TopperCourse, branch: string) =>
+  t.filter((x) => x.course === course && (branch === "all" || x.branch === branch));
 
 export interface Review {
   id: string;
@@ -74,8 +120,13 @@ export function topperGroup(t: Topper[], year: number, exam: string): Topper[] {
   return t.filter((x) => x.year === year && x.exam === exam).sort((a, b) => a.rank - b.rank);
 }
 
-/** Podium needs ranks 1, 2 and 3. Returns them in podium order (2, 1, 3) or null. */
+/**
+ * Podium needs exactly one rank 1, 2 and 3. Returns them in podium order (2, 1, 3) or null
+ * (e.g. "All branches" with a rank 1 in two branches: simple cards instead).
+ */
 export function podium(group: Topper[]): [Topper, Topper, Topper] | null {
+  const ranks = group.map((x) => x.rank).filter((r) => r <= 3);
+  if (new Set(ranks).size !== ranks.length) return null;
   const by = (r: number) => group.find((x) => x.rank === r);
   const [first, second, third] = [by(1), by(2), by(3)];
   return first && second && third ? [second, first, third] : null;

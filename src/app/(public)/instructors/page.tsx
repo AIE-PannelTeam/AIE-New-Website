@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { INSTRUCTORS_TITLE } from "@/features/about/about";
 import { FacultyWall } from "@/features/about/FacultyWall";
 import { LeaderProfile } from "@/features/about/LeaderProfile";
+import { OfficeTeam } from "@/features/about/OfficeTeam";
 import { resolvePeople } from "@/features/about/leaders";
 import styles from "@/features/about/About.module.css";
 import { Button } from "@/components/ui/Button";
@@ -80,25 +81,10 @@ export default async function InstructorsPage() {
         ))}
       </div>
 
-      <FacultyWall teachers={teachers} phone={phone} />
+      {/* office team first, then the faculty wall (user request 2026-12-19) */}
+      <OfficeTeam people={office} />
 
-      {office.length > 0 && (
-        <section className={styles.office} aria-labelledby="office-title">
-          <div className="container">
-            <h2 id="office-title" className={styles.officeTitle}>
-              Office team
-            </h2>
-            <ul role="list" className={styles.officeList}>
-              {office.map((p) => (
-                <li key={p.id} className={styles.officeItem}>
-                  <span className={styles.officeName}>{p.name}</span>
-                  <span className={styles.officeRole}>{p.role}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      <FacultyWall teachers={teachers} phone={phone} />
 
       <section className={styles.highlights} aria-label="Learn with us">
         <div className={`container ${styles.peopleCta}`}>

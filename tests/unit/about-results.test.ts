@@ -5,11 +5,16 @@ import {
   fmtDate,
   fmtMarks,
   lookupSchema,
+  filterToppers,
   podium,
+  TOPPER_COURSE_META,
+  TOPPER_COURSES,
+  topperBranches,
   topperGroup,
   type AieExam,
   type Topper,
 } from "@/features/results/results";
+import { FALLBACK_CATALOG } from "@/features/programs/catalog";
 import { FALLBACK_ABOUT, FALLBACK_RESULTS } from "@/lib/data/fallbacks";
 import { testLookup } from "@/lib/data/test-catalog";
 
@@ -63,11 +68,30 @@ describe("Results", () => {
   });
 
   it("podium only with ranks 1, 2 and 3, in 2-1-3 order", () => {
-    const t = (rank: number, exam = "X"): Topper => ({ id: `${exam}${rank}`, name: `N${rank}`, exam, year: 2026, marks: "1", rank, photoUrl: null });
+    const t = (rank: number, exam = "X"): Topper => ({ id: `${exam}${rank}`, name: `N${rank}`, exam, year: 2026, marks: "1", rank, photoUrl: null, course: "diploma", branch: "cse" });
     const g = topperGroup([t(3), t(1), t(2), t(1, "Y")], 2026, "X");
     expect(g.map((x) => x.rank)).toEqual([1, 2, 3]);
     expect(podium(g)!.map((x) => x.rank)).toEqual([2, 1, 3]);
     expect(podium(g.slice(0, 2))).toBeNull();
+    // two rank 1s (All branches): no podium, simple cards
+    expect(podium([...g, { ...t(1), id: "civil1", branch: "civil" }])).toBeNull();
+  });
+
+  it("toppers filter: course + branch, branches from the site's streams", () => {
+    const t = (id: string, course: Topper["course"], branch: string | null): Topper => ({ id, name: id, exam: "X", year: 2026, marks: "1", rank: 1, photoUrl: null, course, branch });
+    const all = [t("a", "diploma", "cse"), t("b", "diploma", "civil"), t("c", "ecet", "cse"), t("d", null, null), t("e", "eapcet", "agri")];
+    expect(filterToppers(all, "diploma", "all").map((x) => x.id)).toEqual(["a", "b"]);
+    expect(filterToppers(all, "diploma", "civil").map((x) => x.id)).toEqual(["b"]);
+    expect(filterToppers(all, "ecet", "all").map((x) => x.id)).toEqual(["c"]);
+
+    const streams = { diploma: FALLBACK_CATALOG.streams.diploma, intermediate: FALLBACK_CATALOG.streams.intermediate };
+    const b = topperBranches(streams, all);
+    expect(TOPPER_COURSES.map((c) => TOPPER_COURSE_META[c].label)).toEqual(["Diploma", "Intermediate", "ECET", "EAPCET"]);
+    expect(b.diploma.map((x) => x.slug)).toEqual(["cse", "civil", "mechanical", "eee", "ece", "ai"]);
+    expect(b.ecet).toEqual(b.diploma);
+    expect(b.intermediate.map((x) => x.name)).toEqual(["MPC", "CEC", "BiPC"]);
+    // EAPCET: MPC and BiPC only; a branch used by a topper but not listed is added, never hidden
+    expect(b.eapcet.map((x) => x.slug)).toEqual(["mpc", "bipc", "agri"]);
   });
 
   it("lookup needs ID + date of birth + 4 digits", () => {
