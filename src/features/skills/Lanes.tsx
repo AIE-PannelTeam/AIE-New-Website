@@ -13,7 +13,7 @@ const FROM: Record<LaneKey, string> = {
   mech: "translateX(40px)",
 };
 
-/** One course card: a ruler with one tick per week, name, days and fee. Hover / focus lifts it and fills the ruler. */
+/** One course card: a ruler with one tick per week, name and days. Hover / focus lifts it and fills the ruler. */
 function CourseCard({ course, onOpen }: { course: SkillCourse; onOpen: (slug: string, from: HTMLElement) => void }) {
   const weeks = course.weeks.length;
   const last = course.weeks[weeks - 1];

@@ -14,24 +14,16 @@ import { StreamArt } from "./StreamArt";
 import {
   branchName,
   chosenTiming,
-  computeTotal,
-  formatINR,
   streamName,
   studyDetail,
   ticketCode,
-  UNIT_SUFFIX,
   whatsappTicketMessage,
   type TicketLine,
-  type Total,
 } from "./ticket";
 import styles from "./Ticket.module.css";
 
-/** Text for the total, e.g. "₹12,000", "₹2,500 / month" or "Fee on request". */
-export function totalText(total: Total): string {
-  if (total.status === "empty") return "₹0";
-  if (total.status === "request") return "Fee on request";
-  return total.parts.map((p) => `${formatINR(p.amount)}${UNIT_SUFFIX[p.unit]}`).join(" + ");
-}
+/** "3 subjects" (no prices on the website, user request 2026-12-24). */
+export const countText = (n: number) => `${n} ${n === 1 ? "subject" : "subjects"}`;
 
 /** Decorative barcode drawn from the ticket code (same code = same bars). */
 function Barcode({ code }: { code: string }) {
@@ -57,7 +49,6 @@ function Line({ line, leaving, onRemove }: { line: TicketLine; leaving?: boolean
   return (
     <li className={styles.line} data-line={line.key} data-leaving={leaving || undefined}>
       <span className={styles.lineName}>{line.name}</span>
-      <span className={styles.lineFee}>{line.fee === null ? "Fee on request" : `${formatINR(line.fee)}${UNIT_SUFFIX[line.unit]}`}</span>
       {onRemove && (
         <button type="button" className={styles.remove} onClick={onRemove} tabIndex={leaving ? -1 : 0}>
           <span className="visually-hidden">Remove {line.name}</span>
@@ -78,7 +69,6 @@ function Line({ line, leaving, onRemove }: { line: TicketLine; leaving?: boolean
 export function AdmissionTicket({ variant }: { variant: "aside" | "sheet" }) {
   const { catalog, sel, lines, whatsapp, phone, toggleSubject, setCustom, flight } = useBuilder();
   const ref = useRef<HTMLDivElement>(null);
-  const total = computeTotal(lines);
   const code = ticketCode(sel);
   const stream = streamName(catalog, sel);
   const title = [levelTab(sel.level).label, stream].filter(Boolean).join(" · ");
@@ -194,28 +184,13 @@ export function AdmissionTicket({ variant }: { variant: "aside" | "sheet" }) {
       <div className={styles.perf} aria-hidden="true" />
 
       <div className={styles.stub} data-torn={torn || undefined}>
-        <p className={`label ${styles.totalLabel}`}>
-          Total · {lines.length} {lines.length === 1 ? "subject" : "subjects"}
-        </p>
+        <p className={`label ${styles.totalLabel}`}>On your ticket</p>
         {empty ? (
           <p className={styles.zero}>Pick at least one subject.</p>
-        ) : total.status === "ok" && total.parts.length === 1 ? (
-          <p className={styles.total} aria-live="polite">
-            <TickerNumber text={formatINR(total.parts[0]!.amount)} />
-            {UNIT_SUFFIX[total.parts[0]!.unit] && <span className={styles.totalUnit}>{UNIT_SUFFIX[total.parts[0]!.unit]}</span>}
-          </p>
-        ) : total.status === "ok" ? (
-          <ul role="list" className={styles.totalParts} aria-live="polite">
-            {total.parts.map((p) => (
-              <li key={p.unit}>
-                <TickerNumber text={formatINR(p.amount)} />
-                <span className={styles.totalUnit}>{UNIT_SUFFIX[p.unit] || " for subjects"}</span>
-              </li>
-            ))}
-          </ul>
         ) : (
-          <p className={styles.totalRequest} aria-live="polite">
-            Fee on request
+          <p className={styles.total} aria-live="polite">
+            <TickerNumber text={String(lines.length)} />
+            <span className={styles.totalUnit}> {lines.length === 1 ? "subject" : "subjects"}</span>
           </p>
         )}
 
@@ -246,13 +221,14 @@ export function AdmissionTicket({ variant }: { variant: "aside" | "sheet" }) {
             </a>
           )}
         </div>
-        <p className={styles.note}>Final fee is confirmed at the branch.</p>
+        <p className={styles.note}>Our counsellor confirms your batch and timing.</p>
       </div>
 
       <EnquirySheet
         open={sheet !== null}
         channel={sheet ?? "form"}
         waHref={wa}
+        waAlt={wa}
         phone={phone}
         onClose={closeSheet}
         onSent={onSent}

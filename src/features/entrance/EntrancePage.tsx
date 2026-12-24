@@ -32,9 +32,6 @@ function courseLd(e: EntranceExam, base: string) {
     description: examDescription(e.slug),
     url: `${base}${examPath(e.slug)}`,
     provider: { "@type": "EducationalOrganization", name: SITE.name, url: `${base}/` },
-    ...(e.fee !== null
-      ? { offers: { "@type": "Offer", category: "Full course", price: e.fee, priceCurrency: "INR" } }
-      : {}),
   };
 }
 

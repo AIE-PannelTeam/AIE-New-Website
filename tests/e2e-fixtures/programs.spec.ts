@@ -41,7 +41,7 @@ test.describe("Programs: build your batch (test catalog)", () => {
     await expect(page.getByRole("radiogroup", { name: "Timing" }).getByRole("radio")).toHaveText([/^Tuition/, /^Day college/]);
   });
 
-  test("total: subjects are tapped by the student; per month separate; missing fee -> Fee on request", async ({ page, isMobile }) => {
+  test("ticket: subjects are tapped by the student and counted; fees are never shown", async ({ page, isMobile }) => {
     await page.goto("/programs?level=diploma");
     await page.getByRole("radio", { name: /^C24/ }).click();
     await page.getByRole("radio", { name: "CSE" }).click();
@@ -50,22 +50,23 @@ test.describe("Programs: build your batch (test catalog)", () => {
     await subject(page, "Test Subject A").click();
     await subject(page, "Test Subject B").click();
     let t = await ticket(page, isMobile);
-    await expect(t.getByText("Total · 2 subjects")).toBeVisible();
-    await expect(t.getByText("₹7,500", { exact: true }).first()).toBeAttached();
+    await expect(t.getByLabel("Subjects on your ticket").getByRole("listitem")).toHaveCount(2);
+    await expect(page.getByText(/₹\s*\d|Fee on request/)).toHaveCount(0);
     await expect(t.getByText("C24 · Semester 3")).toBeVisible();
     if (isMobile) await page.keyboard.press("Escape");
 
     await subject(page, "Test Subject D").click();
     t = await ticket(page, isMobile);
-    await expect(t.getByText("/ month").last()).toBeVisible();
+    await expect(t.getByLabel("Subjects on your ticket").getByRole("listitem")).toHaveCount(3);
+    await expect(t.getByText("/ month")).toHaveCount(0);
     if (isMobile) await page.keyboard.press("Escape");
 
     // another branch: the ticket empties, that branch's subjects are offered
     await page.getByRole("radio", { name: "EEE" }).click();
     await subject(page, "Test Subject E").click();
     t = await ticket(page, isMobile);
-    await expect(t.getByText("Total · 1 subject")).toBeVisible();
-    await expect(t.locator("p", { hasText: /^Fee on request$/ })).toBeVisible();
+    await expect(t.getByLabel("Subjects on your ticket").getByRole("listitem")).toHaveCount(1);
+    await expect(page.getByText(/₹\s*\d|Fee on request/)).toHaveCount(0);
   });
 
   test("refresh and shared link keep the selection", async ({ page }) => {

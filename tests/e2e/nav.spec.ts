@@ -1,12 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Navigation", () => {
-  test("header order: About second, AIE Results and Events in the menu, no Entrance", async ({ page, isMobile }) => {
+  test("header order: About second, AIE Results and Events in the menu, Guess Papers last, no Entrance", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop header links");
     await page.goto("/");
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveText([
-      "Programs", "About", "Instructors", "Skills", "Careers", "AIE Results", "Events", "Campus",
+      "Programs", "About", "Instructors", "Skills", "AIE Results", "Events", "Campus", "Guess Papers",
     ]);
+    // Guess Papers is another site, opened in a new tab; Careers moved to the footer
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Guess Papers" }))
+      .toHaveAttribute("href", /^https:\/\/contact\.ahmedsinstitute\.in\//);
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Career Guidance" })).toHaveAttribute("href", "/careers");
     // Admission is the button on the right, once
     const admission = page.locator("header").getByRole("link", { name: "Admission" });
     await expect(admission).toHaveCount(1);

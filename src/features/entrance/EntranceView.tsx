@@ -14,7 +14,6 @@ import { EXAM_SLUGS, examPath, examTitle, isExamSlug, type EntranceData, type Ex
 import { HeatMap } from "./HeatMap";
 import styles from "./Entrance.module.css";
 
-const rupees = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
 type Sheet = { kind: "demo" | "notify" } | null;
 
@@ -188,13 +187,7 @@ export function EntranceView({
           <div key={`cta-${slug}`} className={`${styles.cta} ${swap ?? ""}`}>
             <div>
               <h2 id="cta-title" className={styles.ctaTitle}>
-                {exam.fee !== null ? (
-                  <>
-                    Full course <span className={styles.rupee}>₹</span> {rupees.format(exam.fee)}
-                  </>
-                ) : (
-                  <>Full course · Fee on request</>
-                )}
+                Full course · Book a demo class
               </h2>
               <p className={styles.ctaSub}>
                 {examNames} batches{data.batchLine ? ` · ${data.batchLine}` : ""}

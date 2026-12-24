@@ -212,6 +212,18 @@
   white-space: nowrap;
 }
 
+/* "Prefer WhatsApp? Chat with us" under a form's submit button */
+.waAlt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-3);
+  color: var(--c-mute);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
 .actions {
   display: grid;
   gap: var(--sp-3);

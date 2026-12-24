@@ -1,7 +1,16 @@
+/* first on the page: room for the fixed header, like the Hero had */
 .section {
   background: var(--c-brand);
   color: var(--c-on-dark-1);
-  padding-block: var(--sp-8);
+  padding-top: calc(var(--sp-3) + var(--header-h) + var(--sp-6));
+  padding-bottom: var(--sp-7);
+  border-bottom: 1px solid var(--c-dark-card-line);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: calc(var(--header-top) + var(--header-h) + var(--sp-7));
+  }
 }
 
 .heading {

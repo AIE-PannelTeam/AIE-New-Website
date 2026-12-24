@@ -10,7 +10,7 @@ import { levelTab, TIMINGS, type CatalogSubject, type TimingKey } from "./catalo
 import { useBuilder } from "./BuilderContext";
 import { BUILDER_PANEL_ID } from "./LevelTabs";
 import { StreamArt } from "./StreamArt";
-import { availableTimings, chosenTiming, formatINR, semesterOptions, UNIT_TEXT, visibleSubjects } from "./ticket";
+import { availableTimings, chosenTiming, semesterOptions, visibleSubjects } from "./ticket";
 import styles from "./Programs.module.css";
 
 /** Stagger index for the level-change entrance (50ms apart). */
@@ -267,12 +267,8 @@ const GROUPS: Array<{ title: string | null; kinds: Array<CatalogSubject["kind"]>
 function SubjectCard({ s, i }: { s: CatalogSubject; i: number }) {
   const { sel, toggleSubject } = useBuilder();
   const on = sel.subjectIds.includes(s.id);
-  const meta = [
-    s.code,
-    KIND_TAG[s.kind],
-    s.batchDays ? `${s.batchDays} days` : null,
-    s.fee !== null ? `${formatINR(s.fee)} ${UNIT_TEXT[s.unit]}` : "Fee on request",
-  ]
+  // no prices on the website (user request 2026-12-24); fees stay in the database for the office
+  const meta = [s.code, KIND_TAG[s.kind], s.batchDays ? `${s.batchDays} days` : null]
     .filter(Boolean)
     .join(" · ");
   const onCard = (e: MouseEvent<HTMLButtonElement>) => {

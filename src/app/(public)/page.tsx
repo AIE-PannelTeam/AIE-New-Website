@@ -57,11 +57,12 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <StageProvider defaultStage={settings.defaultStage}>
+        {/* updates first, so they are seen the moment the page opens (user request 2026-12-24) */}
+        <TodayBoard phone={phone} />
         <Hero whatsapp={settings.whatsapp} phone={phone} sinceYear={settings.sinceYear} />
         <NumberStrip stats={stats} />
         <LineCards lines={lines} />
         <RouteTicket />
-        <TodayBoard phone={phone} />
         <LookAround />
       </StageProvider>
     </main>

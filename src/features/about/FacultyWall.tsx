@@ -25,6 +25,7 @@ import {
 } from "./about";
 import styles from "./About.module.css";
 import { STORAGE_IMAGE } from "@/lib/images";
+import { waLink } from "@/lib/whatsapp";
 
 const isWide = () => window.matchMedia("(min-width: 768px)").matches;
 const canSwing = () => motionAllowed() && window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
@@ -82,7 +83,7 @@ function TeacherSheet({ t, onBook, onClose }: { t: Teacher; onBook: () => void; 
  * places (GSAP Flip), cards swing a little when scrolling stops (desktop), and
  * a card with topics flips to "Ask me about" (phones: bottom sheet).
  */
-export function FacultyWall({ teachers, phone }: { teachers: Teacher[]; phone: string | null }) {
+export function FacultyWall({ teachers, phone, whatsapp = null }: { teachers: Teacher[]; phone: string | null; whatsapp?: string | null }) {
   const streams = streamsOf(teachers);
   const branches = branchesOf(teachers);
   const [dept, setDept] = useState<Stream | "all">("all");
@@ -378,6 +379,7 @@ export function FacultyWall({ teachers, phone }: { teachers: Teacher[]; phone: s
           sourcePage: "/about#faculty",
         }}
         waHref={null}
+        waAlt={book ? waLink(whatsapp, `Hi AIE, I want to book a doubt session with ${book.name}.`) : null}
         phone={phone}
         onClose={() => setBook(null)}
       />

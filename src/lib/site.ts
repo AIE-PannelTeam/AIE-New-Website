@@ -7,6 +7,8 @@ export const SITE = {
   erpUrl: "https://erp.ahmedsinstitute.in",
   /** Student Login · DPP (header, menu, footer); the env value overrides it */
   dppPortalUrl: process.env.NEXT_PUBLIC_DPP_PORTAL_URL || "https://dpp.ahmedsinstitute.in/login",
+  /** Guess Papers (last link in the header and menu, user request 2026-12-24) */
+  guessPapersUrl: "https://contact.ahmedsinstitute.in/?utm_source=website&utm_medium=nav",
 } as const;
 
 /**
@@ -18,14 +20,21 @@ export const ENABLED = {
   results: true, // Prompt 07, switched back on 2026-12-14 (in the menu as "AIE Results")
 } as const;
 
-/** Main navigation, in header order. */
-export const NAV_LINKS = [
+export interface NavLink {
+  href: string;
+  label: string;
+  /** another site: opens in a new tab */
+  external?: boolean;
+}
+
+/** Main navigation, in header order. Careers lives in the footer (user request 2026-12-24). */
+export const NAV_LINKS: readonly NavLink[] = [
   { href: "/programs", label: "Programs" },
   { href: "/about", label: "About" },
   { href: "/instructors", label: "Instructors" },
   { href: "/skills", label: "Skills" },
-  { href: "/careers", label: "Careers" },
   ...(ENABLED.results ? [{ href: "/results", label: "AIE Results" }] : []),
   { href: "/events", label: "Events" },
   { href: "/campus", label: "Campus" },
-] as const;
+  { href: SITE.guessPapersUrl, label: "Guess Papers", external: true },
+];

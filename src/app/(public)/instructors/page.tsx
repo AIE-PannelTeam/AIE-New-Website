@@ -84,7 +84,7 @@ export default async function InstructorsPage() {
       {/* office team first, then the faculty wall (user request 2026-12-19) */}
       <OfficeTeam people={office} />
 
-      <FacultyWall teachers={teachers} phone={phone} />
+      <FacultyWall teachers={teachers} phone={phone} whatsapp={settings.whatsapp} />
 
       <section className={styles.highlights} aria-label="Learn with us">
         <div className={`container ${styles.peopleCta}`}>

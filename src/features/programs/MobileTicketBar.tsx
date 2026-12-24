@@ -4,13 +4,12 @@ import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useScrollLock } from "@/hooks/useScrollLock";
-import { AdmissionTicket, totalText } from "./AdmissionTicket";
+import { AdmissionTicket, countText } from "./AdmissionTicket";
 import { useBuilder } from "./BuilderContext";
-import { computeTotal } from "./ticket";
 import styles from "./Sheet.module.css";
 
 /**
- * Mobile (<768px): "{n} subjects · ₹total · View ticket" bar fixed at the
+ * Mobile (<768px): "{n} subjects · View ticket" bar fixed at the
  * bottom; opens the full ticket in a bottom sheet. The count bounces on change
  * (instead of the desktop fly animation).
  */
@@ -23,7 +22,6 @@ export function MobileTicketBar() {
   useFocusTrap(panel, open, close);
 
   const n = lines.length;
-  const total = computeTotal(lines);
 
   return (
     <>
@@ -34,10 +32,9 @@ export function MobileTicketBar() {
           ) : (
             <>
               <span key={n} className={styles.barCount}>
-                {n} {n === 1 ? "subject" : "subjects"}
+                {countText(n)}
               </span>
-              {" · "}
-              <span className={styles.barTotal}>{totalText(total)}</span>
+              {" on your ticket"}
             </>
           )}
         </p>

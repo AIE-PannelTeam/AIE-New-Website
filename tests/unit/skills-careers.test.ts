@@ -28,9 +28,9 @@ describe("skill courses", () => {
     expect(FALLBACK_SKILLS.courses.every((c) => c.weeks.length === 0 && c.nextBatch === null)).toBe(true);
   });
 
-  it("card line: days and fee, or Fee on request", () => {
-    expect(skills.courseMeta({ days: 60, fee: 10000 })).toBe("60 days · ₹10,000");
-    expect(skills.courseMeta({ days: null, fee: null })).toBe("Fee on request");
+  it("card line: days, never a price (user request 2026-12-24)", () => {
+    expect(skills.courseMeta({ days: 60 })).toBe("60 days · Offline batch");
+    expect(skills.courseMeta({ days: null })).toBe("Offline batch");
   });
 
   it("slugs", () => {

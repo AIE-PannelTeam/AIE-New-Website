@@ -81,12 +81,9 @@ export function slugify(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
-const rupees = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
-export const formatFee = (fee: number) => `₹${rupees.format(fee)}`;
-
-/** "60 days · ₹10,000"; parts that are missing are left out. */
-export function courseMeta(c: Pick<SkillCourse, "days" | "fee">): string {
-  return [c.days ? `${c.days} days` : null, c.fee !== null ? formatFee(c.fee) : "Fee on request"].filter(Boolean).join(" · ");
+/** "60 days · Offline batch". No prices on the website (user request 2026-12-24). */
+export function courseMeta(c: Pick<SkillCourse, "days">): string {
+  return [c.days ? `${c.days} days` : null, "Offline batch"].filter(Boolean).join(" · ");
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

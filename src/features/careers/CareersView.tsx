@@ -165,6 +165,7 @@ export function CareersView({ data, whatsapp, phone }: { data: CareersData; what
           sourcePage: `/careers?branch=${branch.slug}`,
         }}
         waHref={null}
+        waAlt={waHref}
         phone={phone}
         onClose={() => setGuidance(false)}
       />

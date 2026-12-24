@@ -20,7 +20,7 @@ export function Header({ studentLoginHref, phone }: { studentLoginHref: string; 
   const navRef = useRef<HTMLUListElement>(null);
   const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
 
-  const activeHref = NAV_LINKS.find((l) => pathname === l.href || pathname.startsWith(`${l.href}/`))?.href ?? null;
+  const activeHref = NAV_LINKS.find((l) => !l.external && (pathname === l.href || pathname.startsWith(`${l.href}/`)))?.href ?? null;
 
   // Gold underline: measure the active link, slide with transform only.
   useIsoLayoutEffect(() => {
@@ -53,13 +53,19 @@ export function Header({ studentLoginHref, phone }: { studentLoginHref: string; 
             <ul ref={navRef} role="list" className={styles.links}>
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className={styles.link}
-                    aria-current={activeHref === l.href ? "page" : undefined}
-                  >
-                    {l.label}
-                  </Link>
+                  {l.external ? (
+                    <a href={l.href} className={styles.link} target="_blank" rel="noopener noreferrer">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={l.href}
+                      className={styles.link}
+                      aria-current={activeHref === l.href ? "page" : undefined}
+                    >
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
               {bar && (

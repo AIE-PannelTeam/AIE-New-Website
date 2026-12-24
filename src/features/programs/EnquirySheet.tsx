@@ -36,6 +36,7 @@ export function EnquirySheet({
   source = "programs_ticket",
   title,
   intro,
+  waAlt = null,
 }: {
   open: boolean;
   channel: Channel;
@@ -51,7 +52,10 @@ export function EnquirySheet({
   title?: string;
   /** line under the heading, e.g. the prefilled exam */
   intro?: ReactNode;
+  /** form / callback: "Prefer WhatsApp?" link to chat instead (user request 2026-12-24) */
+  waAlt?: string | null;
 }) {
+  const alt = channel !== "whatsapp" ? waAlt : null;
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const [minor, setMinor] = useState(false);
@@ -179,6 +183,11 @@ export function EnquirySheet({
                   {waOpened ? "Open WhatsApp again" : "Open WhatsApp"}
                 </Button>
               )}
+              {alt && (
+                <Button href={alt} variant="whatsapp" size="md" onClick={() => track("whatsapp_click", { source })}>
+                  Chat on WhatsApp
+                </Button>
+              )}
               <Button variant="outline" size="md" onClick={onClose}>
                 Done
               </Button>
@@ -264,6 +273,14 @@ export function EnquirySheet({
             <Button type="submit" variant={channel === "whatsapp" ? "whatsapp" : "accent"} size="lg" loading={busy}>
               {channel === "whatsapp" ? "Save and open WhatsApp" : channel === "callback" ? "Request a callback" : "Send request"}
             </Button>
+            {alt && (
+              <p className={styles.waAlt}>
+                <span>Prefer WhatsApp?</span>
+                <Button href={alt} variant="whatsapp" size="sm" onClick={() => track("whatsapp_click", { source })}>
+                  Chat with us
+                </Button>
+              </p>
+            )}
           </form>
         )}
       </div>

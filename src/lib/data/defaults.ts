@@ -8,7 +8,7 @@ import type { SiteSettings } from "./types";
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   phones: ["+918142625611", "+918142625311"],
-  whatsapp: null, // office to confirm which number
+  whatsapp: "+918142625611", // confirmed by the user 2026-12-24 (the Malakpet number)
   email: "info.ahmedsinstitute@gmail.com",
   address: "Opp. Sahifa Masjid, Beside SBI Bank, Azampura, Chaderghat, Hyderabad, Telangana 500024",
   social: {},

@@ -25,7 +25,6 @@ function courseLd(c: SkillCourse, base: string) {
     url: `${base}${skillPath(c.slug)}`,
     provider: { "@type": "EducationalOrganization", name: SITE.name, url: `${base}/` },
     ...(c.days ? { timeRequired: `P${c.days}D` } : {}),
-    ...(c.fee !== null ? { offers: { "@type": "Offer", category: "Full course", price: c.fee, priceCurrency: "INR" } } : {}),
     ...(c.weeks.length ? { syllabusSections: c.weeks.map((w) => ({ "@type": "Syllabus", name: w.title })) } : {}),
   };
 }

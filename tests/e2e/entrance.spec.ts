@@ -23,7 +23,7 @@ test.describe("Entrance (no dates, fees or priorities yet)", () => {
     await page.goto("/entrance");
     await expect(page.getByText("Exam date to be announced")).toBeVisible();
     await expect(page.getByRole("timer")).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: /Fee on request/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Book a demo class/ })).toBeVisible();
     await expect(page.getByText(/₹\s*\d/)).toHaveCount(0);
   });
 

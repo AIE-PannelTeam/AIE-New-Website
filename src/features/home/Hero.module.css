@@ -13,6 +13,11 @@
   }
 }
 
+/* under the "Today at AIE" board the header room is already taken (if the board fails, the rule above stays) */
+:global([data-today-board]) + .hero {
+  padding-top: var(--sp-8);
+}
+
 .h1 {
   color: var(--c-white);
   font-size: var(--fs-h1);

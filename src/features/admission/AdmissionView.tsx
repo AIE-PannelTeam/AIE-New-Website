@@ -24,6 +24,17 @@ const TIMEOUT_MS = 25_000;
 const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+function WaGlyph() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.2.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"
+      />
+    </svg>
+  );
+}
+
 export function AdmissionView({ data, phones, whatsapp }: { data: AdmissionData; phones: string[]; whatsapp: string | null }) {
   const ids = useId();
   const fieldId = (f: string) => `${ids}-${f}`;
@@ -276,6 +287,8 @@ export function AdmissionView({ data, phones, whatsapp }: { data: AdmissionData;
   };
 
   const waHref = reply ? waLink(whatsapp, messageText(sentence, reply.publicId)) : null;
+  // before sending: the same request as a WhatsApp message (whatever is filled in so far)
+  const waDraft = waLink(whatsapp, count > 0 ? messageText(sentence) : "Hello AIE, I want to know about admission.");
   const callHref = phones[0] ? telHref(phones[0]) : null;
 
   return (
@@ -403,9 +416,23 @@ export function AdmissionView({ data, phones, whatsapp }: { data: AdmissionData;
                     Enquiry number <strong className={styles.number}>{reply.publicId}</strong>
                   </p>
                   <p>Keep this number. Our counsellor will call {data.callbackTime ? `within ${data.callbackTime}` : "you soon"}.</p>
-                  <button type="button" className={styles.smallBtn} onClick={again}>
-                    Send another request
-                  </button>
+                  <div className={styles.doneActions}>
+                    {waHref && (
+                      <a
+                        href={waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.waBtn}
+                        onClick={() => track("whatsapp_click", { source: "admission" })}
+                      >
+                        <WaGlyph />
+                        Continue on WhatsApp
+                      </a>
+                    )}
+                    <button type="button" className={styles.smallBtn} onClick={again}>
+                      Send another request
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className={styles.sendRow}>
@@ -424,6 +451,21 @@ export function AdmissionView({ data, phones, whatsapp }: { data: AdmissionData;
                     </span>
                   </div>
                 </div>
+              )}
+              {stage === "draft" && waDraft && (
+                <p className={styles.waRow}>
+                  Prefer WhatsApp?{" "}
+                  <a
+                    href={waDraft}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.waBtn}
+                    onClick={() => track("whatsapp_click", { source: "admission" })}
+                  >
+                    <WaGlyph />
+                    Send this on WhatsApp
+                  </a>
+                </p>
               )}
               <noscript>
                 <p className={styles.failure}>This form needs JavaScript. Please call us instead.</p>

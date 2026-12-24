@@ -170,7 +170,7 @@ export function SkillsView({
             {
               id: null,
               name: joinCourse ? joinCourse.name : "Skill course: next batch",
-              fee: joinCourse?.fee ?? null,
+              fee: null,
               unit: "full_course",
             },
           ],
@@ -178,6 +178,7 @@ export function SkillsView({
           sourcePage: joinCourse ? skillPath(joinCourse.slug) : "/skills",
         }}
         waHref={null}
+        waAlt={waLink(whatsapp, joinCourse ? `Hi AIE, I want to join the ${joinCourse.name} course.` : "Hi AIE, I want to join the next skill-course batch.")}
         phone={phone}
         onClose={() => setJoin(null)}
       />

@@ -8,7 +8,7 @@ test.describe("Programs (no subjects in the database yet)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Build your own batch." })).toBeVisible();
   });
 
-  test("a typed subject goes on the ticket with Fee on request, never a made-up fee", async ({ page, isMobile }) => {
+  test("a typed subject goes on the ticket, and no price is shown anywhere", async ({ page, isMobile }) => {
     await page.goto("/programs?level=engineering&stream=civil");
     await page.getByLabel("Tell us your subject").fill("Accountancy");
     await page.getByRole("button", { name: "Add to ticket" }).click();
@@ -22,8 +22,8 @@ test.describe("Programs (no subjects in the database yet)", () => {
       : page.getByRole("complementary", { name: "Your admission ticket" });
     await expect(t.getByText("B.E / B.Tech · Civil")).toBeVisible();
     await expect(t.getByText("Accountancy", { exact: true })).toBeVisible();
-    await expect(t.locator("p", { hasText: /^Fee on request$/ })).toBeVisible();
-    await expect(t.getByText(/₹\d/)).toHaveCount(0);
+    await expect(t.getByText("On your ticket")).toBeVisible();
+    await expect(page.getByText(/₹\s*\d|Fee on request/)).toHaveCount(0);
   });
 
   test("choosing a branch ticks its step, changes the ticket, and goes along to the admission form", async ({ page, isMobile }) => {

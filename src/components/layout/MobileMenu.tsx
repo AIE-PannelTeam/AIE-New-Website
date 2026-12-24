@@ -48,14 +48,20 @@ export function MobileMenu({ open, onClose, activeHref, studentLoginHref, phone 
         <ul role="list" className={styles.links}>
           {NAV_LINKS.map((l, i) => (
             <li key={l.href} style={{ ["--i" as string]: i }}>
-              <Link
-                href={l.href}
-                className={styles.link}
-                aria-current={activeHref === l.href ? "page" : undefined}
-                onClick={onClose}
-              >
-                {l.label}
-              </Link>
+              {l.external ? (
+                <a href={l.href} className={styles.link} target="_blank" rel="noopener noreferrer" onClick={onClose}>
+                  {l.label}
+                </a>
+              ) : (
+                <Link
+                  href={l.href}
+                  className={styles.link}
+                  aria-current={activeHref === l.href ? "page" : undefined}
+                  onClick={onClose}
+                >
+                  {l.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
